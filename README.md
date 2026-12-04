@@ -26,3 +26,5 @@ These are research manuscripts; asymptotic arithmetic bounds and their formaliza
 See [the benchmark protocol](docs/native-benchmark.md) for exact correctness checks, a strong lazy-reduction baseline, and the fresh/reused-plan comparison. Native performance remains unmeasured until the local run.
 
 [Coordinate-factorized and streaming contraction](docs/coordinate-contraction.md) adds plan-free exact evaluation and a factored-layout control. Native performance of these candidates is pending.
+
+[Balanced primal/dual projection and fused fold](docs/balanced-consumer.md) records exact finite constructions and their charged costs. The separate [Montgomery-domain FRI fold benchmark](docs/native-fri-fold.md) compares fused and strong direct scalar kernels in the same representation and data layout. Native FRI validation and timing are pending.
