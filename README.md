@@ -28,3 +28,5 @@ See [the benchmark protocol](docs/native-benchmark.md) for exact correctness che
 [Coordinate-factorized and streaming contraction](docs/coordinate-contraction.md) adds plan-free exact evaluation and a factored-layout control. Native performance of these candidates is pending.
 
 [Balanced primal/dual projection and fused fold](docs/balanced-consumer.md) records exact finite constructions and their charged costs. The separate [Montgomery-domain FRI fold benchmark](docs/native-fri-fold.md) compares fused and strong direct scalar kernels in the same representation and data layout. Native FRI validation and timing are pending.
+
+[Joint interpolation and compact LDE](docs/joint-lde-consumer.md) derives and checks a shared-label producer/consumer fusion, retaining both coefficient and evaluation outputs. The public workload projection charges array movement separately from arithmetic; native timing is pending.

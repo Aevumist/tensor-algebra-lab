@@ -1,0 +1,132 @@
+{
+  "schema": "joint-interpolation-lde-v1",
+  "field": 2013265921,
+  "checks": {
+    "basis_input_vectors": 120,
+    "dense_boundary_input_vectors": 168,
+    "independent_ledger": 196
+  },
+  "profile_shapes": [
+    {
+      "n": 65536,
+      "e": 2,
+      "rows": 4,
+      "joint": true,
+      "per_row": {
+        "radix2": {
+          "add": 5242880,
+          "mul": 2621441,
+          "data_reads": 5570303,
+          "data_writes": 5766911,
+          "plan_reads": 2686976
+        },
+        "radix4": {
+          "add": 5242880,
+          "mul": 2621441,
+          "data_reads": 2883327,
+          "data_writes": 3079935,
+          "plan_reads": 1998848
+        },
+        "compact": {
+          "add": 5242880,
+          "mul": 2621441,
+          "data_reads": 2621183,
+          "data_writes": 2817791,
+          "plan_reads": 1998848
+        },
+        "joint": {
+          "add": 5242880,
+          "mul": 2555906,
+          "data_reads": 2490112,
+          "data_writes": 2752256,
+          "plan_reads": 1998848
+        }
+      },
+      "delta": {
+        "mul": 262140,
+        "add": 0,
+        "data_read_words": 1572860,
+        "data_write_words": 1310716
+      }
+    },
+    {
+      "n": 65536,
+      "e": 2,
+      "rows": 20,
+      "joint": false,
+      "per_row": {
+        "radix2": {
+          "add": 4194304,
+          "mul": 2031617,
+          "data_reads": 4259840,
+          "data_writes": 4456448,
+          "plan_reads": 2097152
+        },
+        "radix4": {
+          "add": 4194304,
+          "mul": 2031617,
+          "data_reads": 2162688,
+          "data_writes": 2359296,
+          "plan_reads": 1572864
+        },
+        "compact": {
+          "add": 4194304,
+          "mul": 2031617,
+          "data_reads": 1900544,
+          "data_writes": 2097152,
+          "plan_reads": 1572864
+        }
+      },
+      "delta": {
+        "mul": 0,
+        "add": 0,
+        "data_read_words": 5242880,
+        "data_write_words": 5242880
+      }
+    },
+    {
+      "n": 4096,
+      "e": 2,
+      "rows": 4,
+      "joint": false,
+      "per_row": {
+        "radix2": {
+          "add": 196608,
+          "mul": 94209,
+          "data_reads": 200704,
+          "data_writes": 212992,
+          "plan_reads": 98304
+        },
+        "radix4": {
+          "add": 196608,
+          "mul": 94209,
+          "data_reads": 102400,
+          "data_writes": 114688,
+          "plan_reads": 73728
+        },
+        "compact": {
+          "add": 196608,
+          "mul": 94209,
+          "data_reads": 86016,
+          "data_writes": 98304,
+          "plan_reads": 73728
+        }
+      },
+      "delta": {
+        "mul": 0,
+        "add": 0,
+        "data_read_words": 65536,
+        "data_write_words": 65536
+      }
+    }
+  ],
+  "aggregate": {
+    "baseline_data_words": 115161080,
+    "candidate_data_words": 101660672,
+    "saved_data_bytes": 54001632,
+    "baseline_nonunit_mul": 51494940,
+    "candidate_nonunit_mul": 51232800,
+    "saved_nonunit_mul": 262140,
+    "saved_add": 0
+  }
+}
