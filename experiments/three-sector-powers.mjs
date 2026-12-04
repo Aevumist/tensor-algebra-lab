@@ -78,7 +78,7 @@ function grouped(k,x,y,algorithm){
     for(let s=0;s<K;s++)for(let j=0;j<N;j++){
       let yi=0;outer.forEach((t,i)=>yi+=3*bit(j,i)*4**t);middle.forEach((t,i)=>yi+=(1+bit(s,i))*4**t);B[s*N+j]=y[yi];
     }
-    const C=algorithm(A,B,R,K,N,c);
+    const C=algorithm(A,B,R,K,N,c,{outer,middle});
     for(let r=0;r<R;r++)for(let j=0;j<N;j++){
       let zi=0;outer.forEach((t,i)=>zi+=(3*bit(j,i)+bit(r,i))*5**t);middle.forEach(t=>zi+=2*5**t);z[zi]=C[r*N+j];
     }
@@ -110,4 +110,84 @@ function run(){
   return {field:String(P),basisPairs:basis,randomCases,rows};
 }
 
-console.log(JSON.stringify(run(),null,2));
+
+
+function groupedHybrid(k,x,y,useCache){
+  const cache=new Map(),extra={leftProducts:0,rightProducts:0,mixedProducts:0,cacheHits:0};
+  const algorithm=(a,b,r,kdim,n,c,ctx)=>{
+    if(r<4||kdim<2)return rectangular(a,b,r,kdim,n,c);
+    const {outer,middle}=ctx;
+    const row=Array(r),col=Array(n);
+    for(let i=0;i<r;i++){
+      let offset=0;outer.forEach((t,l)=>offset+=bit(i,l)*2**t);
+      let v=0n;
+      for(let s=0;s<kdim;s+=2){
+        let xi=offset;middle.forEach((t,l)=>xi+=bit(s,l)*2**t);
+        const key=middle[0]*2**k+xi;
+        let q;
+        if(useCache&&cache.has(key)){q=cache.get(key);extra.cacheHits++;}
+        else {q=product(a[i*kdim+s],a[i*kdim+s+1],c);extra.leftProducts++;if(useCache)cache.set(key,q);}
+        v=s===0?q:plus(v,q,c);
+      }
+      row[i]=v;
+    }
+    for(let j=0;j<n;j++){
+      let v=0n;
+      for(let s=0;s<kdim;s+=2){const q=product(b[s*n+j],b[(s+1)*n+j],c);extra.rightProducts++;v=s===0?q:plus(v,q,c);}
+      col[j]=v;
+    }
+    const z=Array(r*n);
+    for(let i=0;i<r;i++)for(let j=0;j<n;j++){
+      let v=0n;
+      for(let s=0;s<kdim;s+=2){
+        const q=product(plus(a[i*kdim+s],b[(s+1)*n+j],c),plus(a[i*kdim+s+1],b[s*n+j],c),c);
+        extra.mixedProducts++;v=s===0?q:plus(v,q,c);
+      }
+      z[i*n+j]=plus(plus(v,row[i],c,true),col[j],c,true);
+    }
+    return z;
+  };
+  return {...grouped(k,x,y,algorithm),...extra};
+}
+
+function choose(n,m){
+  let r=1n;for(let j=1;j<=m;j++)r=r*BigInt(n-j+1)/BigInt(j);return r;
+}
+
+function cutBound(a,h,k){
+  const d=BigInt(a+h-1),H=BigInt(h);let L=0n,Z=0n,Y=0n;
+  for(let m=0;m<=k;m++){
+    const count=choose(k,m)*2n**BigInt(k-m),y=H**BigInt(k-m)*d**BigInt(m),z=d**BigInt(k-m)*H**BigInt(m);
+    L+=count*(y>z?y:z);Y+=count*y;Z+=count*z;
+  }
+  const source=(2n*d+H)**BigInt(k);
+  if(Z!==source||Y!==(2n*H+d)**BigInt(k)||L<source||((a>1)!==(L>source)))throw Error("cut identity failed");
+  return {lower:L,source};
+}
+
+function runHybrid(){
+  let state=99n;const random=()=>{state=(1664525n*state+1013904223n)%4294967296n;return state%P;};
+  let basis=0,cases=0,bounds=0;
+  for(let a=1;a<=12;a++)for(let h=1;h<=12;h++)for(let k=1;k<=32;k++){cutBound(a,h,k);bounds++;}
+  for(let k=1;k<=3;k++)for(let i=0;i<2**k;i++)for(let j=0;j<4**k;j++){
+    const x=Array(2**k).fill(0n),y=Array(4**k).fill(0n);x[i]=1n;y[j]=1n;
+    const t=ref(k,x,y);equal(groupedHybrid(k,x,y,false).z,t);equal(groupedHybrid(k,x,y,true).z,t);basis++;
+  }
+  const rows=[];
+  for(let k=1;k<=6;k++){
+    let counts;
+    for(let i=0;i<4;i++){
+      const x=Array.from({length:2**k},random),y=Array.from({length:4**k},random),t=ref(k,x,y);
+      const b=grouped(k,x,y,classical),s=grouped(k,x,y,rectangular),u=groupedHybrid(k,x,y,false),v=groupedHybrid(k,x,y,true);
+      equal(u.z,t);equal(v.z,t);equal(b.z,t);equal(s.z,t);
+      if(u.mul-v.mul!==v.cacheHits||u.add!==v.add||v.leftProducts+v.cacheHits!==u.leftProducts)throw Error("cache accounting mismatch");
+      const bound=cutBound(2,1,k);
+      counts={k,sourceBudget:Number(bound.source),bilinearRankLowerBound:Number(bound.lower),classicalMul:b.mul,classicalAdd:b.add,strassenMul:s.mul,strassenAdd:s.add,uncachedMul:u.mul,cachedMul:v.mul,cachedAdd:v.add,sharedLeftProductsSaved:v.cacheHits,cachedLeftProducts:v.leftProducts,cachedRightProducts:v.rightProducts,mixedProducts:v.mixedProducts};cases++;
+    }
+    rows.push(counts);
+  }
+  return {field:String(P),basisPairs:basis,randomCases:cases,cutParameterChecks:bounds,rows};
+}
+
+if (process.argv.includes('--hybrid')) console.log(JSON.stringify(runHybrid(),null,2));
+else console.log(JSON.stringify(run(),null,2));
