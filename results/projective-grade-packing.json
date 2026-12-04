@@ -1,0 +1,1748 @@
+{
+  "field": "2013265921",
+  "basisPairs": 88,
+  "densePairs": 15,
+  "formChecks": 1213,
+  "hybridPairs": 4,
+  "subsetChecks": 8144,
+  "profiles": [
+    {
+      "a": 2,
+      "k": 7,
+      "grades": [
+        2,
+        3
+      ],
+      "direct": {
+        "products": 157696,
+        "outputs": 30464,
+        "operations": 284928
+      },
+      "directFull": {
+        "products": 279936,
+        "outputs": 78125,
+        "operations": 481747
+      },
+      "directComplement": {
+        "products": 122240,
+        "outputs": 47661,
+        "operations": 196819
+      },
+      "cases": [
+        {
+          "kind": "cyclic",
+          "joint": false,
+          "shift": false,
+          "x": {
+            "add": 129995,
+            "scale": 103996,
+            "neg": 0,
+            "product": 0
+          },
+          "y": {
+            "add": 1490470,
+            "scale": 1203192,
+            "neg": 0,
+            "product": 0
+          },
+          "inverse": {
+            "add": 3414836,
+            "scale": 4268545,
+            "neg": 0,
+            "product": 0
+          },
+          "point": {
+            "add": 0,
+            "scale": 0,
+            "neg": 0,
+            "product": 156250
+          },
+          "byGrade": [
+            {
+              "m": 2,
+              "products": 78125
+            },
+            {
+              "m": 3,
+              "products": 78125
+            }
+          ],
+          "operations": 10767284
+        },
+        {
+          "kind": "cyclic",
+          "joint": true,
+          "shift": false,
+          "x": {
+            "add": 129995,
+            "scale": 103996,
+            "neg": 0,
+            "product": 0
+          },
+          "y": {
+            "add": 1490470,
+            "scale": 1203192,
+            "neg": 0,
+            "product": 0
+          },
+          "inverse": {
+            "add": 3414836,
+            "scale": 4268545,
+            "neg": 0,
+            "product": 0
+          },
+          "point": {
+            "add": 0,
+            "scale": 0,
+            "neg": 0,
+            "product": 156250
+          },
+          "byGrade": [
+            {
+              "m": 2,
+              "products": 78125
+            },
+            {
+              "m": 3,
+              "products": 78125
+            }
+          ],
+          "operations": 10767284
+        },
+        {
+          "kind": "projective",
+          "joint": true,
+          "shift": false,
+          "x": {
+            "add": 77997,
+            "scale": 51998,
+            "neg": 0,
+            "product": 0
+          },
+          "y": {
+            "add": 794250,
+            "scale": 369080,
+            "neg": 0,
+            "product": 0
+          },
+          "inverse": {
+            "add": 1320484,
+            "scale": 1523877,
+            "neg": 304566,
+            "product": 0
+          },
+          "point": {
+            "add": 0,
+            "scale": 0,
+            "neg": 0,
+            "product": 147258
+          },
+          "byGrade": [
+            {
+              "m": 2,
+              "products": 76653
+            },
+            {
+              "m": 3,
+              "products": 70605
+            }
+          ],
+          "operations": 4589510
+        },
+        {
+          "kind": "projective",
+          "joint": true,
+          "shift": true,
+          "x": {
+            "add": 77997,
+            "scale": 155994,
+            "neg": 0,
+            "product": 0
+          },
+          "y": {
+            "add": 794250,
+            "scale": 369080,
+            "neg": 0,
+            "product": 0
+          },
+          "inverse": {
+            "add": 1320484,
+            "scale": 685944,
+            "neg": 304566,
+            "product": 0
+          },
+          "point": {
+            "add": 0,
+            "scale": 0,
+            "neg": 0,
+            "product": 147258
+          },
+          "byGrade": [
+            {
+              "m": 2,
+              "products": 76653
+            },
+            {
+              "m": 3,
+              "products": 70605
+            }
+          ],
+          "operations": 3855573
+        }
+      ]
+    },
+    {
+      "a": 2,
+      "k": 8,
+      "grades": [
+        2,
+        3
+      ],
+      "direct": {
+        "products": 917504,
+        "outputs": 172032,
+        "operations": 1662976
+      },
+      "directFull": {
+        "products": 1679616,
+        "outputs": 390625,
+        "operations": 2968607
+      },
+      "directComplement": {
+        "products": 762112,
+        "outputs": 218593,
+        "operations": 1305631
+      },
+      "cases": [
+        {
+          "kind": "cyclic",
+          "joint": false,
+          "shift": false,
+          "x": {
+            "add": 650615,
+            "scale": 520492,
+            "neg": 0,
+            "product": 0
+          },
+          "y": {
+            "add": 7656510,
+            "scale": 6151704,
+            "neg": 0,
+            "product": 0
+          },
+          "inverse": {
+            "add": 20301828,
+            "scale": 25377285,
+            "neg": 0,
+            "product": 0
+          },
+          "point": {
+            "add": 0,
+            "scale": 0,
+            "neg": 0,
+            "product": 781250
+          },
+          "byGrade": [
+            {
+              "m": 2,
+              "products": 390625
+            },
+            {
+              "m": 3,
+              "products": 390625
+            }
+          ],
+          "operations": 61439684
+        },
+        {
+          "kind": "cyclic",
+          "joint": true,
+          "shift": false,
+          "x": {
+            "add": 650615,
+            "scale": 520492,
+            "neg": 0,
+            "product": 0
+          },
+          "y": {
+            "add": 7656510,
+            "scale": 6151704,
+            "neg": 0,
+            "product": 0
+          },
+          "inverse": {
+            "add": 20301828,
+            "scale": 25377285,
+            "neg": 0,
+            "product": 0
+          },
+          "point": {
+            "add": 0,
+            "scale": 0,
+            "neg": 0,
+            "product": 781250
+          },
+          "byGrade": [
+            {
+              "m": 2,
+              "products": 390625
+            },
+            {
+              "m": 3,
+              "products": 390625
+            }
+          ],
+          "operations": 61439684
+        },
+        {
+          "kind": "projective",
+          "joint": true,
+          "shift": false,
+          "x": {
+            "add": 390369,
+            "scale": 260246,
+            "neg": 0,
+            "product": 0
+          },
+          "y": {
+            "add": 4289778,
+            "scale": 1905432,
+            "neg": 0,
+            "product": 0
+          },
+          "inverse": {
+            "add": 7976628,
+            "scale": 9085593,
+            "neg": 1919566,
+            "product": 0
+          },
+          "point": {
+            "add": 0,
+            "scale": 0,
+            "neg": 0,
+            "product": 758466
+          },
+          "byGrade": [
+            {
+              "m": 2,
+              "products": 387297
+            },
+            {
+              "m": 3,
+              "products": 371169
+            }
+          ],
+          "operations": 26586078
+        },
+        {
+          "kind": "projective",
+          "joint": true,
+          "shift": true,
+          "x": {
+            "add": 390369,
+            "scale": 780738,
+            "neg": 0,
+            "product": 0
+          },
+          "y": {
+            "add": 4289778,
+            "scale": 1905432,
+            "neg": 0,
+            "product": 0
+          },
+          "inverse": {
+            "add": 7976628,
+            "scale": 4054040,
+            "neg": 1919566,
+            "product": 0
+          },
+          "point": {
+            "add": 0,
+            "scale": 0,
+            "neg": 0,
+            "product": 758466
+          },
+          "byGrade": [
+            {
+              "m": 2,
+              "products": 387297
+            },
+            {
+              "m": 3,
+              "products": 371169
+            }
+          ],
+          "operations": 22075017
+        }
+      ]
+    },
+    {
+      "a": 8,
+      "k": 3,
+      "grades": [
+        1
+      ],
+      "direct": {
+        "products": 6144,
+        "outputs": 768,
+        "operations": 11520
+      },
+      "directFull": {
+        "products": 13824,
+        "outputs": 4913,
+        "operations": 22735
+      },
+      "directComplement": {
+        "products": 7680,
+        "outputs": 4145,
+        "operations": 11215
+      },
+      "cases": [
+        {
+          "kind": "projective",
+          "joint": false,
+          "shift": false,
+          "x": {
+            "add": 51345,
+            "scale": 44010,
+            "neg": 0,
+            "product": 0
+          },
+          "y": {
+            "add": 46305,
+            "scale": 39804,
+            "neg": 0,
+            "product": 0
+          },
+          "inverse": {
+            "add": 132202,
+            "scale": 140355,
+            "neg": 1204,
+            "product": 0
+          },
+          "point": {
+            "add": 0,
+            "scale": 0,
+            "neg": 0,
+            "product": 4905
+          },
+          "byGrade": [
+            {
+              "m": 1,
+              "products": 4905
+            }
+          ],
+          "operations": 460130
+        },
+        {
+          "kind": "projective",
+          "joint": true,
+          "shift": false,
+          "x": {
+            "add": 51345,
+            "scale": 44010,
+            "neg": 0,
+            "product": 0
+          },
+          "y": {
+            "add": 46305,
+            "scale": 39804,
+            "neg": 0,
+            "product": 0
+          },
+          "inverse": {
+            "add": 132202,
+            "scale": 140355,
+            "neg": 1204,
+            "product": 0
+          },
+          "point": {
+            "add": 0,
+            "scale": 0,
+            "neg": 0,
+            "product": 4905
+          },
+          "byGrade": [
+            {
+              "m": 1,
+              "products": 4905
+            }
+          ],
+          "operations": 460130
+        },
+        {
+          "kind": "projective",
+          "joint": true,
+          "shift": true,
+          "x": {
+            "add": 51345,
+            "scale": 58680,
+            "neg": 0,
+            "product": 0
+          },
+          "y": {
+            "add": 46305,
+            "scale": 39804,
+            "neg": 0,
+            "product": 0
+          },
+          "inverse": {
+            "add": 132202,
+            "scale": 112698,
+            "neg": 1204,
+            "product": 0
+          },
+          "point": {
+            "add": 0,
+            "scale": 0,
+            "neg": 0,
+            "product": 4905
+          },
+          "byGrade": [
+            {
+              "m": 1,
+              "products": 4905
+            }
+          ],
+          "operations": 447143
+        }
+      ]
+    },
+    {
+      "a": 8,
+      "k": 4,
+      "grades": [
+        1,
+        2
+      ],
+      "direct": {
+        "products": 229376,
+        "outputs": 17920,
+        "operations": 440832
+      },
+      "directFull": {
+        "products": 331776,
+        "outputs": 83521,
+        "operations": 580031
+      },
+      "directComplement": {
+        "products": 102400,
+        "outputs": 65601,
+        "operations": 139199
+      },
+      "cases": [
+        {
+          "kind": "projective",
+          "joint": false,
+          "shift": false,
+          "x": {
+            "add": 926625,
+            "scale": 794250,
+            "neg": 0,
+            "product": 0
+          },
+          "y": {
+            "add": 1946130,
+            "scale": 1676344,
+            "neg": 0,
+            "product": 0
+          },
+          "inverse": {
+            "add": 5597512,
+            "scale": 5942655,
+            "neg": 51034,
+            "product": 0
+          },
+          "point": {
+            "add": 0,
+            "scale": 0,
+            "neg": 0,
+            "product": 166530
+          },
+          "byGrade": [
+            {
+              "m": 1,
+              "products": 83505
+            },
+            {
+              "m": 2,
+              "products": 83025
+            }
+          ],
+          "operations": 17101080
+        },
+        {
+          "kind": "projective",
+          "joint": true,
+          "shift": false,
+          "x": {
+            "add": 926625,
+            "scale": 794250,
+            "neg": 0,
+            "product": 0
+          },
+          "y": {
+            "add": 1946130,
+            "scale": 1676344,
+            "neg": 0,
+            "product": 0
+          },
+          "inverse": {
+            "add": 5597512,
+            "scale": 5942655,
+            "neg": 51034,
+            "product": 0
+          },
+          "point": {
+            "add": 0,
+            "scale": 0,
+            "neg": 0,
+            "product": 166530
+          },
+          "byGrade": [
+            {
+              "m": 1,
+              "products": 83505
+            },
+            {
+              "m": 2,
+              "products": 83025
+            }
+          ],
+          "operations": 17101080
+        },
+        {
+          "kind": "projective",
+          "joint": true,
+          "shift": true,
+          "x": {
+            "add": 926625,
+            "scale": 1059000,
+            "neg": 0,
+            "product": 0
+          },
+          "y": {
+            "add": 1946130,
+            "scale": 1676344,
+            "neg": 0,
+            "product": 0
+          },
+          "inverse": {
+            "add": 5597512,
+            "scale": 4769208,
+            "neg": 51034,
+            "product": 0
+          },
+          "point": {
+            "add": 0,
+            "scale": 0,
+            "neg": 0,
+            "product": 166530
+          },
+          "byGrade": [
+            {
+              "m": 1,
+              "products": 83505
+            },
+            {
+              "m": 2,
+              "products": 83025
+            }
+          ],
+          "operations": 16192383
+        }
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "a": 2,
+      "k": 1,
+      "kind": "cyclic",
+      "grades": [
+        1
+      ],
+      "upperSaving": "-16",
+      "notExcluded": false
+    },
+    {
+      "a": 2,
+      "k": 2,
+      "kind": "cyclic",
+      "grades": [
+        1
+      ],
+      "upperSaving": "-68",
+      "notExcluded": false
+    },
+    {
+      "a": 2,
+      "k": 3,
+      "kind": "cyclic",
+      "grades": [
+        1
+      ],
+      "upperSaving": "-308",
+      "notExcluded": false
+    },
+    {
+      "a": 2,
+      "k": 4,
+      "kind": "cyclic",
+      "grades": [
+        1
+      ],
+      "upperSaving": "-1476",
+      "notExcluded": false
+    },
+    {
+      "a": 2,
+      "k": 5,
+      "kind": "cyclic",
+      "grades": [
+        1
+      ],
+      "upperSaving": "-7380",
+      "notExcluded": false
+    },
+    {
+      "a": 2,
+      "k": 6,
+      "kind": "cyclic",
+      "grades": [
+        2
+      ],
+      "upperSaving": "-31780",
+      "notExcluded": false
+    },
+    {
+      "a": 2,
+      "k": 7,
+      "kind": "cyclic",
+      "grades": [
+        2
+      ],
+      "upperSaving": "-140468",
+      "notExcluded": false
+    },
+    {
+      "a": 2,
+      "k": 8,
+      "kind": "cyclic",
+      "grades": [
+        2
+      ],
+      "upperSaving": "-644996",
+      "notExcluded": false
+    },
+    {
+      "a": 2,
+      "k": 9,
+      "kind": "cyclic",
+      "grades": [
+        3
+      ],
+      "upperSaving": "-2307476",
+      "notExcluded": false
+    },
+    {
+      "a": 2,
+      "k": 10,
+      "kind": "cyclic",
+      "grades": [
+        3
+      ],
+      "upperSaving": "-7605220",
+      "notExcluded": false
+    },
+    {
+      "a": 2,
+      "k": 11,
+      "kind": "cyclic",
+      "grades": [
+        3,
+        4
+      ],
+      "upperSaving": "4233205",
+      "notExcluded": true
+    },
+    {
+      "a": 2,
+      "k": 12,
+      "kind": "cyclic",
+      "grades": [
+        3,
+        4,
+        5
+      ],
+      "upperSaving": "349903062",
+      "notExcluded": true
+    },
+    {
+      "a": 2,
+      "k": 13,
+      "kind": "cyclic",
+      "grades": [
+        3,
+        4,
+        5
+      ],
+      "upperSaving": "3987176494",
+      "notExcluded": true
+    },
+    {
+      "a": 2,
+      "k": 14,
+      "kind": "cyclic",
+      "grades": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "upperSaving": "37448886059",
+      "notExcluded": true
+    },
+    {
+      "a": 2,
+      "k": 15,
+      "kind": "cyclic",
+      "grades": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "upperSaving": "294493316912",
+      "notExcluded": true
+    },
+    {
+      "a": 2,
+      "k": 16,
+      "kind": "cyclic",
+      "grades": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "upperSaving": "2152061273072",
+      "notExcluded": true
+    },
+    {
+      "a": 2,
+      "k": 17,
+      "kind": "cyclic",
+      "grades": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "upperSaving": "15307733763937",
+      "notExcluded": true
+    },
+    {
+      "a": 2,
+      "k": 18,
+      "kind": "cyclic",
+      "grades": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "upperSaving": "103760288540506",
+      "notExcluded": true
+    },
+    {
+      "a": 2,
+      "k": 19,
+      "kind": "cyclic",
+      "grades": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "upperSaving": "690896487285954",
+      "notExcluded": true
+    },
+    {
+      "a": 2,
+      "k": 20,
+      "kind": "cyclic",
+      "grades": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "upperSaving": "4524277694534967",
+      "notExcluded": true
+    },
+    {
+      "a": 2,
+      "k": 1,
+      "kind": "projective",
+      "grades": [
+        1
+      ],
+      "upperSaving": "-8",
+      "notExcluded": false
+    },
+    {
+      "a": 2,
+      "k": 2,
+      "kind": "projective",
+      "grades": [
+        2
+      ],
+      "upperSaving": "-28",
+      "notExcluded": false
+    },
+    {
+      "a": 2,
+      "k": 3,
+      "kind": "projective",
+      "grades": [
+        3
+      ],
+      "upperSaving": "-92",
+      "notExcluded": false
+    },
+    {
+      "a": 2,
+      "k": 4,
+      "kind": "projective",
+      "grades": [
+        4
+      ],
+      "upperSaving": "-292",
+      "notExcluded": false
+    },
+    {
+      "a": 2,
+      "k": 5,
+      "kind": "projective",
+      "grades": [
+        5
+      ],
+      "upperSaving": "-908",
+      "notExcluded": false
+    },
+    {
+      "a": 2,
+      "k": 6,
+      "kind": "projective",
+      "grades": [
+        6
+      ],
+      "upperSaving": "-2788",
+      "notExcluded": false
+    },
+    {
+      "a": 2,
+      "k": 7,
+      "kind": "projective",
+      "grades": [
+        7
+      ],
+      "upperSaving": "-8492",
+      "notExcluded": false
+    },
+    {
+      "a": 2,
+      "k": 8,
+      "kind": "projective",
+      "grades": [
+        8
+      ],
+      "upperSaving": "-25732",
+      "notExcluded": false
+    },
+    {
+      "a": 2,
+      "k": 9,
+      "kind": "projective",
+      "grades": [
+        9
+      ],
+      "upperSaving": "-77708",
+      "notExcluded": false
+    },
+    {
+      "a": 2,
+      "k": 10,
+      "kind": "projective",
+      "grades": [
+        10
+      ],
+      "upperSaving": "-234148",
+      "notExcluded": false
+    },
+    {
+      "a": 2,
+      "k": 11,
+      "kind": "projective",
+      "grades": [
+        3,
+        4
+      ],
+      "upperSaving": "9679605",
+      "notExcluded": true
+    },
+    {
+      "a": 2,
+      "k": 12,
+      "kind": "projective",
+      "grades": [
+        3,
+        4,
+        5
+      ],
+      "upperSaving": "405804502",
+      "notExcluded": true
+    },
+    {
+      "a": 2,
+      "k": 13,
+      "kind": "projective",
+      "grades": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "upperSaving": "4433919087",
+      "notExcluded": true
+    },
+    {
+      "a": 2,
+      "k": 14,
+      "kind": "projective",
+      "grades": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "upperSaving": "38923735851",
+      "notExcluded": true
+    },
+    {
+      "a": 2,
+      "k": 15,
+      "kind": "projective",
+      "grades": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "upperSaving": "307359040816",
+      "notExcluded": true
+    },
+    {
+      "a": 2,
+      "k": 16,
+      "kind": "projective",
+      "grades": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "upperSaving": "2229475824813",
+      "notExcluded": true
+    },
+    {
+      "a": 2,
+      "k": 17,
+      "kind": "projective",
+      "grades": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "upperSaving": "15628981118817",
+      "notExcluded": true
+    },
+    {
+      "a": 2,
+      "k": 18,
+      "kind": "projective",
+      "grades": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "upperSaving": "106277095231322",
+      "notExcluded": true
+    },
+    {
+      "a": 2,
+      "k": 19,
+      "kind": "projective",
+      "grades": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "upperSaving": "701878145833227",
+      "notExcluded": true
+    },
+    {
+      "a": 2,
+      "k": 20,
+      "kind": "projective",
+      "grades": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "upperSaving": "4585367698052407",
+      "notExcluded": true
+    },
+    {
+      "a": 7,
+      "k": 1,
+      "kind": "cyclic",
+      "grades": [
+        1
+      ],
+      "upperSaving": "-46",
+      "notExcluded": false
+    },
+    {
+      "a": 7,
+      "k": 2,
+      "kind": "cyclic",
+      "grades": [
+        1
+      ],
+      "upperSaving": "-508",
+      "notExcluded": false
+    },
+    {
+      "a": 7,
+      "k": 3,
+      "kind": "cyclic",
+      "grades": [
+        1
+      ],
+      "upperSaving": "-5268",
+      "notExcluded": false
+    },
+    {
+      "a": 7,
+      "k": 4,
+      "kind": "cyclic",
+      "grades": [
+        1
+      ],
+      "upperSaving": "-48836",
+      "notExcluded": false
+    },
+    {
+      "a": 7,
+      "k": 5,
+      "kind": "cyclic",
+      "grades": [
+        1,
+        2
+      ],
+      "upperSaving": "62615",
+      "notExcluded": true
+    },
+    {
+      "a": 7,
+      "k": 6,
+      "kind": "cyclic",
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "upperSaving": "25390166",
+      "notExcluded": true
+    },
+    {
+      "a": 7,
+      "k": 7,
+      "kind": "cyclic",
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "upperSaving": "1058510730",
+      "notExcluded": true
+    },
+    {
+      "a": 7,
+      "k": 8,
+      "kind": "cyclic",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "upperSaving": "32723982131",
+      "notExcluded": true
+    },
+    {
+      "a": 7,
+      "k": 9,
+      "kind": "cyclic",
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "upperSaving": "864753725904",
+      "notExcluded": true
+    },
+    {
+      "a": 7,
+      "k": 10,
+      "kind": "cyclic",
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "upperSaving": "21168987696397",
+      "notExcluded": true
+    },
+    {
+      "a": 7,
+      "k": 11,
+      "kind": "cyclic",
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "upperSaving": "501048815612291",
+      "notExcluded": true
+    },
+    {
+      "a": 7,
+      "k": 12,
+      "kind": "cyclic",
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "upperSaving": "11467880180215402",
+      "notExcluded": true
+    },
+    {
+      "a": 7,
+      "k": 13,
+      "kind": "cyclic",
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "upperSaving": "255976573803955721",
+      "notExcluded": true
+    },
+    {
+      "a": 7,
+      "k": 14,
+      "kind": "cyclic",
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "upperSaving": "5622685438898107975",
+      "notExcluded": true
+    },
+    {
+      "a": 7,
+      "k": 15,
+      "kind": "cyclic",
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "upperSaving": "122513810667376048732",
+      "notExcluded": true
+    },
+    {
+      "a": 7,
+      "k": 16,
+      "kind": "cyclic",
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "upperSaving": "2641603132653617608417",
+      "notExcluded": true
+    },
+    {
+      "a": 7,
+      "k": 17,
+      "kind": "cyclic",
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "upperSaving": "56560367361503121933314",
+      "notExcluded": true
+    },
+    {
+      "a": 7,
+      "k": 18,
+      "kind": "cyclic",
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "upperSaving": "1205714307438226958901278",
+      "notExcluded": true
+    },
+    {
+      "a": 7,
+      "k": 19,
+      "kind": "cyclic",
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "upperSaving": "25615133496183988072256309",
+      "notExcluded": true
+    },
+    {
+      "a": 7,
+      "k": 20,
+      "kind": "cyclic",
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "upperSaving": "542479495101694845411702232",
+      "notExcluded": true
+    },
+    {
+      "a": 8,
+      "k": 1,
+      "kind": "projective",
+      "grades": [
+        1
+      ],
+      "upperSaving": "-44",
+      "notExcluded": false
+    },
+    {
+      "a": 8,
+      "k": 2,
+      "kind": "projective",
+      "grades": [
+        1
+      ],
+      "upperSaving": "-628",
+      "notExcluded": false
+    },
+    {
+      "a": 8,
+      "k": 3,
+      "kind": "projective",
+      "grades": [
+        1
+      ],
+      "upperSaving": "-7332",
+      "notExcluded": false
+    },
+    {
+      "a": 8,
+      "k": 4,
+      "kind": "projective",
+      "grades": [
+        1
+      ],
+      "upperSaving": "-71876",
+      "notExcluded": false
+    },
+    {
+      "a": 8,
+      "k": 5,
+      "kind": "projective",
+      "grades": [
+        1,
+        2
+      ],
+      "upperSaving": "550585",
+      "notExcluded": true
+    },
+    {
+      "a": 8,
+      "k": 6,
+      "kind": "projective",
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "upperSaving": "69182726",
+      "notExcluded": true
+    },
+    {
+      "a": 8,
+      "k": 7,
+      "kind": "projective",
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "upperSaving": "2943539190",
+      "notExcluded": true
+    },
+    {
+      "a": 8,
+      "k": 8,
+      "kind": "projective",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "upperSaving": "101535644531",
+      "notExcluded": true
+    },
+    {
+      "a": 8,
+      "k": 9,
+      "kind": "projective",
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "upperSaving": "3025357475376",
+      "notExcluded": true
+    },
+    {
+      "a": 8,
+      "k": 10,
+      "kind": "projective",
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "upperSaving": "83833578086797",
+      "notExcluded": true
+    },
+    {
+      "a": 8,
+      "k": 11,
+      "kind": "projective",
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "upperSaving": "2239531591223389",
+      "notExcluded": true
+    },
+    {
+      "a": 8,
+      "k": 12,
+      "kind": "projective",
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "upperSaving": "58292471988416362",
+      "notExcluded": true
+    },
+    {
+      "a": 8,
+      "k": 13,
+      "kind": "projective",
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "upperSaving": "1480961991352382359",
+      "notExcluded": true
+    },
+    {
+      "a": 8,
+      "k": 14,
+      "kind": "projective",
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "upperSaving": "37044813626312160932",
+      "notExcluded": true
+    },
+    {
+      "a": 8,
+      "k": 15,
+      "kind": "projective",
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "upperSaving": "918682305485739679268",
+      "notExcluded": true
+    },
+    {
+      "a": 8,
+      "k": 16,
+      "kind": "projective",
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "upperSaving": "22590098122158975849697",
+      "notExcluded": true
+    },
+    {
+      "a": 8,
+      "k": 17,
+      "kind": "projective",
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "upperSaving": "551794810778269540206526",
+      "notExcluded": true
+    },
+    {
+      "a": 8,
+      "k": 18,
+      "kind": "projective",
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "upperSaving": "13416769157813627506482491",
+      "notExcluded": true
+    },
+    {
+      "a": 8,
+      "k": 19,
+      "kind": "projective",
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "upperSaving": "325374903698848075273929451",
+      "notExcluded": true
+    },
+    {
+      "a": 8,
+      "k": 20,
+      "kind": "projective",
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "upperSaving": "7867942920725907971556303832",
+      "notExcluded": true
+    }
+  ]
+}
