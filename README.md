@@ -1,0 +1,22 @@
+# Tensor Algebra Lab
+
+An independent research project exploring exact finite-field matrix multiplication, tensor complexity, and practical acceleration of zero-knowledge proof generation.
+
+The goal is reproducible end-to-end prover acceleration at fixed proof semantics and security parameters, not merely a smaller asymptotic exponent. The research uses public papers and synthetic data only. No performance claims without measurements against strong baselines.
+
+## Research directions
+
+- Constructive matrix multiplication from polynomial packings and shared-leg degenerations.
+- Exactification, finite-field feasibility, and full costs of encoding, bilinear products, decoding, memory, and precomputation.
+- Euclidean geometry in the asymptotic spectrum of tensors as a source of theoretical constraints and hypotheses, not a ready-made fast algorithm.
+
+## References
+
+- OpenAI, [An Upper Bound of 9/4 for the Matrix Multiplication Exponent](https://github.com/openai/math/tree/main/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026), 2026-10-02.
+- Rafael Pass, [Matrix Multiplication from Polynomial Packings](https://arxiv.org/abs/2610.28627), 2026-10, revised v2.
+- Alimzhan Amanov, Maxim van den Berg, Jeroen Zuiddam, [Multiplying matrices via polynomials: exposition and barriers](https://arxiv.org/abs/2610.30054), 2026-10.
+- Amir Shpilka, [Exposition of OpenAI's Matrix Multiplication in Exponent 9/4 (and an explicit algorithm)](https://eccc.weizmann.ac.il/report/2026/281/), 2026-10-27.
+- OpenAI, [The matrix multiplication exponent is nine fourths](https://github.com/openai/math/tree/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026), 2026-11-24.
+- OpenAI, [Euclidean geometry in the asymptotic spectrum of tensors](https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026), 2026-11-24.
+
+These are research manuscripts; asymptotic arithmetic bounds and their formalization scopes must be distinguished from finite-size implementation results.
