@@ -1,0 +1,266 @@
+{
+  "schema": "balanced-consumer-v1",
+  "field": 2013265921,
+  "checks": {
+    "local_coefficients": 40,
+    "balanced_basis": 40,
+    "balanced_dense_boundary": 7,
+    "fold_basis": 240,
+    "fold_dense_boundary": 36,
+    "fold_layout_positions": 17,
+    "adjoint": 30
+  },
+  "balanced": [
+    {
+      "d": 1,
+      "independent_x": 4,
+      "retained_y": 10,
+      "retained_z": 10,
+      "source_rank_budget": 25,
+      "direct_products": 20,
+      "direct_logical": 30,
+      "packing": {
+        "encode_x": {
+          "add": 21,
+          "constant_mul": 14,
+          "products": 0,
+          "wide_add": 0,
+          "reductions": 0
+        },
+        "encode_y": {
+          "add": 62,
+          "constant_mul": 68,
+          "products": 0,
+          "wide_add": 0,
+          "reductions": 0
+        },
+        "point": {
+          "add": 0,
+          "constant_mul": 0,
+          "products": 25,
+          "wide_add": 0,
+          "reductions": 0
+        },
+        "decode": {
+          "add": 83,
+          "constant_mul": 76,
+          "products": 0,
+          "wide_add": 0,
+          "reductions": 0
+        },
+        "total": 349
+      }
+    },
+    {
+      "d": 2,
+      "independent_x": 16,
+      "retained_y": 132,
+      "retained_z": 132,
+      "source_rank_budget": 625,
+      "direct_products": 528,
+      "direct_logical": 924,
+      "packing": {
+        "encode_x": {
+          "add": 609,
+          "constant_mul": 406,
+          "products": 0,
+          "wide_add": 0,
+          "reductions": 0
+        },
+        "encode_y": {
+          "add": 3225,
+          "constant_mul": 3493,
+          "products": 0,
+          "wide_add": 0,
+          "reductions": 0
+        },
+        "point": {
+          "add": 0,
+          "constant_mul": 0,
+          "products": 625,
+          "wide_add": 0,
+          "reductions": 0
+        },
+        "decode": {
+          "add": 4360,
+          "constant_mul": 4025,
+          "products": 0,
+          "wide_add": 0,
+          "reductions": 0
+        },
+        "total": 16743
+      }
+    },
+    {
+      "d": 3,
+      "independent_x": 64,
+      "retained_y": 1960,
+      "retained_z": 1960,
+      "source_rank_budget": 15625,
+      "direct_products": 15680,
+      "direct_logical": 29400,
+      "packing": {
+        "encode_x": {
+          "add": 15561,
+          "constant_mul": 10374,
+          "products": 0,
+          "wide_add": 0,
+          "reductions": 0
+        },
+        "encode_y": {
+          "add": 123830,
+          "constant_mul": 132972,
+          "products": 0,
+          "wide_add": 0,
+          "reductions": 0
+        },
+        "point": {
+          "add": 0,
+          "constant_mul": 0,
+          "products": 15625,
+          "wide_add": 0,
+          "reductions": 0
+        },
+        "decode": {
+          "add": 164671,
+          "constant_mul": 152252,
+          "products": 0,
+          "wide_add": 0,
+          "reductions": 0
+        },
+        "total": 615285
+      }
+    },
+    {
+      "d": 4,
+      "independent_x": 256,
+      "retained_y": 30736,
+      "retained_z": 30736,
+      "source_rank_budget": 390625,
+      "direct_products": 491776,
+      "direct_logical": 952816,
+      "packing": {
+        "encode_x": {
+          "add": 390369,
+          "constant_mul": 260246,
+          "products": 0,
+          "wide_add": 0,
+          "reductions": 0
+        },
+        "encode_y": {
+          "add": 4178391,
+          "constant_mul": 4467695,
+          "products": 0,
+          "wide_add": 0,
+          "reductions": 0
+        },
+        "point": {
+          "add": 0,
+          "constant_mul": 0,
+          "products": 390625,
+          "wide_add": 0,
+          "reductions": 0
+        },
+        "decode": {
+          "add": 5426470,
+          "constant_mul": 5051105,
+          "products": 0,
+          "wide_add": 0,
+          "reductions": 0
+        },
+        "total": 20164901
+      }
+    }
+  ],
+  "fold": {
+    "nonunit_slots": 15,
+    "ledger": {
+      "preweighted": {
+        "prepare": {
+          "add": 0,
+          "constant_mul": 45,
+          "products": 0,
+          "wide_add": 0,
+          "reductions": 0
+        },
+        "per_output": {
+          "add": 240,
+          "constant_mul": 0,
+          "products": 240,
+          "wide_add": 0,
+          "reductions": 0
+        },
+        "logical": 480
+      },
+      "preweighted_lazy": {
+        "prepare": {
+          "add": 0,
+          "constant_mul": 45,
+          "products": 0,
+          "wide_add": 0,
+          "reductions": 0
+        },
+        "per_output": {
+          "add": 0,
+          "constant_mul": 0,
+          "products": 240,
+          "wide_add": 240,
+          "reductions": 60
+        },
+        "logical": null
+      },
+      "separate_nine": {
+        "prepare": {
+          "add": 75,
+          "constant_mul": 0,
+          "products": 0,
+          "wide_add": 0,
+          "reductions": 0
+        },
+        "per_output": {
+          "add": 360,
+          "constant_mul": 60,
+          "products": 135,
+          "wide_add": 0,
+          "reductions": 0
+        },
+        "logical": 555
+      },
+      "fused_nine": {
+        "prepare": {
+          "add": 75,
+          "constant_mul": 0,
+          "products": 0,
+          "wide_add": 0,
+          "reductions": 0
+        },
+        "per_output": {
+          "add": 220,
+          "constant_mul": 4,
+          "products": 135,
+          "wide_add": 0,
+          "reductions": 0
+        },
+        "logical": 359
+      },
+      "fused_nine_lazy": {
+        "prepare": {
+          "add": 75,
+          "constant_mul": 0,
+          "products": 0,
+          "wide_add": 0,
+          "reductions": 0
+        },
+        "per_output": {
+          "add": 94,
+          "constant_mul": 4,
+          "products": 135,
+          "wide_add": 135,
+          "reductions": 36
+        },
+        "logical": null
+      }
+    },
+    "lazy_bound": "16212958660547051520"
+  }
+}
