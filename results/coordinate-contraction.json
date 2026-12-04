@@ -1,0 +1,79 @@
+{
+  "basisPairs": 584,
+  "densePairs": 30,
+  "field": "2013265921",
+  "rows": [
+    {
+      "k": 1,
+      "outputs": 5,
+      "expandedIndexWords": 13,
+      "factoredOffsetWords": 19,
+      "streamScratchWords": 2,
+      "products": 6,
+      "leafGroups": 1
+    },
+    {
+      "k": 2,
+      "outputs": 25,
+      "expandedIndexWords": 57,
+      "factoredOffsetWords": 53,
+      "streamScratchWords": 4,
+      "products": 36,
+      "leafGroups": 5
+    },
+    {
+      "k": 3,
+      "outputs": 125,
+      "expandedIndexWords": 253,
+      "factoredOffsetWords": 151,
+      "streamScratchWords": 8,
+      "products": 216,
+      "leafGroups": 25
+    },
+    {
+      "k": 4,
+      "outputs": 625,
+      "expandedIndexWords": 1137,
+      "factoredOffsetWords": 437,
+      "streamScratchWords": 16,
+      "products": 1296,
+      "leafGroups": 125
+    },
+    {
+      "k": 5,
+      "outputs": 3125,
+      "expandedIndexWords": 5173,
+      "factoredOffsetWords": 1279,
+      "streamScratchWords": 32,
+      "products": 7776,
+      "leafGroups": 625
+    },
+    {
+      "k": 6,
+      "outputs": 15625,
+      "expandedIndexWords": 23817,
+      "factoredOffsetWords": 3773,
+      "streamScratchWords": 64,
+      "products": 46656,
+      "leafGroups": 3125
+    },
+    {
+      "k": 7,
+      "outputs": 78125,
+      "expandedIndexWords": 110893,
+      "factoredOffsetWords": 11191,
+      "streamScratchWords": 128,
+      "products": 279936,
+      "leafGroups": 15625
+    },
+    {
+      "k": 8,
+      "outputs": 390625,
+      "expandedIndexWords": 521697,
+      "factoredOffsetWords": 33317,
+      "streamScratchWords": 256,
+      "products": 1679616,
+      "leafGroups": 78125
+    }
+  ]
+}

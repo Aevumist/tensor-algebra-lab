@@ -24,3 +24,5 @@ These are research manuscripts; asymptotic arithmetic bounds and their formaliza
 ## Native CPU experiments
 
 See [the benchmark protocol](docs/native-benchmark.md) for exact correctness checks, a strong lazy-reduction baseline, and the fresh/reused-plan comparison. Native performance remains unmeasured until the local run.
+
+[Coordinate-factorized and streaming contraction](docs/coordinate-contraction.md) adds plan-free exact evaluation and a factored-layout control. Native performance of these candidates is pending.

@@ -1,3 +1,5 @@
+mod structured;
+
 use std::hint::black_box;
 use std::time::{Duration, Instant};
 
@@ -82,8 +84,31 @@ impl Plan {
 }
 
 #[derive(Clone, Copy, Debug)]
-enum Method { Modular, Lazy, Winograd, SharedWinograd }
-const METHODS: [Method; 4] = [Method::Modular, Method::Lazy, Method::Winograd, Method::SharedWinograd];
+enum Method { Modular, Lazy, Winograd, SharedWinograd, Factored, Streaming }
+const METHODS: [Method; 6] = [
+    Method::Modular, Method::Lazy, Method::Winograd, Method::SharedWinograd,
+    Method::Factored, Method::Streaming,
+];
+struct Plans { expanded: Plan, factored: structured::Plan }
+impl Plans {
+    fn new(k: usize) -> Self {
+        Self { expanded: Plan::new(k), factored: structured::Plan::new(k) }
+    }
+    fn evaluate(&self,x:&[u32],y:&[u32],method:Method) -> Vec<u32> {
+        match method {
+            Method::Factored => self.factored.compute(x,y),
+            Method::Streaming => structured::streaming(self.expanded.k,x,y),
+            _ => compute(&self.expanded,x,y,method),
+        }
+    }
+}
+fn fresh(k:usize,x:&[u32],y:&[u32],method:Method)->Vec<u32>{
+    match method {
+        Method::Factored => structured::Plan::new(k).compute(x,y),
+        Method::Streaming => structured::streaming(k,x,y),
+        _ => compute(&Plan::new(k),x,y,method),
+    }
+}
 
 fn compute(plan: &Plan, x: &[u32], y: &[u32], method: Method) -> Vec<u32> {
     assert_eq!(x.len(), 1 << plan.k);
@@ -180,17 +205,17 @@ fn input(k: usize, seed: u64) -> (Vec<u32>, Vec<u32>) {
     };
     ((0..1usize << k).map(|_| next()).collect(), (0..4usize.pow(k as u32)).map(|_| next()).collect())
 }
-fn verify(k: usize, x: &[u32], y: &[u32], plan: &Plan) {
+fn verify(k: usize, x: &[u32], y: &[u32], plan: &Plans) {
     let want = reference(k, x, y);
     for method in METHODS {
-        assert_eq!(compute(plan, x, y, method), want, "k={k} {method:?}");
+        assert_eq!(plan.evaluate(x, y, method), want, "k={k} {method:?}");
     }
 }
 fn verify_all() {
     assert!(4u128 * u128::from(P - 1).pow(2) + u128::from(P - 1) <= u128::from(u64::MAX));
     let mut pairs = 0;
     for k in 1..=3 {
-        let plan = Plan::new(k);
+        let plan = Plans::new(k);
         for i in 0..1usize << k {
             for j in 0..4usize.pow(k as u32) {
                 let mut x = vec![0; 1 << k];
@@ -203,7 +228,7 @@ fn verify_all() {
     }
     let mut dense = 0;
     for k in 1..=8 {
-        let plan = Plan::new(k);
+        let plan = Plans::new(k);
         for seed in [1, 9, 12345, 999999] {
             let (x, y) = input(k, seed);
             verify(k, &x, &y, &plan);
@@ -214,18 +239,17 @@ fn verify_all() {
         verify(k, &x, &y, &plan);
         dense += 1;
     }
-    eprintln!("verified {pairs} basis pairs and {dense} dense/edge pairs across all four methods");
+    eprintln!("verified {pairs} basis pairs and {dense} dense/edge pairs across all six methods");
 }
-fn elapsed(k: usize, x: &[u32], y: &[u32], plan: &Plan, method: Method, cold: bool, reps: usize) -> Duration {
+fn elapsed(k: usize, x: &[u32], y: &[u32], plan: &Plans, method: Method, cold: bool, reps: usize) -> Duration {
     let start = Instant::now();
     for _ in 0..reps {
         let xx = black_box(x);
         let yy = black_box(y);
         if cold {
-            let fresh = Plan::new(black_box(k));
-            black_box(compute(&fresh, xx, yy, method));
+            black_box(fresh(black_box(k), xx, yy, method));
         } else {
-            black_box(compute(black_box(plan), xx, yy, method));
+            black_box(black_box(plan).evaluate(xx, yy, method));
         }
     }
     start.elapsed()
@@ -234,12 +258,12 @@ fn bench(min: usize, max: usize) {
     assert!(1 <= min && min <= max && max <= 8);
     println!("k,mode,method,samples,repetitions,median_ns,min_ns,max_ns");
     for k in min..=max {
-        let plan = Plan::new(k);
+        let plan = Plans::new(k);
         let (x, y) = input(k, 2026);
         verify(k, &x, &y, &plan);
         for cold in [true, false] {
-            let mut reps = [1; 4];
-            let mut values: [Vec<f64>; 4] = std::array::from_fn(|_| Vec::new());
+            let mut reps = [1; METHODS.len()];
+            let mut values: [Vec<f64>; METHODS.len()] = std::array::from_fn(|_| Vec::new());
             for (i, method) in METHODS.into_iter().enumerate() {
                 // Calibrate each candidate, including one untimed-for-report warm-up.
                 loop {
@@ -250,8 +274,8 @@ fn bench(min: usize, max: usize) {
             }
             // Rotate order to reduce fixed thermal/order bias.
             for sample in 0..9 {
-                for j in 0..4 {
-                    let i = (sample + j) % 4;
+                for j in 0..METHODS.len() {
+                    let i = (sample + j) % METHODS.len();
                     let ns = elapsed(k, &x, &y, &plan, METHODS[i], cold, reps[i]).as_secs_f64() * 1e9;
                     values[i].push(ns / reps[i] as f64);
                 }
