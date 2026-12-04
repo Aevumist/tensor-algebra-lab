@@ -1,0 +1,125 @@
+{
+  "field": "2013265921",
+  "basisPairs": 71,
+  "densePairs": 24,
+  "largeHybridPairs": 4,
+  "rows": [
+    {
+      "a": 2,
+      "k": 1,
+      "output": 5,
+      "direct": 6,
+      "hybrid": 6,
+      "selected": []
+    },
+    {
+      "a": 2,
+      "k": 2,
+      "output": 25,
+      "direct": 36,
+      "hybrid": 36,
+      "selected": []
+    },
+    {
+      "a": 2,
+      "k": 3,
+      "output": 125,
+      "direct": 216,
+      "hybrid": 216,
+      "selected": []
+    },
+    {
+      "a": 2,
+      "k": 4,
+      "output": 625,
+      "direct": 1296,
+      "hybrid": 1296,
+      "selected": []
+    },
+    {
+      "a": 2,
+      "k": 5,
+      "output": 3125,
+      "direct": 7776,
+      "hybrid": 7776,
+      "selected": []
+    },
+    {
+      "a": 2,
+      "k": 6,
+      "output": 15625,
+      "direct": 46656,
+      "hybrid": 46656,
+      "selected": []
+    },
+    {
+      "a": 2,
+      "k": 7,
+      "output": 78125,
+      "direct": 279936,
+      "hybrid": 272045,
+      "selected": [
+        2
+      ]
+    },
+    {
+      "a": 2,
+      "k": 8,
+      "output": 390625,
+      "direct": 1679616,
+      "hybrid": 1543362,
+      "selected": [
+        2,
+        3
+      ]
+    },
+    {
+      "a": 7,
+      "k": 1,
+      "output": 15,
+      "direct": 21,
+      "hybrid": 21,
+      "selected": []
+    },
+    {
+      "a": 7,
+      "k": 2,
+      "output": 225,
+      "direct": 441,
+      "hybrid": 441,
+      "selected": []
+    },
+    {
+      "a": 7,
+      "k": 3,
+      "output": 3375,
+      "direct": 9261,
+      "hybrid": 8520,
+      "selected": [
+        1
+      ]
+    },
+    {
+      "a": 7,
+      "k": 4,
+      "output": 50625,
+      "direct": 194481,
+      "hybrid": 161275,
+      "selected": [
+        1,
+        2
+      ]
+    },
+    {
+      "a": 7,
+      "k": 5,
+      "output": 759375,
+      "direct": 4084101,
+      "hybrid": 2913731,
+      "selected": [
+        1,
+        2
+      ]
+    }
+  ]
+}
