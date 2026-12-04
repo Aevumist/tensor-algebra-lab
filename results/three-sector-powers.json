@@ -1,0 +1,55 @@
+{
+  "field": "2013265921",
+  "basisPairs": 584,
+  "randomCases": 24,
+  "rows": [
+    {
+      "k": 1,
+      "sourceBudget": 5,
+      "independentMul": 6,
+      "independentAdd": 1,
+      "groupedMul": 6,
+      "groupedAdd": 1
+    },
+    {
+      "k": 2,
+      "sourceBudget": 25,
+      "independentMul": 36,
+      "independentAdd": 11,
+      "groupedMul": 34,
+      "groupedAdd": 39
+    },
+    {
+      "k": 3,
+      "sourceBudget": 125,
+      "independentMul": 216,
+      "independentAdd": 91,
+      "groupedMul": 198,
+      "groupedAdd": 343
+    },
+    {
+      "k": 4,
+      "sourceBudget": 625,
+      "independentMul": 1296,
+      "independentAdd": 671,
+      "groupedMul": 1126,
+      "groupedAdd": 2691
+    },
+    {
+      "k": 5,
+      "sourceBudget": 3125,
+      "independentMul": 7776,
+      "independentAdd": 4651,
+      "groupedMul": 6516,
+      "groupedAdd": 18691
+    },
+    {
+      "k": 6,
+      "sourceBudget": 15625,
+      "independentMul": 46656,
+      "independentAdd": 31031,
+      "groupedMul": 37144,
+      "groupedAdd": 123399
+    }
+  ]
+}
