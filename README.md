@@ -20,3 +20,7 @@ The goal is reproducible end-to-end prover acceleration at fixed proof semantics
 - OpenAI, [Euclidean geometry in the asymptotic spectrum of tensors](https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026), 2026-11-24.
 
 These are research manuscripts; asymptotic arithmetic bounds and their formalization scopes must be distinguished from finite-size implementation results.
+
+## Native CPU experiments
+
+See [the benchmark protocol](docs/native-benchmark.md) for exact correctness checks, a strong lazy-reduction baseline, and the fresh/reused-plan comparison. Native performance remains unmeasured until the local run.

@@ -1,0 +1,10 @@
+[package]
+name = "tensor-algebra-lab"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT"
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
