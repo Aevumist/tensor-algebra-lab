@@ -44,3 +44,5 @@ See [the benchmark protocol](docs/native-benchmark.md) for exact correctness che
 [Independent SHA-256/Merkle instruction scheduling](docs/sha256-merkle.md) preserves every compression and tree node, with measured native x86-64 timing and explicit limits.
 
 [WHIR STIR sparse partial Fourier transform](docs/whir-stir-sparse.md) derives and executes the exact joint subgroup weight map on Ziren 2.1 core schedule shapes, including a stronger typed direct control and a negative later-round timing result. This is classical FFT pruning, not a new exponent or proof-level acceleration.
+
+[Persistent low-rank LogUp-GKR responses](docs/logup-persistent-response.md) derives and executes a complete layer arithmetic schedule with an invertible rank-two shear and cached centered responses for consecutive identity-padded folds, including same-source and scale-only controls, original openings and adjacent layer claims. Strict savings and native timing are shape-dependent; this is not a Ziren runtime or end-to-end proof result.
