@@ -2,6 +2,8 @@
 
 ## Scope and reproducibility
 
+> **Source transcription correction (subsequent study):** ExtAlu's pinned multiplication assertion is `in1*in2-out`, not `out-in1*in2`. The historical C and symbolic variants reversed these five assertions per entry, including the source-form oracle. The feature ranks and degrees are sign-invariant, but the Horner-weighted message is not. See [the corrected skip study](joint-skip.md#scope-and-source-correction); historical measured source and samples remain unchanged.
+
 This independent study uses synthetic valid rows for **five complete explicit algebraic assertion sets** from Ziren's recursion machine. It does not run the Rust AIR extractor, actual executor, lookup proof, Fiat–Shamir transcript, native Ziren prover, or complete cryptographic proof. Row order is a documented logical coordinate order, not the Rust `repr(C)` layout. No commitment, protocol, field, security parameter, query count, proof statement, or hardness assumption is changed. The finite constructions here are elementary exact algebra, not implementations of the full 9/4 theorem or asymptotic tensor-network compressor.
 
 Source revision: [Ziren `6dfbec033e36ebf8231a785fb509fd0f5451f609`](https://github.com/ProjectZKM/Ziren/tree/6dfbec033e36ebf8231a785fb509fd0f5451f609). Relevant source:

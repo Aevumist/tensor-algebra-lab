@@ -1,0 +1,14 @@
+{
+  "schema": "joint-skip-common-factor-v1",
+  "p": 2130706433,
+  "frobenius_roots": 5,
+  "exceptional_inverse_root_commuting": 5,
+  "generic_noncommuting": 128,
+  "base_scalar_identity_checks": 64,
+  "high_quad_index_pairs": 120,
+  "high_cubic_index_triples": 3280,
+  "high_cubic_factored_second_pairs": 360,
+  "factored_schoolbook_raw_products_one_gated_ring_term": 10280,
+  "shared_fft_raw_products_one_gated_ring_term": 1873,
+  "scope": "Restricted one-inner-ring-product model with fixed F-linear pre/post maps; raw-product screen excludes other residual terms and all other costs. Not a general tensor-rank lower bound."
+}
