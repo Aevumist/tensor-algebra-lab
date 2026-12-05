@@ -1,0 +1,6285 @@
+{
+  "schema": "persistent-star-sumcheck-study-v1",
+  "base": {
+    "schema": "persistent-star-sumcheck-v1",
+    "field": 2013265921,
+    "challenge_field": "Fp",
+    "checks": {
+      "field": 4096,
+      "extension": 0,
+      "matrix": 125,
+      "response": 120,
+      "completeRuns": 27,
+      "oracleRounds": 36
+    },
+    "rows": [
+      {
+        "d": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "order": "star",
+        "rounds": 6,
+        "results": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 265,
+              "add": 243
+            },
+            "logical": 508,
+            "base_primitives": {
+              "mul": 265,
+              "add": 243
+            },
+            "base_logical": 508,
+            "steps": [
+              {
+                "kind": "round",
+                "start": 0,
+                "end": 1,
+                "c": {
+                  "mul": 154,
+                  "add": 118
+                }
+              },
+              {
+                "kind": "round",
+                "start": 1,
+                "end": 2,
+                "c": {
+                  "mul": 44,
+                  "add": 43
+                }
+              },
+              {
+                "kind": "round",
+                "start": 2,
+                "end": 3,
+                "c": {
+                  "mul": 25,
+                  "add": 29
+                }
+              },
+              {
+                "kind": "round",
+                "start": 3,
+                "end": 4,
+                "c": {
+                  "mul": 20,
+                  "add": 23
+                }
+              },
+              {
+                "kind": "round",
+                "start": 4,
+                "end": 5,
+                "c": {
+                  "mul": 13,
+                  "add": 17
+                }
+              },
+              {
+                "kind": "round",
+                "start": 5,
+                "end": 6,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 159,
+              "add": 186
+            },
+            "logical": 345,
+            "base_primitives": {
+              "mul": 159,
+              "add": 186
+            },
+            "base_logical": 345,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 3,
+                "center": 0,
+                "route": "direct",
+                "c": {
+                  "mul": 117,
+                  "add": 133
+                }
+              },
+              {
+                "kind": "round",
+                "start": 3,
+                "end": 4,
+                "c": {
+                  "mul": 20,
+                  "add": 23
+                }
+              },
+              {
+                "kind": "round",
+                "start": 4,
+                "end": 5,
+                "c": {
+                  "mul": 13,
+                  "add": 17
+                }
+              },
+              {
+                "kind": "round",
+                "start": 5,
+                "end": 6,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 159,
+              "add": 186
+            },
+            "logical": 345,
+            "base_primitives": {
+              "mul": 159,
+              "add": 186
+            },
+            "base_logical": 345,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 3,
+                "center": 0,
+                "route": "direct",
+                "c": {
+                  "mul": 117,
+                  "add": 133
+                }
+              },
+              {
+                "kind": "round",
+                "start": 3,
+                "end": 4,
+                "c": {
+                  "mul": 20,
+                  "add": 23
+                }
+              },
+              {
+                "kind": "round",
+                "start": 4,
+                "end": 5,
+                "c": {
+                  "mul": 13,
+                  "add": 17
+                }
+              },
+              {
+                "kind": "round",
+                "start": 5,
+                "end": 6,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          }
+        ],
+        "known_claim_cost": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 193,
+              "add": 196
+            }
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 151,
+              "add": 179
+            }
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 151,
+              "add": 179
+            }
+          }
+        ]
+      },
+      {
+        "d": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "order": "interleaved",
+        "rounds": 6,
+        "results": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 265,
+              "add": 240
+            },
+            "logical": 505,
+            "base_primitives": {
+              "mul": 265,
+              "add": 240
+            },
+            "base_logical": 505,
+            "steps": [
+              {
+                "kind": "round",
+                "start": 0,
+                "end": 1,
+                "c": {
+                  "mul": 154,
+                  "add": 118
+                }
+              },
+              {
+                "kind": "round",
+                "start": 1,
+                "end": 2,
+                "c": {
+                  "mul": 50,
+                  "add": 47
+                }
+              },
+              {
+                "kind": "round",
+                "start": 2,
+                "end": 3,
+                "c": {
+                  "mul": 26,
+                  "add": 27
+                }
+              },
+              {
+                "kind": "round",
+                "start": 3,
+                "end": 4,
+                "c": {
+                  "mul": 16,
+                  "add": 21
+                }
+              },
+              {
+                "kind": "round",
+                "start": 4,
+                "end": 5,
+                "c": {
+                  "mul": 10,
+                  "add": 14
+                }
+              },
+              {
+                "kind": "round",
+                "start": 5,
+                "end": 6,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 189,
+              "add": 206
+            },
+            "logical": 395,
+            "base_primitives": {
+              "mul": 189,
+              "add": 206
+            },
+            "base_logical": 395,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 1,
+                "center": 0,
+                "route": "direct",
+                "c": {
+                  "mul": 90,
+                  "add": 82
+                }
+              },
+              {
+                "kind": "star",
+                "start": 1,
+                "end": 3,
+                "center": 2,
+                "route": "direct",
+                "c": {
+                  "mul": 64,
+                  "add": 76
+                }
+              },
+              {
+                "kind": "round",
+                "start": 3,
+                "end": 4,
+                "c": {
+                  "mul": 16,
+                  "add": 21
+                }
+              },
+              {
+                "kind": "round",
+                "start": 4,
+                "end": 5,
+                "c": {
+                  "mul": 10,
+                  "add": 14
+                }
+              },
+              {
+                "kind": "round",
+                "start": 5,
+                "end": 6,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 189,
+              "add": 206
+            },
+            "logical": 395,
+            "base_primitives": {
+              "mul": 189,
+              "add": 206
+            },
+            "base_logical": 395,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 1,
+                "center": 0,
+                "route": "direct",
+                "c": {
+                  "mul": 90,
+                  "add": 82
+                }
+              },
+              {
+                "kind": "star",
+                "start": 1,
+                "end": 3,
+                "center": 2,
+                "route": "direct",
+                "c": {
+                  "mul": 64,
+                  "add": 76
+                }
+              },
+              {
+                "kind": "round",
+                "start": 3,
+                "end": 4,
+                "c": {
+                  "mul": 16,
+                  "add": 21
+                }
+              },
+              {
+                "kind": "round",
+                "start": 4,
+                "end": 5,
+                "c": {
+                  "mul": 10,
+                  "add": 14
+                }
+              },
+              {
+                "kind": "round",
+                "start": 5,
+                "end": 6,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          }
+        ],
+        "known_claim_cost": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 193,
+              "add": 193
+            }
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 181,
+              "add": 195
+            }
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 181,
+              "add": 195
+            }
+          }
+        ]
+      },
+      {
+        "d": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "order": "star",
+        "rounds": 12,
+        "results": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 6748,
+              "add": 6057
+            },
+            "logical": 12805,
+            "base_primitives": {
+              "mul": 6748,
+              "add": 6057
+            },
+            "base_logical": 12805,
+            "steps": [
+              {
+                "kind": "round",
+                "start": 0,
+                "end": 1,
+                "c": {
+                  "mul": 4290,
+                  "add": 3718
+                }
+              },
+              {
+                "kind": "round",
+                "start": 1,
+                "end": 2,
+                "c": {
+                  "mul": 1090,
+                  "add": 967
+                }
+              },
+              {
+                "kind": "round",
+                "start": 2,
+                "end": 3,
+                "c": {
+                  "mul": 570,
+                  "add": 535
+                }
+              },
+              {
+                "kind": "round",
+                "start": 3,
+                "end": 4,
+                "c": {
+                  "mul": 286,
+                  "add": 271
+                }
+              },
+              {
+                "kind": "round",
+                "start": 4,
+                "end": 5,
+                "c": {
+                  "mul": 168,
+                  "add": 187
+                }
+              },
+              {
+                "kind": "round",
+                "start": 5,
+                "end": 6,
+                "c": {
+                  "mul": 117,
+                  "add": 121
+                }
+              },
+              {
+                "kind": "round",
+                "start": 6,
+                "end": 7,
+                "c": {
+                  "mul": 100,
+                  "add": 103
+                }
+              },
+              {
+                "kind": "round",
+                "start": 7,
+                "end": 8,
+                "c": {
+                  "mul": 52,
+                  "add": 55
+                }
+              },
+              {
+                "kind": "round",
+                "start": 8,
+                "end": 9,
+                "c": {
+                  "mul": 34,
+                  "add": 43
+                }
+              },
+              {
+                "kind": "round",
+                "start": 9,
+                "end": 10,
+                "c": {
+                  "mul": 19,
+                  "add": 25
+                }
+              },
+              {
+                "kind": "round",
+                "start": 10,
+                "end": 11,
+                "c": {
+                  "mul": 13,
+                  "add": 19
+                }
+              },
+              {
+                "kind": "round",
+                "start": 11,
+                "end": 12,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 2712,
+              "add": 2743
+            },
+            "logical": 5455,
+            "base_primitives": {
+              "mul": 2712,
+              "add": 2743
+            },
+            "base_logical": 5455,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 6,
+                "center": 0,
+                "route": "direct",
+                "c": {
+                  "mul": 2519,
+                  "add": 2498
+                }
+              },
+              {
+                "kind": "star",
+                "start": 6,
+                "end": 10,
+                "center": 1,
+                "route": "direct",
+                "c": {
+                  "mul": 171,
+                  "add": 213
+                }
+              },
+              {
+                "kind": "round",
+                "start": 10,
+                "end": 11,
+                "c": {
+                  "mul": 13,
+                  "add": 19
+                }
+              },
+              {
+                "kind": "round",
+                "start": 11,
+                "end": 12,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 2712,
+              "add": 2743
+            },
+            "logical": 5455,
+            "base_primitives": {
+              "mul": 2712,
+              "add": 2743
+            },
+            "base_logical": 5455,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 6,
+                "center": 0,
+                "route": "direct",
+                "c": {
+                  "mul": 2519,
+                  "add": 2498
+                }
+              },
+              {
+                "kind": "star",
+                "start": 6,
+                "end": 10,
+                "center": 1,
+                "route": "direct",
+                "c": {
+                  "mul": 171,
+                  "add": 213
+                }
+              },
+              {
+                "kind": "round",
+                "start": 10,
+                "end": 11,
+                "c": {
+                  "mul": 13,
+                  "add": 19
+                }
+              },
+              {
+                "kind": "round",
+                "start": 11,
+                "end": 12,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          }
+        ],
+        "known_claim_cost": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 4636,
+              "add": 4266
+            }
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 2648,
+              "add": 2680
+            }
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 2648,
+              "add": 2680
+            }
+          }
+        ]
+      },
+      {
+        "d": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "order": "interleaved",
+        "rounds": 12,
+        "results": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 6829,
+              "add": 6026
+            },
+            "logical": 12855,
+            "base_primitives": {
+              "mul": 6829,
+              "add": 6026
+            },
+            "base_logical": 12855,
+            "steps": [
+              {
+                "kind": "round",
+                "start": 0,
+                "end": 1,
+                "c": {
+                  "mul": 4290,
+                  "add": 3718
+                }
+              },
+              {
+                "kind": "round",
+                "start": 1,
+                "end": 2,
+                "c": {
+                  "mul": 1154,
+                  "add": 1031
+                }
+              },
+              {
+                "kind": "round",
+                "start": 2,
+                "end": 3,
+                "c": {
+                  "mul": 578,
+                  "add": 519
+                }
+              },
+              {
+                "kind": "round",
+                "start": 3,
+                "end": 4,
+                "c": {
+                  "mul": 322,
+                  "add": 295
+                }
+              },
+              {
+                "kind": "round",
+                "start": 4,
+                "end": 5,
+                "c": {
+                  "mul": 162,
+                  "add": 151
+                }
+              },
+              {
+                "kind": "round",
+                "start": 5,
+                "end": 6,
+                "c": {
+                  "mul": 130,
+                  "add": 119
+                }
+              },
+              {
+                "kind": "round",
+                "start": 6,
+                "end": 7,
+                "c": {
+                  "mul": 82,
+                  "add": 71
+                }
+              },
+              {
+                "kind": "round",
+                "start": 7,
+                "end": 8,
+                "c": {
+                  "mul": 50,
+                  "add": 47
+                }
+              },
+              {
+                "kind": "round",
+                "start": 8,
+                "end": 9,
+                "c": {
+                  "mul": 26,
+                  "add": 27
+                }
+              },
+              {
+                "kind": "round",
+                "start": 9,
+                "end": 10,
+                "c": {
+                  "mul": 16,
+                  "add": 21
+                }
+              },
+              {
+                "kind": "round",
+                "start": 10,
+                "end": 11,
+                "c": {
+                  "mul": 10,
+                  "add": 14
+                }
+              },
+              {
+                "kind": "round",
+                "start": 11,
+                "end": 12,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 4121,
+              "add": 3920
+            },
+            "logical": 8041,
+            "base_primitives": {
+              "mul": 4121,
+              "add": 3920
+            },
+            "base_logical": 8041,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 1,
+                "center": 0,
+                "route": "direct",
+                "c": {
+                  "mul": 2242,
+                  "add": 2022
+                }
+              },
+              {
+                "kind": "star",
+                "start": 1,
+                "end": 3,
+                "center": 2,
+                "route": "direct",
+                "c": {
+                  "mul": 1252,
+                  "add": 1214
+                }
+              },
+              {
+                "kind": "star",
+                "start": 3,
+                "end": 5,
+                "center": 3,
+                "route": "direct",
+                "c": {
+                  "mul": 372,
+                  "add": 390
+                }
+              },
+              {
+                "kind": "star",
+                "start": 5,
+                "end": 7,
+                "center": 1,
+                "route": "direct",
+                "c": {
+                  "mul": 156,
+                  "add": 170
+                }
+              },
+              {
+                "kind": "star",
+                "start": 7,
+                "end": 9,
+                "center": 2,
+                "route": "direct",
+                "c": {
+                  "mul": 64,
+                  "add": 76
+                }
+              },
+              {
+                "kind": "round",
+                "start": 9,
+                "end": 10,
+                "c": {
+                  "mul": 16,
+                  "add": 21
+                }
+              },
+              {
+                "kind": "round",
+                "start": 10,
+                "end": 11,
+                "c": {
+                  "mul": 10,
+                  "add": 14
+                }
+              },
+              {
+                "kind": "round",
+                "start": 11,
+                "end": 12,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 4121,
+              "add": 3920
+            },
+            "logical": 8041,
+            "base_primitives": {
+              "mul": 4121,
+              "add": 3920
+            },
+            "base_logical": 8041,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 1,
+                "center": 0,
+                "route": "direct",
+                "c": {
+                  "mul": 2242,
+                  "add": 2022
+                }
+              },
+              {
+                "kind": "star",
+                "start": 1,
+                "end": 3,
+                "center": 2,
+                "route": "direct",
+                "c": {
+                  "mul": 1252,
+                  "add": 1214
+                }
+              },
+              {
+                "kind": "star",
+                "start": 3,
+                "end": 5,
+                "center": 3,
+                "route": "direct",
+                "c": {
+                  "mul": 372,
+                  "add": 390
+                }
+              },
+              {
+                "kind": "star",
+                "start": 5,
+                "end": 7,
+                "center": 1,
+                "route": "direct",
+                "c": {
+                  "mul": 156,
+                  "add": 170
+                }
+              },
+              {
+                "kind": "star",
+                "start": 7,
+                "end": 9,
+                "center": 2,
+                "route": "direct",
+                "c": {
+                  "mul": 64,
+                  "add": 76
+                }
+              },
+              {
+                "kind": "round",
+                "start": 9,
+                "end": 10,
+                "c": {
+                  "mul": 16,
+                  "add": 21
+                }
+              },
+              {
+                "kind": "round",
+                "start": 10,
+                "end": 11,
+                "c": {
+                  "mul": 10,
+                  "add": 14
+                }
+              },
+              {
+                "kind": "round",
+                "start": 11,
+                "end": 12,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          }
+        ],
+        "known_claim_cost": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 4717,
+              "add": 4235
+            }
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 4057,
+              "add": 3825
+            }
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 4057,
+              "add": 3825
+            }
+          }
+        ]
+      },
+      {
+        "d": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "order": "star",
+        "rounds": 18,
+        "results": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 201775,
+              "add": 189875
+            },
+            "logical": 391650,
+            "base_primitives": {
+              "mul": 201775,
+              "add": 189875
+            },
+            "base_logical": 391650,
+            "steps": [
+              {
+                "kind": "round",
+                "start": 0,
+                "end": 1,
+                "c": {
+                  "mul": 132610,
+                  "add": 123910
+                }
+              },
+              {
+                "kind": "round",
+                "start": 1,
+                "end": 2,
+                "c": {
+                  "mul": 33282,
+                  "add": 31239
+                }
+              },
+              {
+                "kind": "round",
+                "start": 2,
+                "end": 3,
+                "c": {
+                  "mul": 16642,
+                  "add": 15623
+                }
+              },
+              {
+                "kind": "round",
+                "start": 3,
+                "end": 4,
+                "c": {
+                  "mul": 8546,
+                  "add": 8263
+                }
+              },
+              {
+                "kind": "round",
+                "start": 4,
+                "end": 5,
+                "c": {
+                  "mul": 4274,
+                  "add": 4135
+                }
+              },
+              {
+                "kind": "round",
+                "start": 5,
+                "end": 6,
+                "c": {
+                  "mul": 2138,
+                  "add": 2071
+                }
+              },
+              {
+                "kind": "round",
+                "start": 6,
+                "end": 7,
+                "c": {
+                  "mul": 1294,
+                  "add": 1487
+                }
+              },
+              {
+                "kind": "round",
+                "start": 7,
+                "end": 8,
+                "c": {
+                  "mul": 904,
+                  "add": 971
+                }
+              },
+              {
+                "kind": "round",
+                "start": 8,
+                "end": 9,
+                "c": {
+                  "mul": 709,
+                  "add": 713
+                }
+              },
+              {
+                "kind": "round",
+                "start": 9,
+                "end": 10,
+                "c": {
+                  "mul": 644,
+                  "add": 647
+                }
+              },
+              {
+                "kind": "round",
+                "start": 10,
+                "end": 11,
+                "c": {
+                  "mul": 324,
+                  "add": 327
+                }
+              },
+              {
+                "kind": "round",
+                "start": 11,
+                "end": 12,
+                "c": {
+                  "mul": 164,
+                  "add": 167
+                }
+              },
+              {
+                "kind": "round",
+                "start": 12,
+                "end": 13,
+                "c": {
+                  "mul": 112,
+                  "add": 143
+                }
+              },
+              {
+                "kind": "round",
+                "start": 13,
+                "end": 14,
+                "c": {
+                  "mul": 58,
+                  "add": 75
+                }
+              },
+              {
+                "kind": "round",
+                "start": 14,
+                "end": 15,
+                "c": {
+                  "mul": 31,
+                  "add": 41
+                }
+              },
+              {
+                "kind": "round",
+                "start": 15,
+                "end": 16,
+                "c": {
+                  "mul": 21,
+                  "add": 31
+                }
+              },
+              {
+                "kind": "round",
+                "start": 16,
+                "end": 17,
+                "c": {
+                  "mul": 13,
+                  "add": 19
+                }
+              },
+              {
+                "kind": "round",
+                "start": 17,
+                "end": 18,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 70447,
+              "add": 68409
+            },
+            "logical": 138856,
+            "base_primitives": {
+              "mul": 70447,
+              "add": 68409
+            },
+            "base_logical": 138856,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 9,
+                "center": 0,
+                "route": "direct",
+                "c": {
+                  "mul": 69453,
+                  "add": 67255
+                }
+              },
+              {
+                "kind": "star",
+                "start": 9,
+                "end": 15,
+                "center": 1,
+                "route": "direct",
+                "c": {
+                  "mul": 951,
+                  "add": 1091
+                }
+              },
+              {
+                "kind": "round",
+                "start": 15,
+                "end": 16,
+                "c": {
+                  "mul": 21,
+                  "add": 31
+                }
+              },
+              {
+                "kind": "round",
+                "start": 16,
+                "end": 17,
+                "c": {
+                  "mul": 13,
+                  "add": 19
+                }
+              },
+              {
+                "kind": "round",
+                "start": 17,
+                "end": 18,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 49967,
+              "add": 64505
+            },
+            "logical": 114472,
+            "base_primitives": {
+              "mul": 49967,
+              "add": 64505
+            },
+            "base_logical": 114472,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 9,
+                "center": 0,
+                "route": "cross",
+                "order": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "diagonal_cache_words": 1024,
+                "response_words": 512,
+                "c": {
+                  "mul": 48973,
+                  "add": 63351
+                }
+              },
+              {
+                "kind": "star",
+                "start": 9,
+                "end": 15,
+                "center": 1,
+                "route": "direct",
+                "c": {
+                  "mul": 951,
+                  "add": 1091
+                }
+              },
+              {
+                "kind": "round",
+                "start": 15,
+                "end": 16,
+                "c": {
+                  "mul": 21,
+                  "add": 31
+                }
+              },
+              {
+                "kind": "round",
+                "start": 16,
+                "end": 17,
+                "c": {
+                  "mul": 13,
+                  "add": 19
+                }
+              },
+              {
+                "kind": "round",
+                "start": 17,
+                "end": 18,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          }
+        ],
+        "known_claim_cost": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 135727,
+              "add": 128436
+            }
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 69935,
+              "add": 67898
+            }
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 49455,
+              "add": 63994
+            }
+          }
+        ]
+      },
+      {
+        "d": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "order": "interleaved",
+        "rounds": 18,
+        "results": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 204409,
+              "add": 191156
+            },
+            "logical": 395565,
+            "base_primitives": {
+              "mul": 204409,
+              "add": 191156
+            },
+            "base_logical": 395565,
+            "steps": [
+              {
+                "kind": "round",
+                "start": 0,
+                "end": 1,
+                "c": {
+                  "mul": 132610,
+                  "add": 123910
+                }
+              },
+              {
+                "kind": "round",
+                "start": 1,
+                "end": 2,
+                "c": {
+                  "mul": 33794,
+                  "add": 31751
+                }
+              },
+              {
+                "kind": "round",
+                "start": 2,
+                "end": 3,
+                "c": {
+                  "mul": 16898,
+                  "add": 15879
+                }
+              },
+              {
+                "kind": "round",
+                "start": 3,
+                "end": 4,
+                "c": {
+                  "mul": 8706,
+                  "add": 8199
+                }
+              },
+              {
+                "kind": "round",
+                "start": 4,
+                "end": 5,
+                "c": {
+                  "mul": 4354,
+                  "add": 4103
+                }
+              },
+              {
+                "kind": "round",
+                "start": 5,
+                "end": 6,
+                "c": {
+                  "mul": 3330,
+                  "add": 3079
+                }
+              },
+              {
+                "kind": "round",
+                "start": 6,
+                "end": 7,
+                "c": {
+                  "mul": 2178,
+                  "add": 1927
+                }
+              },
+              {
+                "kind": "round",
+                "start": 7,
+                "end": 8,
+                "c": {
+                  "mul": 1154,
+                  "add": 1031
+                }
+              },
+              {
+                "kind": "round",
+                "start": 8,
+                "end": 9,
+                "c": {
+                  "mul": 578,
+                  "add": 519
+                }
+              },
+              {
+                "kind": "round",
+                "start": 9,
+                "end": 10,
+                "c": {
+                  "mul": 322,
+                  "add": 295
+                }
+              },
+              {
+                "kind": "round",
+                "start": 10,
+                "end": 11,
+                "c": {
+                  "mul": 162,
+                  "add": 151
+                }
+              },
+              {
+                "kind": "round",
+                "start": 11,
+                "end": 12,
+                "c": {
+                  "mul": 130,
+                  "add": 119
+                }
+              },
+              {
+                "kind": "round",
+                "start": 12,
+                "end": 13,
+                "c": {
+                  "mul": 82,
+                  "add": 71
+                }
+              },
+              {
+                "kind": "round",
+                "start": 13,
+                "end": 14,
+                "c": {
+                  "mul": 50,
+                  "add": 47
+                }
+              },
+              {
+                "kind": "round",
+                "start": 14,
+                "end": 15,
+                "c": {
+                  "mul": 26,
+                  "add": 27
+                }
+              },
+              {
+                "kind": "round",
+                "start": 15,
+                "end": 16,
+                "c": {
+                  "mul": 16,
+                  "add": 21
+                }
+              },
+              {
+                "kind": "round",
+                "start": 16,
+                "end": 17,
+                "c": {
+                  "mul": 10,
+                  "add": 14
+                }
+              },
+              {
+                "kind": "round",
+                "start": 17,
+                "end": 18,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 116133,
+              "add": 110650
+            },
+            "logical": 226783,
+            "base_primitives": {
+              "mul": 116133,
+              "add": 110650
+            },
+            "base_logical": 226783,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 1,
+                "center": 0,
+                "route": "direct",
+                "c": {
+                  "mul": 67074,
+                  "add": 63238
+                }
+              },
+              {
+                "kind": "star",
+                "start": 1,
+                "end": 3,
+                "center": 2,
+                "route": "direct",
+                "c": {
+                  "mul": 34564,
+                  "add": 33166
+                }
+              },
+              {
+                "kind": "star",
+                "start": 3,
+                "end": 5,
+                "center": 3,
+                "route": "direct",
+                "c": {
+                  "mul": 9092,
+                  "add": 8910
+                }
+              },
+              {
+                "kind": "star",
+                "start": 5,
+                "end": 7,
+                "center": 1,
+                "route": "direct",
+                "c": {
+                  "mul": 3524,
+                  "add": 3438
+                }
+              },
+              {
+                "kind": "star",
+                "start": 7,
+                "end": 9,
+                "center": 2,
+                "route": "direct",
+                "c": {
+                  "mul": 1252,
+                  "add": 1214
+                }
+              },
+              {
+                "kind": "star",
+                "start": 9,
+                "end": 11,
+                "center": 3,
+                "route": "direct",
+                "c": {
+                  "mul": 372,
+                  "add": 390
+                }
+              },
+              {
+                "kind": "star",
+                "start": 11,
+                "end": 13,
+                "center": 1,
+                "route": "direct",
+                "c": {
+                  "mul": 156,
+                  "add": 170
+                }
+              },
+              {
+                "kind": "star",
+                "start": 13,
+                "end": 15,
+                "center": 2,
+                "route": "direct",
+                "c": {
+                  "mul": 64,
+                  "add": 76
+                }
+              },
+              {
+                "kind": "round",
+                "start": 15,
+                "end": 16,
+                "c": {
+                  "mul": 16,
+                  "add": 21
+                }
+              },
+              {
+                "kind": "round",
+                "start": 16,
+                "end": 17,
+                "c": {
+                  "mul": 10,
+                  "add": 14
+                }
+              },
+              {
+                "kind": "round",
+                "start": 17,
+                "end": 18,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 87461,
+              "add": 108602
+            },
+            "logical": 196063,
+            "base_primitives": {
+              "mul": 87461,
+              "add": 108602
+            },
+            "base_logical": 196063,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 1,
+                "center": 0,
+                "route": "cross",
+                "order": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "diagonal_cache_words": 1024,
+                "response_words": 512,
+                "c": {
+                  "mul": 46594,
+                  "add": 59334
+                }
+              },
+              {
+                "kind": "star",
+                "start": 1,
+                "end": 3,
+                "center": 2,
+                "route": "cross",
+                "order": [
+                  2,
+                  0,
+                  1,
+                  3
+                ],
+                "diagonal_cache_words": 512,
+                "response_words": 512,
+                "c": {
+                  "mul": 26372,
+                  "add": 35022
+                }
+              },
+              {
+                "kind": "star",
+                "start": 3,
+                "end": 5,
+                "center": 3,
+                "route": "direct",
+                "c": {
+                  "mul": 9092,
+                  "add": 8910
+                }
+              },
+              {
+                "kind": "star",
+                "start": 5,
+                "end": 7,
+                "center": 1,
+                "route": "direct",
+                "c": {
+                  "mul": 3524,
+                  "add": 3438
+                }
+              },
+              {
+                "kind": "star",
+                "start": 7,
+                "end": 9,
+                "center": 2,
+                "route": "direct",
+                "c": {
+                  "mul": 1252,
+                  "add": 1214
+                }
+              },
+              {
+                "kind": "star",
+                "start": 9,
+                "end": 11,
+                "center": 3,
+                "route": "direct",
+                "c": {
+                  "mul": 372,
+                  "add": 390
+                }
+              },
+              {
+                "kind": "star",
+                "start": 11,
+                "end": 13,
+                "center": 1,
+                "route": "direct",
+                "c": {
+                  "mul": 156,
+                  "add": 170
+                }
+              },
+              {
+                "kind": "star",
+                "start": 13,
+                "end": 15,
+                "center": 2,
+                "route": "direct",
+                "c": {
+                  "mul": 64,
+                  "add": 76
+                }
+              },
+              {
+                "kind": "round",
+                "start": 15,
+                "end": 16,
+                "c": {
+                  "mul": 16,
+                  "add": 21
+                }
+              },
+              {
+                "kind": "round",
+                "start": 16,
+                "end": 17,
+                "c": {
+                  "mul": 10,
+                  "add": 14
+                }
+              },
+              {
+                "kind": "round",
+                "start": 17,
+                "end": 18,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          }
+        ],
+        "known_claim_cost": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 138361,
+              "add": 129717
+            }
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 115621,
+              "add": 109883
+            }
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 86949,
+              "add": 108091
+            }
+          }
+        ]
+      },
+      {
+        "d": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "order": "star",
+        "rounds": 24,
+        "results": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 5565506,
+              "add": 6528669
+            },
+            "logical": 12094175,
+            "base_primitives": {
+              "mul": 5565506,
+              "add": 6528669
+            },
+            "base_logical": 12094175,
+            "steps": [
+              {
+                "kind": "round",
+                "start": 0,
+                "end": 1,
+                "c": {
+                  "mul": 3682306,
+                  "add": 4333574
+                }
+              },
+              {
+                "kind": "round",
+                "start": 1,
+                "end": 2,
+                "c": {
+                  "mul": 921602,
+                  "add": 1085447
+                }
+              },
+              {
+                "kind": "round",
+                "start": 2,
+                "end": 3,
+                "c": {
+                  "mul": 460802,
+                  "add": 542727
+                }
+              },
+              {
+                "kind": "round",
+                "start": 3,
+                "end": 4,
+                "c": {
+                  "mul": 230402,
+                  "add": 271367
+                }
+              },
+              {
+                "kind": "round",
+                "start": 4,
+                "end": 5,
+                "c": {
+                  "mul": 125314,
+                  "add": 135431
+                }
+              },
+              {
+                "kind": "round",
+                "start": 5,
+                "end": 6,
+                "c": {
+                  "mul": 62658,
+                  "add": 67719
+                }
+              },
+              {
+                "kind": "round",
+                "start": 6,
+                "end": 7,
+                "c": {
+                  "mul": 31330,
+                  "add": 33863
+                }
+              },
+              {
+                "kind": "round",
+                "start": 7,
+                "end": 8,
+                "c": {
+                  "mul": 15666,
+                  "add": 16935
+                }
+              },
+              {
+                "kind": "round",
+                "start": 8,
+                "end": 9,
+                "c": {
+                  "mul": 9754,
+                  "add": 12311
+                }
+              },
+              {
+                "kind": "round",
+                "start": 9,
+                "end": 10,
+                "c": {
+                  "mul": 6670,
+                  "add": 8207
+                }
+              },
+              {
+                "kind": "round",
+                "start": 10,
+                "end": 11,
+                "c": {
+                  "mul": 5128,
+                  "add": 6155
+                }
+              },
+              {
+                "kind": "round",
+                "start": 11,
+                "end": 12,
+                "c": {
+                  "mul": 4357,
+                  "add": 5129
+                }
+              },
+              {
+                "kind": "round",
+                "start": 12,
+                "end": 13,
+                "c": {
+                  "mul": 4612,
+                  "add": 4615
+                }
+              },
+              {
+                "kind": "round",
+                "start": 13,
+                "end": 14,
+                "c": {
+                  "mul": 2308,
+                  "add": 2311
+                }
+              },
+              {
+                "kind": "round",
+                "start": 14,
+                "end": 15,
+                "c": {
+                  "mul": 1156,
+                  "add": 1159
+                }
+              },
+              {
+                "kind": "round",
+                "start": 15,
+                "end": 16,
+                "c": {
+                  "mul": 580,
+                  "add": 583
+                }
+              },
+              {
+                "kind": "round",
+                "start": 16,
+                "end": 17,
+                "c": {
+                  "mul": 412,
+                  "add": 535
+                }
+              },
+              {
+                "kind": "round",
+                "start": 17,
+                "end": 18,
+                "c": {
+                  "mul": 208,
+                  "add": 271
+                }
+              },
+              {
+                "kind": "round",
+                "start": 18,
+                "end": 19,
+                "c": {
+                  "mul": 106,
+                  "add": 139
+                }
+              },
+              {
+                "kind": "round",
+                "start": 19,
+                "end": 20,
+                "c": {
+                  "mul": 55,
+                  "add": 73
+                }
+              },
+              {
+                "kind": "round",
+                "start": 20,
+                "end": 21,
+                "c": {
+                  "mul": 37,
+                  "add": 55
+                }
+              },
+              {
+                "kind": "round",
+                "start": 21,
+                "end": 22,
+                "c": {
+                  "mul": 21,
+                  "add": 31
+                }
+              },
+              {
+                "kind": "round",
+                "start": 22,
+                "end": 23,
+                "c": {
+                  "mul": 13,
+                  "add": 19
+                }
+              },
+              {
+                "kind": "round",
+                "start": 23,
+                "end": 24,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 1872462,
+              "add": 2217139
+            },
+            "logical": 4089601,
+            "base_primitives": {
+              "mul": 1872462,
+              "add": 2217139
+            },
+            "base_logical": 4089601,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 12,
+                "center": 0,
+                "route": "direct",
+                "c": {
+                  "mul": 1867027,
+                  "add": 2210380
+                }
+              },
+              {
+                "kind": "star",
+                "start": 12,
+                "end": 20,
+                "center": 1,
+                "route": "direct",
+                "c": {
+                  "mul": 5355,
+                  "add": 6641
+                }
+              },
+              {
+                "kind": "round",
+                "start": 20,
+                "end": 21,
+                "c": {
+                  "mul": 37,
+                  "add": 55
+                }
+              },
+              {
+                "kind": "round",
+                "start": 21,
+                "end": 22,
+                "c": {
+                  "mul": 21,
+                  "add": 31
+                }
+              },
+              {
+                "kind": "round",
+                "start": 22,
+                "end": 23,
+                "c": {
+                  "mul": 13,
+                  "add": 19
+                }
+              },
+              {
+                "kind": "round",
+                "start": 23,
+                "end": 24,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 1126990,
+              "add": 1592243
+            },
+            "logical": 2719233,
+            "base_primitives": {
+              "mul": 1126990,
+              "add": 1592243
+            },
+            "base_logical": 2719233,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 12,
+                "center": 0,
+                "route": "cross",
+                "order": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "diagonal_cache_words": 8192,
+                "response_words": 4096,
+                "c": {
+                  "mul": 1121555,
+                  "add": 1585484
+                }
+              },
+              {
+                "kind": "star",
+                "start": 12,
+                "end": 20,
+                "center": 1,
+                "route": "direct",
+                "c": {
+                  "mul": 5355,
+                  "add": 6641
+                }
+              },
+              {
+                "kind": "round",
+                "start": 20,
+                "end": 21,
+                "c": {
+                  "mul": 37,
+                  "add": 55
+                }
+              },
+              {
+                "kind": "round",
+                "start": 21,
+                "end": 22,
+                "c": {
+                  "mul": 21,
+                  "add": 31
+                }
+              },
+              {
+                "kind": "round",
+                "start": 22,
+                "end": 23,
+                "c": {
+                  "mul": 13,
+                  "add": 19
+                }
+              },
+              {
+                "kind": "round",
+                "start": 23,
+                "end": 24,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          }
+        ],
+        "known_claim_cost": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 3726402,
+              "add": 4365982
+            }
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 1868366,
+              "add": 2213044
+            }
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 1122894,
+              "add": 1588148
+            }
+          }
+        ]
+      },
+      {
+        "d": [
+          8,
+          16,
+          8,
+          8,
+          16,
+          8
+        ],
+        "order": "star",
+        "rounds": 20,
+        "results": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 374725,
+              "add": 423681
+            },
+            "logical": 798406,
+            "base_primitives": {
+              "mul": 374725,
+              "add": 423681
+            },
+            "base_logical": 798406,
+            "steps": [
+              {
+                "kind": "round",
+                "start": 0,
+                "end": 1,
+                "c": {
+                  "mul": 232450,
+                  "add": 272390
+                }
+              },
+              {
+                "kind": "round",
+                "start": 1,
+                "end": 2,
+                "c": {
+                  "mul": 58370,
+                  "add": 68615
+                }
+              },
+              {
+                "kind": "round",
+                "start": 2,
+                "end": 3,
+                "c": {
+                  "mul": 33282,
+                  "add": 32263
+                }
+              },
+              {
+                "kind": "round",
+                "start": 3,
+                "end": 4,
+                "c": {
+                  "mul": 17090,
+                  "add": 17031
+                }
+              },
+              {
+                "kind": "round",
+                "start": 4,
+                "end": 5,
+                "c": {
+                  "mul": 12642,
+                  "add": 12359
+                }
+              },
+              {
+                "kind": "round",
+                "start": 5,
+                "end": 6,
+                "c": {
+                  "mul": 8370,
+                  "add": 7975
+                }
+              },
+              {
+                "kind": "round",
+                "start": 6,
+                "end": 7,
+                "c": {
+                  "mul": 4186,
+                  "add": 3991
+                }
+              },
+              {
+                "kind": "round",
+                "start": 7,
+                "end": 8,
+                "c": {
+                  "mul": 2574,
+                  "add": 2959
+                }
+              },
+              {
+                "kind": "round",
+                "start": 8,
+                "end": 9,
+                "c": {
+                  "mul": 1800,
+                  "add": 1931
+                }
+              },
+              {
+                "kind": "round",
+                "start": 9,
+                "end": 10,
+                "c": {
+                  "mul": 1413,
+                  "add": 1417
+                }
+              },
+              {
+                "kind": "round",
+                "start": 10,
+                "end": 11,
+                "c": {
+                  "mul": 1188,
+                  "add": 1223
+                }
+              },
+              {
+                "kind": "round",
+                "start": 11,
+                "end": 12,
+                "c": {
+                  "mul": 596,
+                  "add": 615
+                }
+              },
+              {
+                "kind": "round",
+                "start": 12,
+                "end": 13,
+                "c": {
+                  "mul": 300,
+                  "add": 311
+                }
+              },
+              {
+                "kind": "round",
+                "start": 13,
+                "end": 14,
+                "c": {
+                  "mul": 220,
+                  "add": 279
+                }
+              },
+              {
+                "kind": "round",
+                "start": 14,
+                "end": 15,
+                "c": {
+                  "mul": 112,
+                  "add": 143
+                }
+              },
+              {
+                "kind": "round",
+                "start": 15,
+                "end": 16,
+                "c": {
+                  "mul": 58,
+                  "add": 75
+                }
+              },
+              {
+                "kind": "round",
+                "start": 16,
+                "end": 17,
+                "c": {
+                  "mul": 31,
+                  "add": 41
+                }
+              },
+              {
+                "kind": "round",
+                "start": 17,
+                "end": 18,
+                "c": {
+                  "mul": 21,
+                  "add": 31
+                }
+              },
+              {
+                "kind": "round",
+                "start": 18,
+                "end": 19,
+                "c": {
+                  "mul": 13,
+                  "add": 19
+                }
+              },
+              {
+                "kind": "round",
+                "start": 19,
+                "end": 20,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 124363,
+              "add": 148943
+            },
+            "logical": 273306,
+            "base_primitives": {
+              "mul": 124363,
+              "add": 148943
+            },
+            "base_logical": 273306,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 10,
+                "center": 0,
+                "route": "direct",
+                "c": {
+                  "mul": 122575,
+                  "add": 146878
+                }
+              },
+              {
+                "kind": "star",
+                "start": 10,
+                "end": 13,
+                "center": 2,
+                "route": "direct",
+                "c": {
+                  "mul": 1422,
+                  "add": 1533
+                }
+              },
+              {
+                "kind": "star",
+                "start": 13,
+                "end": 17,
+                "center": 1,
+                "route": "direct",
+                "c": {
+                  "mul": 323,
+                  "add": 469
+                }
+              },
+              {
+                "kind": "round",
+                "start": 17,
+                "end": 18,
+                "c": {
+                  "mul": 21,
+                  "add": 31
+                }
+              },
+              {
+                "kind": "round",
+                "start": 18,
+                "end": 19,
+                "c": {
+                  "mul": 13,
+                  "add": 19
+                }
+              },
+              {
+                "kind": "round",
+                "start": 19,
+                "end": 20,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 116171,
+              "add": 139727
+            },
+            "logical": 255898,
+            "base_primitives": {
+              "mul": 116171,
+              "add": 139727
+            },
+            "base_logical": 255898,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 10,
+                "center": 0,
+                "route": "cross",
+                "order": [
+                  0,
+                  2,
+                  1,
+                  3
+                ],
+                "diagonal_cache_words": 1024,
+                "response_words": 1024,
+                "c": {
+                  "mul": 114383,
+                  "add": 137662
+                }
+              },
+              {
+                "kind": "star",
+                "start": 10,
+                "end": 13,
+                "center": 2,
+                "route": "direct",
+                "c": {
+                  "mul": 1422,
+                  "add": 1533
+                }
+              },
+              {
+                "kind": "star",
+                "start": 13,
+                "end": 17,
+                "center": 1,
+                "route": "direct",
+                "c": {
+                  "mul": 323,
+                  "add": 469
+                }
+              },
+              {
+                "kind": "round",
+                "start": 17,
+                "end": 18,
+                "c": {
+                  "mul": 21,
+                  "add": 31
+                }
+              },
+              {
+                "kind": "round",
+                "start": 18,
+                "end": 19,
+                "c": {
+                  "mul": 13,
+                  "add": 19
+                }
+              },
+              {
+                "kind": "round",
+                "start": 19,
+                "end": 20,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          }
+        ],
+        "known_claim_cost": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 259013,
+              "add": 288514
+            }
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 123339,
+              "add": 147920
+            }
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 115147,
+              "add": 138704
+            }
+          }
+        ]
+      },
+      {
+        "d": [
+          16,
+          8,
+          16,
+          16,
+          8,
+          16
+        ],
+        "order": "star",
+        "rounds": 22,
+        "results": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 1415228,
+              "add": 1638031
+            },
+            "logical": 3053259,
+            "base_primitives": {
+              "mul": 1415228,
+              "add": 1638031
+            },
+            "base_logical": 3053259,
+            "steps": [
+              {
+                "kind": "round",
+                "start": 0,
+                "end": 1,
+                "c": {
+                  "mul": 923650,
+                  "add": 1085446
+                }
+              },
+              {
+                "kind": "round",
+                "start": 1,
+                "end": 2,
+                "c": {
+                  "mul": 231426,
+                  "add": 272391
+                }
+              },
+              {
+                "kind": "round",
+                "start": 2,
+                "end": 3,
+                "c": {
+                  "mul": 115714,
+                  "add": 136199
+                }
+              },
+              {
+                "kind": "round",
+                "start": 3,
+                "end": 4,
+                "c": {
+                  "mul": 66050,
+                  "add": 64007
+                }
+              },
+              {
+                "kind": "round",
+                "start": 4,
+                "end": 5,
+                "c": {
+                  "mul": 33986,
+                  "add": 33927
+                }
+              },
+              {
+                "kind": "round",
+                "start": 5,
+                "end": 6,
+                "c": {
+                  "mul": 16994,
+                  "add": 16967
+                }
+              },
+              {
+                "kind": "round",
+                "start": 6,
+                "end": 7,
+                "c": {
+                  "mul": 8498,
+                  "add": 8487
+                }
+              },
+              {
+                "kind": "round",
+                "start": 7,
+                "end": 8,
+                "c": {
+                  "mul": 5146,
+                  "add": 6039
+                }
+              },
+              {
+                "kind": "round",
+                "start": 8,
+                "end": 9,
+                "c": {
+                  "mul": 3598,
+                  "add": 3983
+                }
+              },
+              {
+                "kind": "round",
+                "start": 9,
+                "end": 10,
+                "c": {
+                  "mul": 2824,
+                  "add": 2955
+                }
+              },
+              {
+                "kind": "round",
+                "start": 10,
+                "end": 11,
+                "c": {
+                  "mul": 2437,
+                  "add": 2441
+                }
+              },
+              {
+                "kind": "round",
+                "start": 11,
+                "end": 12,
+                "c": {
+                  "mul": 2372,
+                  "add": 2439
+                }
+              },
+              {
+                "kind": "round",
+                "start": 12,
+                "end": 13,
+                "c": {
+                  "mul": 1188,
+                  "add": 1223
+                }
+              },
+              {
+                "kind": "round",
+                "start": 13,
+                "end": 14,
+                "c": {
+                  "mul": 596,
+                  "add": 615
+                }
+              },
+              {
+                "kind": "round",
+                "start": 14,
+                "end": 15,
+                "c": {
+                  "mul": 300,
+                  "add": 311
+                }
+              },
+              {
+                "kind": "round",
+                "start": 15,
+                "end": 16,
+                "c": {
+                  "mul": 208,
+                  "add": 271
+                }
+              },
+              {
+                "kind": "round",
+                "start": 16,
+                "end": 17,
+                "c": {
+                  "mul": 106,
+                  "add": 139
+                }
+              },
+              {
+                "kind": "round",
+                "start": 17,
+                "end": 18,
+                "c": {
+                  "mul": 55,
+                  "add": 73
+                }
+              },
+              {
+                "kind": "round",
+                "start": 18,
+                "end": 19,
+                "c": {
+                  "mul": 37,
+                  "add": 55
+                }
+              },
+              {
+                "kind": "round",
+                "start": 19,
+                "end": 20,
+                "c": {
+                  "mul": 21,
+                  "add": 31
+                }
+              },
+              {
+                "kind": "round",
+                "start": 20,
+                "end": 21,
+                "c": {
+                  "mul": 13,
+                  "add": 19
+                }
+              },
+              {
+                "kind": "round",
+                "start": 21,
+                "end": 22,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 477770,
+              "add": 567845
+            },
+            "logical": 1045615,
+            "base_primitives": {
+              "mul": 477770,
+              "add": 567845
+            },
+            "base_logical": 1045615,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 11,
+                "center": 0,
+                "route": "direct",
+                "c": {
+                  "mul": 474641,
+                  "add": 564293
+                }
+              },
+              {
+                "kind": "star",
+                "start": 11,
+                "end": 18,
+                "center": 1,
+                "route": "direct",
+                "c": {
+                  "mul": 3049,
+                  "add": 3434
+                }
+              },
+              {
+                "kind": "round",
+                "start": 18,
+                "end": 19,
+                "c": {
+                  "mul": 37,
+                  "add": 55
+                }
+              },
+              {
+                "kind": "round",
+                "start": 19,
+                "end": 20,
+                "c": {
+                  "mul": 21,
+                  "add": 31
+                }
+              },
+              {
+                "kind": "round",
+                "start": 20,
+                "end": 21,
+                "c": {
+                  "mul": 13,
+                  "add": 19
+                }
+              },
+              {
+                "kind": "round",
+                "start": 21,
+                "end": 22,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 334410,
+              "add": 460069
+            },
+            "logical": 794479,
+            "base_primitives": {
+              "mul": 334410,
+              "add": 460069
+            },
+            "base_logical": 794479,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 11,
+                "center": 0,
+                "route": "cross",
+                "order": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "diagonal_cache_words": 4096,
+                "response_words": 2048,
+                "c": {
+                  "mul": 331281,
+                  "add": 456517
+                }
+              },
+              {
+                "kind": "star",
+                "start": 11,
+                "end": 18,
+                "center": 1,
+                "route": "direct",
+                "c": {
+                  "mul": 3049,
+                  "add": 3434
+                }
+              },
+              {
+                "kind": "round",
+                "start": 18,
+                "end": 19,
+                "c": {
+                  "mul": 37,
+                  "add": 55
+                }
+              },
+              {
+                "kind": "round",
+                "start": 19,
+                "end": 20,
+                "c": {
+                  "mul": 21,
+                  "add": 31
+                }
+              },
+              {
+                "kind": "round",
+                "start": 20,
+                "end": 21,
+                "c": {
+                  "mul": 13,
+                  "add": 19
+                }
+              },
+              {
+                "kind": "round",
+                "start": 21,
+                "end": 22,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          }
+        ],
+        "known_claim_cost": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 954428,
+              "add": 1097360
+            }
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 475722,
+              "add": 565798
+            }
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 332362,
+              "add": 458022
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "mixed_extension": {
+    "schema": "persistent-star-sumcheck-v1",
+    "field": 2013265921,
+    "challenge_field": "Fp4",
+    "checks": {
+      "field": 4096,
+      "extension": 384,
+      "matrix": 125,
+      "response": 120,
+      "completeRuns": 27,
+      "oracleRounds": 36
+    },
+    "rows": [
+      {
+        "d": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "order": "star",
+        "rounds": 6,
+        "results": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 265,
+              "add": 243
+            },
+            "logical": 508,
+            "base_primitives": {
+              "mul": 1588,
+              "add": 1338
+            },
+            "base_logical": 2926,
+            "steps": [
+              {
+                "kind": "round",
+                "start": 0,
+                "end": 1,
+                "c": {
+                  "mul": 154,
+                  "add": 118
+                }
+              },
+              {
+                "kind": "round",
+                "start": 1,
+                "end": 2,
+                "c": {
+                  "mul": 44,
+                  "add": 43
+                }
+              },
+              {
+                "kind": "round",
+                "start": 2,
+                "end": 3,
+                "c": {
+                  "mul": 25,
+                  "add": 29
+                }
+              },
+              {
+                "kind": "round",
+                "start": 3,
+                "end": 4,
+                "c": {
+                  "mul": 20,
+                  "add": 23
+                }
+              },
+              {
+                "kind": "round",
+                "start": 4,
+                "end": 5,
+                "c": {
+                  "mul": 13,
+                  "add": 17
+                }
+              },
+              {
+                "kind": "round",
+                "start": 5,
+                "end": 6,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 159,
+              "add": 186
+            },
+            "logical": 345,
+            "base_primitives": {
+              "mul": 1266,
+              "add": 1134
+            },
+            "base_logical": 2400,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 3,
+                "center": 0,
+                "route": "direct",
+                "c": {
+                  "mul": 117,
+                  "add": 133
+                }
+              },
+              {
+                "kind": "round",
+                "start": 3,
+                "end": 4,
+                "c": {
+                  "mul": 20,
+                  "add": 23
+                }
+              },
+              {
+                "kind": "round",
+                "start": 4,
+                "end": 5,
+                "c": {
+                  "mul": 13,
+                  "add": 17
+                }
+              },
+              {
+                "kind": "round",
+                "start": 5,
+                "end": 6,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 159,
+              "add": 186
+            },
+            "logical": 345,
+            "base_primitives": {
+              "mul": 1266,
+              "add": 1134
+            },
+            "base_logical": 2400,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 3,
+                "center": 0,
+                "route": "direct",
+                "c": {
+                  "mul": 117,
+                  "add": 133
+                }
+              },
+              {
+                "kind": "round",
+                "start": 3,
+                "end": 4,
+                "c": {
+                  "mul": 20,
+                  "add": 23
+                }
+              },
+              {
+                "kind": "round",
+                "start": 4,
+                "end": 5,
+                "c": {
+                  "mul": 13,
+                  "add": 17
+                }
+              },
+              {
+                "kind": "round",
+                "start": 5,
+                "end": 6,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          }
+        ],
+        "known_claim_cost": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 193,
+              "add": 196
+            }
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 151,
+              "add": 179
+            }
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 151,
+              "add": 179
+            }
+          }
+        ]
+      },
+      {
+        "d": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "order": "interleaved",
+        "rounds": 6,
+        "results": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 265,
+              "add": 240
+            },
+            "logical": 505,
+            "base_primitives": {
+              "mul": 1708,
+              "add": 1422
+            },
+            "base_logical": 3130,
+            "steps": [
+              {
+                "kind": "round",
+                "start": 0,
+                "end": 1,
+                "c": {
+                  "mul": 154,
+                  "add": 118
+                }
+              },
+              {
+                "kind": "round",
+                "start": 1,
+                "end": 2,
+                "c": {
+                  "mul": 50,
+                  "add": 47
+                }
+              },
+              {
+                "kind": "round",
+                "start": 2,
+                "end": 3,
+                "c": {
+                  "mul": 26,
+                  "add": 27
+                }
+              },
+              {
+                "kind": "round",
+                "start": 3,
+                "end": 4,
+                "c": {
+                  "mul": 16,
+                  "add": 21
+                }
+              },
+              {
+                "kind": "round",
+                "start": 4,
+                "end": 5,
+                "c": {
+                  "mul": 10,
+                  "add": 14
+                }
+              },
+              {
+                "kind": "round",
+                "start": 5,
+                "end": 6,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 189,
+              "add": 206
+            },
+            "logical": 395,
+            "base_primitives": {
+              "mul": 1536,
+              "add": 1346
+            },
+            "base_logical": 2882,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 1,
+                "center": 0,
+                "route": "direct",
+                "c": {
+                  "mul": 90,
+                  "add": 82
+                }
+              },
+              {
+                "kind": "star",
+                "start": 1,
+                "end": 3,
+                "center": 2,
+                "route": "direct",
+                "c": {
+                  "mul": 64,
+                  "add": 76
+                }
+              },
+              {
+                "kind": "round",
+                "start": 3,
+                "end": 4,
+                "c": {
+                  "mul": 16,
+                  "add": 21
+                }
+              },
+              {
+                "kind": "round",
+                "start": 4,
+                "end": 5,
+                "c": {
+                  "mul": 10,
+                  "add": 14
+                }
+              },
+              {
+                "kind": "round",
+                "start": 5,
+                "end": 6,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 189,
+              "add": 206
+            },
+            "logical": 395,
+            "base_primitives": {
+              "mul": 1536,
+              "add": 1346
+            },
+            "base_logical": 2882,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 1,
+                "center": 0,
+                "route": "direct",
+                "c": {
+                  "mul": 90,
+                  "add": 82
+                }
+              },
+              {
+                "kind": "star",
+                "start": 1,
+                "end": 3,
+                "center": 2,
+                "route": "direct",
+                "c": {
+                  "mul": 64,
+                  "add": 76
+                }
+              },
+              {
+                "kind": "round",
+                "start": 3,
+                "end": 4,
+                "c": {
+                  "mul": 16,
+                  "add": 21
+                }
+              },
+              {
+                "kind": "round",
+                "start": 4,
+                "end": 5,
+                "c": {
+                  "mul": 10,
+                  "add": 14
+                }
+              },
+              {
+                "kind": "round",
+                "start": 5,
+                "end": 6,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          }
+        ],
+        "known_claim_cost": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 193,
+              "add": 193
+            }
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 181,
+              "add": 195
+            }
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 181,
+              "add": 195
+            }
+          }
+        ]
+      },
+      {
+        "d": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "order": "star",
+        "rounds": 12,
+        "results": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 6748,
+              "add": 6057
+            },
+            "logical": 12805,
+            "base_primitives": {
+              "mul": 24325,
+              "add": 20694
+            },
+            "base_logical": 45019,
+            "steps": [
+              {
+                "kind": "round",
+                "start": 0,
+                "end": 1,
+                "c": {
+                  "mul": 4290,
+                  "add": 3718
+                }
+              },
+              {
+                "kind": "round",
+                "start": 1,
+                "end": 2,
+                "c": {
+                  "mul": 1090,
+                  "add": 967
+                }
+              },
+              {
+                "kind": "round",
+                "start": 2,
+                "end": 3,
+                "c": {
+                  "mul": 570,
+                  "add": 535
+                }
+              },
+              {
+                "kind": "round",
+                "start": 3,
+                "end": 4,
+                "c": {
+                  "mul": 286,
+                  "add": 271
+                }
+              },
+              {
+                "kind": "round",
+                "start": 4,
+                "end": 5,
+                "c": {
+                  "mul": 168,
+                  "add": 187
+                }
+              },
+              {
+                "kind": "round",
+                "start": 5,
+                "end": 6,
+                "c": {
+                  "mul": 117,
+                  "add": 121
+                }
+              },
+              {
+                "kind": "round",
+                "start": 6,
+                "end": 7,
+                "c": {
+                  "mul": 100,
+                  "add": 103
+                }
+              },
+              {
+                "kind": "round",
+                "start": 7,
+                "end": 8,
+                "c": {
+                  "mul": 52,
+                  "add": 55
+                }
+              },
+              {
+                "kind": "round",
+                "start": 8,
+                "end": 9,
+                "c": {
+                  "mul": 34,
+                  "add": 43
+                }
+              },
+              {
+                "kind": "round",
+                "start": 9,
+                "end": 10,
+                "c": {
+                  "mul": 19,
+                  "add": 25
+                }
+              },
+              {
+                "kind": "round",
+                "start": 10,
+                "end": 11,
+                "c": {
+                  "mul": 13,
+                  "add": 19
+                }
+              },
+              {
+                "kind": "round",
+                "start": 11,
+                "end": 12,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 2712,
+              "add": 2743
+            },
+            "logical": 5455,
+            "base_primitives": {
+              "mul": 9945,
+              "add": 8926
+            },
+            "base_logical": 18871,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 6,
+                "center": 0,
+                "route": "direct",
+                "c": {
+                  "mul": 2519,
+                  "add": 2498
+                }
+              },
+              {
+                "kind": "star",
+                "start": 6,
+                "end": 10,
+                "center": 1,
+                "route": "direct",
+                "c": {
+                  "mul": 171,
+                  "add": 213
+                }
+              },
+              {
+                "kind": "round",
+                "start": 10,
+                "end": 11,
+                "c": {
+                  "mul": 13,
+                  "add": 19
+                }
+              },
+              {
+                "kind": "round",
+                "start": 11,
+                "end": 12,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 2712,
+              "add": 2743
+            },
+            "logical": 5455,
+            "base_primitives": {
+              "mul": 9945,
+              "add": 8926
+            },
+            "base_logical": 18871,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 6,
+                "center": 0,
+                "route": "direct",
+                "c": {
+                  "mul": 2519,
+                  "add": 2498
+                }
+              },
+              {
+                "kind": "star",
+                "start": 6,
+                "end": 10,
+                "center": 1,
+                "route": "direct",
+                "c": {
+                  "mul": 171,
+                  "add": 213
+                }
+              },
+              {
+                "kind": "round",
+                "start": 10,
+                "end": 11,
+                "c": {
+                  "mul": 13,
+                  "add": 19
+                }
+              },
+              {
+                "kind": "round",
+                "start": 11,
+                "end": 12,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          }
+        ],
+        "known_claim_cost": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 4636,
+              "add": 4266
+            }
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 2648,
+              "add": 2680
+            }
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 2648,
+              "add": 2680
+            }
+          }
+        ]
+      },
+      {
+        "d": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "order": "interleaved",
+        "rounds": 12,
+        "results": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 6829,
+              "add": 6026
+            },
+            "logical": 12855,
+            "base_primitives": {
+              "mul": 36424,
+              "add": 29990
+            },
+            "base_logical": 66414,
+            "steps": [
+              {
+                "kind": "round",
+                "start": 0,
+                "end": 1,
+                "c": {
+                  "mul": 4290,
+                  "add": 3718
+                }
+              },
+              {
+                "kind": "round",
+                "start": 1,
+                "end": 2,
+                "c": {
+                  "mul": 1154,
+                  "add": 1031
+                }
+              },
+              {
+                "kind": "round",
+                "start": 2,
+                "end": 3,
+                "c": {
+                  "mul": 578,
+                  "add": 519
+                }
+              },
+              {
+                "kind": "round",
+                "start": 3,
+                "end": 4,
+                "c": {
+                  "mul": 322,
+                  "add": 295
+                }
+              },
+              {
+                "kind": "round",
+                "start": 4,
+                "end": 5,
+                "c": {
+                  "mul": 162,
+                  "add": 151
+                }
+              },
+              {
+                "kind": "round",
+                "start": 5,
+                "end": 6,
+                "c": {
+                  "mul": 130,
+                  "add": 119
+                }
+              },
+              {
+                "kind": "round",
+                "start": 6,
+                "end": 7,
+                "c": {
+                  "mul": 82,
+                  "add": 71
+                }
+              },
+              {
+                "kind": "round",
+                "start": 7,
+                "end": 8,
+                "c": {
+                  "mul": 50,
+                  "add": 47
+                }
+              },
+              {
+                "kind": "round",
+                "start": 8,
+                "end": 9,
+                "c": {
+                  "mul": 26,
+                  "add": 27
+                }
+              },
+              {
+                "kind": "round",
+                "start": 9,
+                "end": 10,
+                "c": {
+                  "mul": 16,
+                  "add": 21
+                }
+              },
+              {
+                "kind": "round",
+                "start": 10,
+                "end": 11,
+                "c": {
+                  "mul": 10,
+                  "add": 14
+                }
+              },
+              {
+                "kind": "round",
+                "start": 11,
+                "end": 12,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 4121,
+              "add": 3920
+            },
+            "logical": 8041,
+            "base_primitives": {
+              "mul": 28556,
+              "add": 24110
+            },
+            "base_logical": 52666,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 1,
+                "center": 0,
+                "route": "direct",
+                "c": {
+                  "mul": 2242,
+                  "add": 2022
+                }
+              },
+              {
+                "kind": "star",
+                "start": 1,
+                "end": 3,
+                "center": 2,
+                "route": "direct",
+                "c": {
+                  "mul": 1252,
+                  "add": 1214
+                }
+              },
+              {
+                "kind": "star",
+                "start": 3,
+                "end": 5,
+                "center": 3,
+                "route": "direct",
+                "c": {
+                  "mul": 372,
+                  "add": 390
+                }
+              },
+              {
+                "kind": "star",
+                "start": 5,
+                "end": 7,
+                "center": 1,
+                "route": "direct",
+                "c": {
+                  "mul": 156,
+                  "add": 170
+                }
+              },
+              {
+                "kind": "star",
+                "start": 7,
+                "end": 9,
+                "center": 2,
+                "route": "direct",
+                "c": {
+                  "mul": 64,
+                  "add": 76
+                }
+              },
+              {
+                "kind": "round",
+                "start": 9,
+                "end": 10,
+                "c": {
+                  "mul": 16,
+                  "add": 21
+                }
+              },
+              {
+                "kind": "round",
+                "start": 10,
+                "end": 11,
+                "c": {
+                  "mul": 10,
+                  "add": 14
+                }
+              },
+              {
+                "kind": "round",
+                "start": 11,
+                "end": 12,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 4121,
+              "add": 3920
+            },
+            "logical": 8041,
+            "base_primitives": {
+              "mul": 28556,
+              "add": 24110
+            },
+            "base_logical": 52666,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 1,
+                "center": 0,
+                "route": "direct",
+                "c": {
+                  "mul": 2242,
+                  "add": 2022
+                }
+              },
+              {
+                "kind": "star",
+                "start": 1,
+                "end": 3,
+                "center": 2,
+                "route": "direct",
+                "c": {
+                  "mul": 1252,
+                  "add": 1214
+                }
+              },
+              {
+                "kind": "star",
+                "start": 3,
+                "end": 5,
+                "center": 3,
+                "route": "direct",
+                "c": {
+                  "mul": 372,
+                  "add": 390
+                }
+              },
+              {
+                "kind": "star",
+                "start": 5,
+                "end": 7,
+                "center": 1,
+                "route": "direct",
+                "c": {
+                  "mul": 156,
+                  "add": 170
+                }
+              },
+              {
+                "kind": "star",
+                "start": 7,
+                "end": 9,
+                "center": 2,
+                "route": "direct",
+                "c": {
+                  "mul": 64,
+                  "add": 76
+                }
+              },
+              {
+                "kind": "round",
+                "start": 9,
+                "end": 10,
+                "c": {
+                  "mul": 16,
+                  "add": 21
+                }
+              },
+              {
+                "kind": "round",
+                "start": 10,
+                "end": 11,
+                "c": {
+                  "mul": 10,
+                  "add": 14
+                }
+              },
+              {
+                "kind": "round",
+                "start": 11,
+                "end": 12,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          }
+        ],
+        "known_claim_cost": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 4717,
+              "add": 4235
+            }
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 4057,
+              "add": 3825
+            }
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 4057,
+              "add": 3825
+            }
+          }
+        ]
+      },
+      {
+        "d": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "order": "star",
+        "rounds": 18,
+        "results": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 201775,
+              "add": 189875
+            },
+            "logical": 391650,
+            "base_primitives": {
+              "mul": 526702,
+              "add": 477410
+            },
+            "base_logical": 1004112,
+            "steps": [
+              {
+                "kind": "round",
+                "start": 0,
+                "end": 1,
+                "c": {
+                  "mul": 132610,
+                  "add": 123910
+                }
+              },
+              {
+                "kind": "round",
+                "start": 1,
+                "end": 2,
+                "c": {
+                  "mul": 33282,
+                  "add": 31239
+                }
+              },
+              {
+                "kind": "round",
+                "start": 2,
+                "end": 3,
+                "c": {
+                  "mul": 16642,
+                  "add": 15623
+                }
+              },
+              {
+                "kind": "round",
+                "start": 3,
+                "end": 4,
+                "c": {
+                  "mul": 8546,
+                  "add": 8263
+                }
+              },
+              {
+                "kind": "round",
+                "start": 4,
+                "end": 5,
+                "c": {
+                  "mul": 4274,
+                  "add": 4135
+                }
+              },
+              {
+                "kind": "round",
+                "start": 5,
+                "end": 6,
+                "c": {
+                  "mul": 2138,
+                  "add": 2071
+                }
+              },
+              {
+                "kind": "round",
+                "start": 6,
+                "end": 7,
+                "c": {
+                  "mul": 1294,
+                  "add": 1487
+                }
+              },
+              {
+                "kind": "round",
+                "start": 7,
+                "end": 8,
+                "c": {
+                  "mul": 904,
+                  "add": 971
+                }
+              },
+              {
+                "kind": "round",
+                "start": 8,
+                "end": 9,
+                "c": {
+                  "mul": 709,
+                  "add": 713
+                }
+              },
+              {
+                "kind": "round",
+                "start": 9,
+                "end": 10,
+                "c": {
+                  "mul": 644,
+                  "add": 647
+                }
+              },
+              {
+                "kind": "round",
+                "start": 10,
+                "end": 11,
+                "c": {
+                  "mul": 324,
+                  "add": 327
+                }
+              },
+              {
+                "kind": "round",
+                "start": 11,
+                "end": 12,
+                "c": {
+                  "mul": 164,
+                  "add": 167
+                }
+              },
+              {
+                "kind": "round",
+                "start": 12,
+                "end": 13,
+                "c": {
+                  "mul": 112,
+                  "add": 143
+                }
+              },
+              {
+                "kind": "round",
+                "start": 13,
+                "end": 14,
+                "c": {
+                  "mul": 58,
+                  "add": 75
+                }
+              },
+              {
+                "kind": "round",
+                "start": 14,
+                "end": 15,
+                "c": {
+                  "mul": 31,
+                  "add": 41
+                }
+              },
+              {
+                "kind": "round",
+                "start": 15,
+                "end": 16,
+                "c": {
+                  "mul": 21,
+                  "add": 31
+                }
+              },
+              {
+                "kind": "round",
+                "start": 16,
+                "end": 17,
+                "c": {
+                  "mul": 13,
+                  "add": 19
+                }
+              },
+              {
+                "kind": "round",
+                "start": 17,
+                "end": 18,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 70447,
+              "add": 68409
+            },
+            "logical": 138856,
+            "base_primitives": {
+              "mul": 121198,
+              "add": 111354
+            },
+            "base_logical": 232552,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 9,
+                "center": 0,
+                "route": "direct",
+                "c": {
+                  "mul": 69453,
+                  "add": 67255
+                }
+              },
+              {
+                "kind": "star",
+                "start": 9,
+                "end": 15,
+                "center": 1,
+                "route": "direct",
+                "c": {
+                  "mul": 951,
+                  "add": 1091
+                }
+              },
+              {
+                "kind": "round",
+                "start": 15,
+                "end": 16,
+                "c": {
+                  "mul": 21,
+                  "add": 31
+                }
+              },
+              {
+                "kind": "round",
+                "start": 16,
+                "end": 17,
+                "c": {
+                  "mul": 13,
+                  "add": 19
+                }
+              },
+              {
+                "kind": "round",
+                "start": 17,
+                "end": 18,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 49967,
+              "add": 64505
+            },
+            "logical": 114472,
+            "base_primitives": {
+              "mul": 100718,
+              "add": 107450
+            },
+            "base_logical": 208168,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 9,
+                "center": 0,
+                "route": "cross",
+                "order": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "diagonal_cache_words": 1024,
+                "response_words": 512,
+                "c": {
+                  "mul": 48973,
+                  "add": 63351
+                }
+              },
+              {
+                "kind": "star",
+                "start": 9,
+                "end": 15,
+                "center": 1,
+                "route": "direct",
+                "c": {
+                  "mul": 951,
+                  "add": 1091
+                }
+              },
+              {
+                "kind": "round",
+                "start": 15,
+                "end": 16,
+                "c": {
+                  "mul": 21,
+                  "add": 31
+                }
+              },
+              {
+                "kind": "round",
+                "start": 16,
+                "end": 17,
+                "c": {
+                  "mul": 13,
+                  "add": 19
+                }
+              },
+              {
+                "kind": "round",
+                "start": 17,
+                "end": 18,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          }
+        ],
+        "known_claim_cost": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 135727,
+              "add": 128436
+            }
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 69935,
+              "add": 67898
+            }
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 49455,
+              "add": 63994
+            }
+          }
+        ]
+      },
+      {
+        "d": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "order": "interleaved",
+        "rounds": 18,
+        "results": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 204409,
+              "add": 191156
+            },
+            "logical": 395565,
+            "base_primitives": {
+              "mul": 999148,
+              "add": 852062
+            },
+            "base_logical": 1851210,
+            "steps": [
+              {
+                "kind": "round",
+                "start": 0,
+                "end": 1,
+                "c": {
+                  "mul": 132610,
+                  "add": 123910
+                }
+              },
+              {
+                "kind": "round",
+                "start": 1,
+                "end": 2,
+                "c": {
+                  "mul": 33794,
+                  "add": 31751
+                }
+              },
+              {
+                "kind": "round",
+                "start": 2,
+                "end": 3,
+                "c": {
+                  "mul": 16898,
+                  "add": 15879
+                }
+              },
+              {
+                "kind": "round",
+                "start": 3,
+                "end": 4,
+                "c": {
+                  "mul": 8706,
+                  "add": 8199
+                }
+              },
+              {
+                "kind": "round",
+                "start": 4,
+                "end": 5,
+                "c": {
+                  "mul": 4354,
+                  "add": 4103
+                }
+              },
+              {
+                "kind": "round",
+                "start": 5,
+                "end": 6,
+                "c": {
+                  "mul": 3330,
+                  "add": 3079
+                }
+              },
+              {
+                "kind": "round",
+                "start": 6,
+                "end": 7,
+                "c": {
+                  "mul": 2178,
+                  "add": 1927
+                }
+              },
+              {
+                "kind": "round",
+                "start": 7,
+                "end": 8,
+                "c": {
+                  "mul": 1154,
+                  "add": 1031
+                }
+              },
+              {
+                "kind": "round",
+                "start": 8,
+                "end": 9,
+                "c": {
+                  "mul": 578,
+                  "add": 519
+                }
+              },
+              {
+                "kind": "round",
+                "start": 9,
+                "end": 10,
+                "c": {
+                  "mul": 322,
+                  "add": 295
+                }
+              },
+              {
+                "kind": "round",
+                "start": 10,
+                "end": 11,
+                "c": {
+                  "mul": 162,
+                  "add": 151
+                }
+              },
+              {
+                "kind": "round",
+                "start": 11,
+                "end": 12,
+                "c": {
+                  "mul": 130,
+                  "add": 119
+                }
+              },
+              {
+                "kind": "round",
+                "start": 12,
+                "end": 13,
+                "c": {
+                  "mul": 82,
+                  "add": 71
+                }
+              },
+              {
+                "kind": "round",
+                "start": 13,
+                "end": 14,
+                "c": {
+                  "mul": 50,
+                  "add": 47
+                }
+              },
+              {
+                "kind": "round",
+                "start": 14,
+                "end": 15,
+                "c": {
+                  "mul": 26,
+                  "add": 27
+                }
+              },
+              {
+                "kind": "round",
+                "start": 15,
+                "end": 16,
+                "c": {
+                  "mul": 16,
+                  "add": 21
+                }
+              },
+              {
+                "kind": "round",
+                "start": 16,
+                "end": 17,
+                "c": {
+                  "mul": 10,
+                  "add": 14
+                }
+              },
+              {
+                "kind": "round",
+                "start": 17,
+                "end": 18,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 116133,
+              "add": 110650
+            },
+            "logical": 226783,
+            "base_primitives": {
+              "mul": 739632,
+              "add": 629638
+            },
+            "base_logical": 1369270,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 1,
+                "center": 0,
+                "route": "direct",
+                "c": {
+                  "mul": 67074,
+                  "add": 63238
+                }
+              },
+              {
+                "kind": "star",
+                "start": 1,
+                "end": 3,
+                "center": 2,
+                "route": "direct",
+                "c": {
+                  "mul": 34564,
+                  "add": 33166
+                }
+              },
+              {
+                "kind": "star",
+                "start": 3,
+                "end": 5,
+                "center": 3,
+                "route": "direct",
+                "c": {
+                  "mul": 9092,
+                  "add": 8910
+                }
+              },
+              {
+                "kind": "star",
+                "start": 5,
+                "end": 7,
+                "center": 1,
+                "route": "direct",
+                "c": {
+                  "mul": 3524,
+                  "add": 3438
+                }
+              },
+              {
+                "kind": "star",
+                "start": 7,
+                "end": 9,
+                "center": 2,
+                "route": "direct",
+                "c": {
+                  "mul": 1252,
+                  "add": 1214
+                }
+              },
+              {
+                "kind": "star",
+                "start": 9,
+                "end": 11,
+                "center": 3,
+                "route": "direct",
+                "c": {
+                  "mul": 372,
+                  "add": 390
+                }
+              },
+              {
+                "kind": "star",
+                "start": 11,
+                "end": 13,
+                "center": 1,
+                "route": "direct",
+                "c": {
+                  "mul": 156,
+                  "add": 170
+                }
+              },
+              {
+                "kind": "star",
+                "start": 13,
+                "end": 15,
+                "center": 2,
+                "route": "direct",
+                "c": {
+                  "mul": 64,
+                  "add": 76
+                }
+              },
+              {
+                "kind": "round",
+                "start": 15,
+                "end": 16,
+                "c": {
+                  "mul": 16,
+                  "add": 21
+                }
+              },
+              {
+                "kind": "round",
+                "start": 16,
+                "end": 17,
+                "c": {
+                  "mul": 10,
+                  "add": 14
+                }
+              },
+              {
+                "kind": "round",
+                "start": 17,
+                "end": 18,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 87461,
+              "add": 108602
+            },
+            "logical": 196063,
+            "base_primitives": {
+              "mul": 609584,
+              "add": 566342
+            },
+            "base_logical": 1175926,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 1,
+                "center": 0,
+                "route": "cross",
+                "order": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "diagonal_cache_words": 1024,
+                "response_words": 512,
+                "c": {
+                  "mul": 46594,
+                  "add": 59334
+                }
+              },
+              {
+                "kind": "star",
+                "start": 1,
+                "end": 3,
+                "center": 2,
+                "route": "cross",
+                "order": [
+                  2,
+                  0,
+                  1,
+                  3
+                ],
+                "diagonal_cache_words": 512,
+                "response_words": 512,
+                "c": {
+                  "mul": 26372,
+                  "add": 35022
+                }
+              },
+              {
+                "kind": "star",
+                "start": 3,
+                "end": 5,
+                "center": 3,
+                "route": "direct",
+                "c": {
+                  "mul": 9092,
+                  "add": 8910
+                }
+              },
+              {
+                "kind": "star",
+                "start": 5,
+                "end": 7,
+                "center": 1,
+                "route": "direct",
+                "c": {
+                  "mul": 3524,
+                  "add": 3438
+                }
+              },
+              {
+                "kind": "star",
+                "start": 7,
+                "end": 9,
+                "center": 2,
+                "route": "direct",
+                "c": {
+                  "mul": 1252,
+                  "add": 1214
+                }
+              },
+              {
+                "kind": "star",
+                "start": 9,
+                "end": 11,
+                "center": 3,
+                "route": "direct",
+                "c": {
+                  "mul": 372,
+                  "add": 390
+                }
+              },
+              {
+                "kind": "star",
+                "start": 11,
+                "end": 13,
+                "center": 1,
+                "route": "direct",
+                "c": {
+                  "mul": 156,
+                  "add": 170
+                }
+              },
+              {
+                "kind": "star",
+                "start": 13,
+                "end": 15,
+                "center": 2,
+                "route": "direct",
+                "c": {
+                  "mul": 64,
+                  "add": 76
+                }
+              },
+              {
+                "kind": "round",
+                "start": 15,
+                "end": 16,
+                "c": {
+                  "mul": 16,
+                  "add": 21
+                }
+              },
+              {
+                "kind": "round",
+                "start": 16,
+                "end": 17,
+                "c": {
+                  "mul": 10,
+                  "add": 14
+                }
+              },
+              {
+                "kind": "round",
+                "start": 17,
+                "end": 18,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          }
+        ],
+        "known_claim_cost": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 138361,
+              "add": 129717
+            }
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 115621,
+              "add": 109883
+            }
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 86949,
+              "add": 108091
+            }
+          }
+        ]
+      },
+      {
+        "d": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "order": "star",
+        "rounds": 24,
+        "results": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 5565506,
+              "add": 6528669
+            },
+            "logical": 12094175,
+            "base_primitives": {
+              "mul": 12564695,
+              "add": 13802862
+            },
+            "base_logical": 26367557,
+            "steps": [
+              {
+                "kind": "round",
+                "start": 0,
+                "end": 1,
+                "c": {
+                  "mul": 3682306,
+                  "add": 4333574
+                }
+              },
+              {
+                "kind": "round",
+                "start": 1,
+                "end": 2,
+                "c": {
+                  "mul": 921602,
+                  "add": 1085447
+                }
+              },
+              {
+                "kind": "round",
+                "start": 2,
+                "end": 3,
+                "c": {
+                  "mul": 460802,
+                  "add": 542727
+                }
+              },
+              {
+                "kind": "round",
+                "start": 3,
+                "end": 4,
+                "c": {
+                  "mul": 230402,
+                  "add": 271367
+                }
+              },
+              {
+                "kind": "round",
+                "start": 4,
+                "end": 5,
+                "c": {
+                  "mul": 125314,
+                  "add": 135431
+                }
+              },
+              {
+                "kind": "round",
+                "start": 5,
+                "end": 6,
+                "c": {
+                  "mul": 62658,
+                  "add": 67719
+                }
+              },
+              {
+                "kind": "round",
+                "start": 6,
+                "end": 7,
+                "c": {
+                  "mul": 31330,
+                  "add": 33863
+                }
+              },
+              {
+                "kind": "round",
+                "start": 7,
+                "end": 8,
+                "c": {
+                  "mul": 15666,
+                  "add": 16935
+                }
+              },
+              {
+                "kind": "round",
+                "start": 8,
+                "end": 9,
+                "c": {
+                  "mul": 9754,
+                  "add": 12311
+                }
+              },
+              {
+                "kind": "round",
+                "start": 9,
+                "end": 10,
+                "c": {
+                  "mul": 6670,
+                  "add": 8207
+                }
+              },
+              {
+                "kind": "round",
+                "start": 10,
+                "end": 11,
+                "c": {
+                  "mul": 5128,
+                  "add": 6155
+                }
+              },
+              {
+                "kind": "round",
+                "start": 11,
+                "end": 12,
+                "c": {
+                  "mul": 4357,
+                  "add": 5129
+                }
+              },
+              {
+                "kind": "round",
+                "start": 12,
+                "end": 13,
+                "c": {
+                  "mul": 4612,
+                  "add": 4615
+                }
+              },
+              {
+                "kind": "round",
+                "start": 13,
+                "end": 14,
+                "c": {
+                  "mul": 2308,
+                  "add": 2311
+                }
+              },
+              {
+                "kind": "round",
+                "start": 14,
+                "end": 15,
+                "c": {
+                  "mul": 1156,
+                  "add": 1159
+                }
+              },
+              {
+                "kind": "round",
+                "start": 15,
+                "end": 16,
+                "c": {
+                  "mul": 580,
+                  "add": 583
+                }
+              },
+              {
+                "kind": "round",
+                "start": 16,
+                "end": 17,
+                "c": {
+                  "mul": 412,
+                  "add": 535
+                }
+              },
+              {
+                "kind": "round",
+                "start": 17,
+                "end": 18,
+                "c": {
+                  "mul": 208,
+                  "add": 271
+                }
+              },
+              {
+                "kind": "round",
+                "start": 18,
+                "end": 19,
+                "c": {
+                  "mul": 106,
+                  "add": 139
+                }
+              },
+              {
+                "kind": "round",
+                "start": 19,
+                "end": 20,
+                "c": {
+                  "mul": 55,
+                  "add": 73
+                }
+              },
+              {
+                "kind": "round",
+                "start": 20,
+                "end": 21,
+                "c": {
+                  "mul": 37,
+                  "add": 55
+                }
+              },
+              {
+                "kind": "round",
+                "start": 21,
+                "end": 22,
+                "c": {
+                  "mul": 21,
+                  "add": 31
+                }
+              },
+              {
+                "kind": "round",
+                "start": 22,
+                "end": 23,
+                "c": {
+                  "mul": 13,
+                  "add": 19
+                }
+              },
+              {
+                "kind": "round",
+                "start": 23,
+                "end": 24,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 1872462,
+              "add": 2217139
+            },
+            "logical": 4089601,
+            "base_primitives": {
+              "mul": 2245563,
+              "add": 2534998
+            },
+            "base_logical": 4780561,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 12,
+                "center": 0,
+                "route": "direct",
+                "c": {
+                  "mul": 1867027,
+                  "add": 2210380
+                }
+              },
+              {
+                "kind": "star",
+                "start": 12,
+                "end": 20,
+                "center": 1,
+                "route": "direct",
+                "c": {
+                  "mul": 5355,
+                  "add": 6641
+                }
+              },
+              {
+                "kind": "round",
+                "start": 20,
+                "end": 21,
+                "c": {
+                  "mul": 37,
+                  "add": 55
+                }
+              },
+              {
+                "kind": "round",
+                "start": 21,
+                "end": 22,
+                "c": {
+                  "mul": 21,
+                  "add": 31
+                }
+              },
+              {
+                "kind": "round",
+                "start": 22,
+                "end": 23,
+                "c": {
+                  "mul": 13,
+                  "add": 19
+                }
+              },
+              {
+                "kind": "round",
+                "start": 23,
+                "end": 24,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 1126990,
+              "add": 1592243
+            },
+            "logical": 2719233,
+            "base_primitives": {
+              "mul": 1500091,
+              "add": 1910102
+            },
+            "base_logical": 3410193,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 12,
+                "center": 0,
+                "route": "cross",
+                "order": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "diagonal_cache_words": 8192,
+                "response_words": 4096,
+                "c": {
+                  "mul": 1121555,
+                  "add": 1585484
+                }
+              },
+              {
+                "kind": "star",
+                "start": 12,
+                "end": 20,
+                "center": 1,
+                "route": "direct",
+                "c": {
+                  "mul": 5355,
+                  "add": 6641
+                }
+              },
+              {
+                "kind": "round",
+                "start": 20,
+                "end": 21,
+                "c": {
+                  "mul": 37,
+                  "add": 55
+                }
+              },
+              {
+                "kind": "round",
+                "start": 21,
+                "end": 22,
+                "c": {
+                  "mul": 21,
+                  "add": 31
+                }
+              },
+              {
+                "kind": "round",
+                "start": 22,
+                "end": 23,
+                "c": {
+                  "mul": 13,
+                  "add": 19
+                }
+              },
+              {
+                "kind": "round",
+                "start": 23,
+                "end": 24,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          }
+        ],
+        "known_claim_cost": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 3726402,
+              "add": 4365982
+            }
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 1868366,
+              "add": 2213044
+            }
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 1122894,
+              "add": 1588148
+            }
+          }
+        ]
+      },
+      {
+        "d": [
+          8,
+          16,
+          8,
+          8,
+          16,
+          8
+        ],
+        "order": "star",
+        "rounds": 20,
+        "results": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 374725,
+              "add": 423681
+            },
+            "logical": 798406,
+            "base_primitives": {
+              "mul": 1095568,
+              "add": 1091874
+            },
+            "base_logical": 2187442,
+            "steps": [
+              {
+                "kind": "round",
+                "start": 0,
+                "end": 1,
+                "c": {
+                  "mul": 232450,
+                  "add": 272390
+                }
+              },
+              {
+                "kind": "round",
+                "start": 1,
+                "end": 2,
+                "c": {
+                  "mul": 58370,
+                  "add": 68615
+                }
+              },
+              {
+                "kind": "round",
+                "start": 2,
+                "end": 3,
+                "c": {
+                  "mul": 33282,
+                  "add": 32263
+                }
+              },
+              {
+                "kind": "round",
+                "start": 3,
+                "end": 4,
+                "c": {
+                  "mul": 17090,
+                  "add": 17031
+                }
+              },
+              {
+                "kind": "round",
+                "start": 4,
+                "end": 5,
+                "c": {
+                  "mul": 12642,
+                  "add": 12359
+                }
+              },
+              {
+                "kind": "round",
+                "start": 5,
+                "end": 6,
+                "c": {
+                  "mul": 8370,
+                  "add": 7975
+                }
+              },
+              {
+                "kind": "round",
+                "start": 6,
+                "end": 7,
+                "c": {
+                  "mul": 4186,
+                  "add": 3991
+                }
+              },
+              {
+                "kind": "round",
+                "start": 7,
+                "end": 8,
+                "c": {
+                  "mul": 2574,
+                  "add": 2959
+                }
+              },
+              {
+                "kind": "round",
+                "start": 8,
+                "end": 9,
+                "c": {
+                  "mul": 1800,
+                  "add": 1931
+                }
+              },
+              {
+                "kind": "round",
+                "start": 9,
+                "end": 10,
+                "c": {
+                  "mul": 1413,
+                  "add": 1417
+                }
+              },
+              {
+                "kind": "round",
+                "start": 10,
+                "end": 11,
+                "c": {
+                  "mul": 1188,
+                  "add": 1223
+                }
+              },
+              {
+                "kind": "round",
+                "start": 11,
+                "end": 12,
+                "c": {
+                  "mul": 596,
+                  "add": 615
+                }
+              },
+              {
+                "kind": "round",
+                "start": 12,
+                "end": 13,
+                "c": {
+                  "mul": 300,
+                  "add": 311
+                }
+              },
+              {
+                "kind": "round",
+                "start": 13,
+                "end": 14,
+                "c": {
+                  "mul": 220,
+                  "add": 279
+                }
+              },
+              {
+                "kind": "round",
+                "start": 14,
+                "end": 15,
+                "c": {
+                  "mul": 112,
+                  "add": 143
+                }
+              },
+              {
+                "kind": "round",
+                "start": 15,
+                "end": 16,
+                "c": {
+                  "mul": 58,
+                  "add": 75
+                }
+              },
+              {
+                "kind": "round",
+                "start": 16,
+                "end": 17,
+                "c": {
+                  "mul": 31,
+                  "add": 41
+                }
+              },
+              {
+                "kind": "round",
+                "start": 17,
+                "end": 18,
+                "c": {
+                  "mul": 21,
+                  "add": 31
+                }
+              },
+              {
+                "kind": "round",
+                "start": 18,
+                "end": 19,
+                "c": {
+                  "mul": 13,
+                  "add": 19
+                }
+              },
+              {
+                "kind": "round",
+                "start": 19,
+                "end": 20,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 124363,
+              "add": 148943
+            },
+            "logical": 273306,
+            "base_primitives": {
+              "mul": 223234,
+              "add": 232610
+            },
+            "base_logical": 455844,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 10,
+                "center": 0,
+                "route": "direct",
+                "c": {
+                  "mul": 122575,
+                  "add": 146878
+                }
+              },
+              {
+                "kind": "star",
+                "start": 10,
+                "end": 13,
+                "center": 2,
+                "route": "direct",
+                "c": {
+                  "mul": 1422,
+                  "add": 1533
+                }
+              },
+              {
+                "kind": "star",
+                "start": 13,
+                "end": 17,
+                "center": 1,
+                "route": "direct",
+                "c": {
+                  "mul": 323,
+                  "add": 469
+                }
+              },
+              {
+                "kind": "round",
+                "start": 17,
+                "end": 18,
+                "c": {
+                  "mul": 21,
+                  "add": 31
+                }
+              },
+              {
+                "kind": "round",
+                "start": 18,
+                "end": 19,
+                "c": {
+                  "mul": 13,
+                  "add": 19
+                }
+              },
+              {
+                "kind": "round",
+                "start": 19,
+                "end": 20,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 116171,
+              "add": 139727
+            },
+            "logical": 255898,
+            "base_primitives": {
+              "mul": 215042,
+              "add": 223394
+            },
+            "base_logical": 438436,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 10,
+                "center": 0,
+                "route": "cross",
+                "order": [
+                  0,
+                  2,
+                  1,
+                  3
+                ],
+                "diagonal_cache_words": 1024,
+                "response_words": 1024,
+                "c": {
+                  "mul": 114383,
+                  "add": 137662
+                }
+              },
+              {
+                "kind": "star",
+                "start": 10,
+                "end": 13,
+                "center": 2,
+                "route": "direct",
+                "c": {
+                  "mul": 1422,
+                  "add": 1533
+                }
+              },
+              {
+                "kind": "star",
+                "start": 13,
+                "end": 17,
+                "center": 1,
+                "route": "direct",
+                "c": {
+                  "mul": 323,
+                  "add": 469
+                }
+              },
+              {
+                "kind": "round",
+                "start": 17,
+                "end": 18,
+                "c": {
+                  "mul": 21,
+                  "add": 31
+                }
+              },
+              {
+                "kind": "round",
+                "start": 18,
+                "end": 19,
+                "c": {
+                  "mul": 13,
+                  "add": 19
+                }
+              },
+              {
+                "kind": "round",
+                "start": 19,
+                "end": 20,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          }
+        ],
+        "known_claim_cost": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 259013,
+              "add": 288514
+            }
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 123339,
+              "add": 147920
+            }
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 115147,
+              "add": 138704
+            }
+          }
+        ]
+      },
+      {
+        "d": [
+          16,
+          8,
+          16,
+          16,
+          8,
+          16
+        ],
+        "order": "star",
+        "rounds": 22,
+        "results": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 1415228,
+              "add": 1638031
+            },
+            "logical": 3053259,
+            "base_primitives": {
+              "mul": 3388517,
+              "add": 3603694
+            },
+            "base_logical": 6992211,
+            "steps": [
+              {
+                "kind": "round",
+                "start": 0,
+                "end": 1,
+                "c": {
+                  "mul": 923650,
+                  "add": 1085446
+                }
+              },
+              {
+                "kind": "round",
+                "start": 1,
+                "end": 2,
+                "c": {
+                  "mul": 231426,
+                  "add": 272391
+                }
+              },
+              {
+                "kind": "round",
+                "start": 2,
+                "end": 3,
+                "c": {
+                  "mul": 115714,
+                  "add": 136199
+                }
+              },
+              {
+                "kind": "round",
+                "start": 3,
+                "end": 4,
+                "c": {
+                  "mul": 66050,
+                  "add": 64007
+                }
+              },
+              {
+                "kind": "round",
+                "start": 4,
+                "end": 5,
+                "c": {
+                  "mul": 33986,
+                  "add": 33927
+                }
+              },
+              {
+                "kind": "round",
+                "start": 5,
+                "end": 6,
+                "c": {
+                  "mul": 16994,
+                  "add": 16967
+                }
+              },
+              {
+                "kind": "round",
+                "start": 6,
+                "end": 7,
+                "c": {
+                  "mul": 8498,
+                  "add": 8487
+                }
+              },
+              {
+                "kind": "round",
+                "start": 7,
+                "end": 8,
+                "c": {
+                  "mul": 5146,
+                  "add": 6039
+                }
+              },
+              {
+                "kind": "round",
+                "start": 8,
+                "end": 9,
+                "c": {
+                  "mul": 3598,
+                  "add": 3983
+                }
+              },
+              {
+                "kind": "round",
+                "start": 9,
+                "end": 10,
+                "c": {
+                  "mul": 2824,
+                  "add": 2955
+                }
+              },
+              {
+                "kind": "round",
+                "start": 10,
+                "end": 11,
+                "c": {
+                  "mul": 2437,
+                  "add": 2441
+                }
+              },
+              {
+                "kind": "round",
+                "start": 11,
+                "end": 12,
+                "c": {
+                  "mul": 2372,
+                  "add": 2439
+                }
+              },
+              {
+                "kind": "round",
+                "start": 12,
+                "end": 13,
+                "c": {
+                  "mul": 1188,
+                  "add": 1223
+                }
+              },
+              {
+                "kind": "round",
+                "start": 13,
+                "end": 14,
+                "c": {
+                  "mul": 596,
+                  "add": 615
+                }
+              },
+              {
+                "kind": "round",
+                "start": 14,
+                "end": 15,
+                "c": {
+                  "mul": 300,
+                  "add": 311
+                }
+              },
+              {
+                "kind": "round",
+                "start": 15,
+                "end": 16,
+                "c": {
+                  "mul": 208,
+                  "add": 271
+                }
+              },
+              {
+                "kind": "round",
+                "start": 16,
+                "end": 17,
+                "c": {
+                  "mul": 106,
+                  "add": 139
+                }
+              },
+              {
+                "kind": "round",
+                "start": 17,
+                "end": 18,
+                "c": {
+                  "mul": 55,
+                  "add": 73
+                }
+              },
+              {
+                "kind": "round",
+                "start": 18,
+                "end": 19,
+                "c": {
+                  "mul": 37,
+                  "add": 55
+                }
+              },
+              {
+                "kind": "round",
+                "start": 19,
+                "end": 20,
+                "c": {
+                  "mul": 21,
+                  "add": 31
+                }
+              },
+              {
+                "kind": "round",
+                "start": 20,
+                "end": 21,
+                "c": {
+                  "mul": 13,
+                  "add": 19
+                }
+              },
+              {
+                "kind": "round",
+                "start": 21,
+                "end": 22,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 477770,
+              "add": 567845
+            },
+            "logical": 1045615,
+            "base_primitives": {
+              "mul": 669551,
+              "add": 730094
+            },
+            "base_logical": 1399645,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 11,
+                "center": 0,
+                "route": "direct",
+                "c": {
+                  "mul": 474641,
+                  "add": 564293
+                }
+              },
+              {
+                "kind": "star",
+                "start": 11,
+                "end": 18,
+                "center": 1,
+                "route": "direct",
+                "c": {
+                  "mul": 3049,
+                  "add": 3434
+                }
+              },
+              {
+                "kind": "round",
+                "start": 18,
+                "end": 19,
+                "c": {
+                  "mul": 37,
+                  "add": 55
+                }
+              },
+              {
+                "kind": "round",
+                "start": 19,
+                "end": 20,
+                "c": {
+                  "mul": 21,
+                  "add": 31
+                }
+              },
+              {
+                "kind": "round",
+                "start": 20,
+                "end": 21,
+                "c": {
+                  "mul": 13,
+                  "add": 19
+                }
+              },
+              {
+                "kind": "round",
+                "start": 21,
+                "end": 22,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 334410,
+              "add": 460069
+            },
+            "logical": 794479,
+            "base_primitives": {
+              "mul": 526191,
+              "add": 622318
+            },
+            "base_logical": 1148509,
+            "steps": [
+              {
+                "kind": "star",
+                "start": 0,
+                "end": 11,
+                "center": 0,
+                "route": "cross",
+                "order": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "diagonal_cache_words": 4096,
+                "response_words": 2048,
+                "c": {
+                  "mul": 331281,
+                  "add": 456517
+                }
+              },
+              {
+                "kind": "star",
+                "start": 11,
+                "end": 18,
+                "center": 1,
+                "route": "direct",
+                "c": {
+                  "mul": 3049,
+                  "add": 3434
+                }
+              },
+              {
+                "kind": "round",
+                "start": 18,
+                "end": 19,
+                "c": {
+                  "mul": 37,
+                  "add": 55
+                }
+              },
+              {
+                "kind": "round",
+                "start": 19,
+                "end": 20,
+                "c": {
+                  "mul": 21,
+                  "add": 31
+                }
+              },
+              {
+                "kind": "round",
+                "start": 20,
+                "end": 21,
+                "c": {
+                  "mul": 13,
+                  "add": 19
+                }
+              },
+              {
+                "kind": "round",
+                "start": 21,
+                "end": 22,
+                "c": {
+                  "mul": 9,
+                  "add": 13
+                }
+              }
+            ]
+          }
+        ],
+        "known_claim_cost": [
+          {
+            "mode": "round",
+            "c": {
+              "mul": 954428,
+              "add": 1097360
+            }
+          },
+          {
+            "mode": "direct",
+            "c": {
+              "mul": 475722,
+              "add": 565798
+            }
+          },
+          {
+            "mode": "cross",
+            "c": {
+              "mul": 332362,
+              "add": 458022
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

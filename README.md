@@ -36,3 +36,5 @@ See [the benchmark protocol](docs/native-benchmark.md) for exact correctness che
 [Finite crossing and complementary subspaces](docs/finite-crossing.md) executes the integral two-cut identity, derives explicit finite rank factors, and certifies a restricted six-party width-profile obstruction. No native or proof acceleration follows yet.
 
 [Exact shells and closed crossing contractions](docs/closed-crossing.md) executes a shell-specific crossing, certifies a two-center routing obstruction, and obtains strict finite logical arithmetic savings on suitable complete synthetic trace contractions. Actual CPU and proving-time gains remain unmeasured.
+
+[Persistent star responses and transposed crossing](docs/persistent-star-sumcheck.md) executes complete graph-structured sumcheck messages with exact mixed extension challenges, against equally persistent direct contraction controls. Native timing and a matching production proof workload remain open.
