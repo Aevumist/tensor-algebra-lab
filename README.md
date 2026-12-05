@@ -40,3 +40,7 @@ See [the benchmark protocol](docs/native-benchmark.md) for exact correctness che
 [Persistent star responses and transposed crossing](docs/persistent-star-sumcheck.md) executes complete graph-structured sumcheck messages with exact mixed extension challenges, against equally persistent direct contraction controls. Native timing and a matching production proof workload remain open.
 
 [Equality-weighted persistent star sumcheck](docs/weighted-star-sumcheck.md) handles full cubic messages, zero-prefix cases, separable edge weights and field-aware direct controls. Actual deployed-workload applicability and native performance remain open.
+
+[Independent SHA-256/Merkle instruction scheduling](docs/sha256-merkle.md) preserves every compression and tree node, with measured native x86-64 timing and explicit limits.
+
+[WHIR STIR sparse partial Fourier transform](docs/whir-stir-sparse.md) derives and executes the exact joint subgroup weight map on Ziren 2.1 core schedule shapes, including a stronger typed direct control and a negative later-round timing result. This is classical FFT pruning, not a new exponent or proof-level acceleration.

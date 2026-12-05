@@ -1,0 +1,1697 @@
+{
+  "schema": "tensor-algebra-lab/whir-stir-sparse-v1",
+  "scope": "Independent standalone arithmetic kernel; public Ziren 2.1 core schedule shapes, synthetic indices and five-component coefficients. Not a Ziren, GPU, or complete-proof benchmark.",
+  "measurement_date": "2026-12-05",
+  "ziren_commit": "f25704f8d1ce3d0106f56e56030760626251a352",
+  "source_sha256": "b50f5875ddf650c21b0156c6f87e3f0d0994c87a244bb77f21d6d47ae909995e",
+  "binary_sha256": "74253e253d3a75412841eac3782bfc220db77f97ecb14867e3b0e714d8b9700c",
+  "sanitizer_binary_sha256": "55e3d4515ce8fdf6ba4908f50979d0aa4c7bc443d8e84b4ce33b7d981104584f",
+  "environment": {
+    "arch": "x86_64",
+    "compiler": "GCC 14.2.0",
+    "compile": "cc -O3 -std=c11 -Wall -Wextra -Werror stir.c -o stir",
+    "sanitize": "cc -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -std=c11 -Wall -Wextra -Werror stir.c -o stir-san",
+    "threads": 1,
+    "notes": "Shared environment; no affinity, controlled external load, or confidence intervals. Root choice and input construction outside timed interval; query merge, transform setup, scratch allocation, all output updates and frees inside. Separate counted executions include all base-field add/subtract/multiply calls inside the kernel. Counts do not measure memory traffic or actual machine instructions. Initial weight restore and all output equality checks outside timed interval."
+  },
+  "slots": [
+    "typed direct recurrence with duplicate merge",
+    "dense-input prefix-output FFT",
+    "sparse-input prefix-output FFT",
+    "sparse-input full-output FFT",
+    "sparse-prefix A/A"
+  ],
+  "validation": {
+    "small_oracle_cases_per_process": 510,
+    "native_independent_processes": 3,
+    "timed_calls": 90,
+    "counted_calls": 24,
+    "sanitizer_full_two_shapes_pass": true,
+    "sanitizer_timing_not_compared": true,
+    "initial_full_output_control_scratch_size_bug_corrected_before_final_runs": true,
+    "source_root_note": "Construct a primitive root for each domain, not the upstream generator constant. Algebra holds for any consistent primitive root of the same order."
+  },
+  "runs": [
+    {
+      "seed": 20261205,
+      "rows": [
+        {
+          "kind": "count",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 0,
+          "round": 0,
+          "base_mul": 331617635,
+          "base_addsub": 335544320,
+          "seconds": 0.0
+        },
+        {
+          "kind": "count",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 1,
+          "round": 0,
+          "base_mul": 22806703,
+          "base_addsub": 49807365,
+          "seconds": 0.0
+        },
+        {
+          "kind": "count",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 2,
+          "round": 0,
+          "base_mul": 11428143,
+          "base_addsub": 20568415,
+          "seconds": 0.0
+        },
+        {
+          "kind": "count",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 3,
+          "round": 0,
+          "base_mul": 11428143,
+          "base_addsub": 21879135,
+          "seconds": 0.0
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 0,
+          "round": 0,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.486194485
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 1,
+          "round": 0,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.064669631
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 2,
+          "round": 0,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.03817784
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 3,
+          "round": 0,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.041897402
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 4,
+          "round": 0,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.038392619
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 1,
+          "round": 1,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.06673393
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 2,
+          "round": 1,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.037198689
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 3,
+          "round": 1,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.041655864
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 4,
+          "round": 1,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.04024265
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 0,
+          "round": 1,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.50431184
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 2,
+          "round": 2,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.039876137
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 3,
+          "round": 2,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.044582962
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 4,
+          "round": 2,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.043527017
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 0,
+          "round": 2,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.676441669
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 1,
+          "round": 2,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.070758244
+        },
+        {
+          "kind": "count",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 0,
+          "round": 0,
+          "base_mul": 1168329,
+          "base_addsub": 1228800,
+          "seconds": 0.0
+        },
+        {
+          "kind": "count",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 1,
+          "round": 0,
+          "base_mul": 1966204,
+          "base_addsub": 4259845,
+          "seconds": 0.0
+        },
+        {
+          "kind": "count",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 2,
+          "round": 0,
+          "base_mul": 649414,
+          "base_addsub": 861265,
+          "seconds": 0.0
+        },
+        {
+          "kind": "count",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 3,
+          "round": 0,
+          "base_mul": 1042630,
+          "base_addsub": 1844305,
+          "seconds": 0.0
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 0,
+          "round": 0,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.001955268
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 1,
+          "round": 0,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.007377113
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 2,
+          "round": 0,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.002595887
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 3,
+          "round": 0,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.003840351
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 4,
+          "round": 0,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.001762191
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 1,
+          "round": 1,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.006726418
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 2,
+          "round": 1,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.001725748
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 3,
+          "round": 1,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.004391499
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 4,
+          "round": 1,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.001913415
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 0,
+          "round": 1,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.001976018
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 2,
+          "round": 2,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.002056207
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 3,
+          "round": 2,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.004232773
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 4,
+          "round": 2,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.001552401
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 0,
+          "round": 2,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.001877753
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 1,
+          "round": 2,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.005057955
+        }
+      ]
+    },
+    {
+      "seed": 20261206,
+      "rows": [
+        {
+          "kind": "count",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 0,
+          "round": 0,
+          "base_mul": 330306823,
+          "base_addsub": 334233605,
+          "seconds": 0.0
+        },
+        {
+          "kind": "count",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 1,
+          "round": 0,
+          "base_mul": 22806703,
+          "base_addsub": 49807370,
+          "seconds": 0.0
+        },
+        {
+          "kind": "count",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 2,
+          "round": 0,
+          "base_mul": 11246858,
+          "base_addsub": 20207310,
+          "seconds": 0.0
+        },
+        {
+          "kind": "count",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 3,
+          "round": 0,
+          "base_mul": 11246858,
+          "base_addsub": 21518030,
+          "seconds": 0.0
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 0,
+          "round": 0,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.507378125
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 1,
+          "round": 0,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.069942982
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 2,
+          "round": 0,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.039998652
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 3,
+          "round": 0,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.057359782
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 4,
+          "round": 0,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.040566974
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 1,
+          "round": 1,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.069191713
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 2,
+          "round": 1,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.037110221
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 3,
+          "round": 1,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.043255358
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 4,
+          "round": 1,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.037608509
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 0,
+          "round": 1,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.48057257
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 2,
+          "round": 2,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.037586788
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 3,
+          "round": 2,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.040287649
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 4,
+          "round": 2,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.037340732
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 0,
+          "round": 2,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.476829443
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 1,
+          "round": 2,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.06681831
+        },
+        {
+          "kind": "count",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 0,
+          "round": 0,
+          "base_mul": 1168398,
+          "base_addsub": 1228800,
+          "seconds": 0.0
+        },
+        {
+          "kind": "count",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 1,
+          "round": 0,
+          "base_mul": 1966204,
+          "base_addsub": 4259845,
+          "seconds": 0.0
+        },
+        {
+          "kind": "count",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 2,
+          "round": 0,
+          "base_mul": 700899,
+          "base_addsub": 899615,
+          "seconds": 0.0
+        },
+        {
+          "kind": "count",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 3,
+          "round": 0,
+          "base_mul": 1094115,
+          "base_addsub": 1903135,
+          "seconds": 0.0
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 0,
+          "round": 0,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.001669885
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 1,
+          "round": 0,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.004599627
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 2,
+          "round": 0,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.002225849
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 3,
+          "round": 0,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.003936484
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 4,
+          "round": 0,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.001582415
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 1,
+          "round": 1,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.005258523
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 2,
+          "round": 1,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.001559521
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 3,
+          "round": 1,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.003753242
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 4,
+          "round": 1,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.001667972
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 0,
+          "round": 1,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.001647491
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 2,
+          "round": 2,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.00184197
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 3,
+          "round": 2,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.004043092
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 4,
+          "round": 2,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.001668863
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 0,
+          "round": 2,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.001690216
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 1,
+          "round": 2,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.004987121
+        }
+      ]
+    },
+    {
+      "seed": 20261207,
+      "rows": [
+        {
+          "kind": "count",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 0,
+          "round": 0,
+          "base_mul": 331617612,
+          "base_addsub": 335544320,
+          "seconds": 0.0
+        },
+        {
+          "kind": "count",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 1,
+          "round": 0,
+          "base_mul": 22806703,
+          "base_addsub": 49807365,
+          "seconds": 0.0
+        },
+        {
+          "kind": "count",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 2,
+          "round": 0,
+          "base_mul": 11408878,
+          "base_addsub": 20493515,
+          "seconds": 0.0
+        },
+        {
+          "kind": "count",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 3,
+          "round": 0,
+          "base_mul": 11408878,
+          "base_addsub": 21804235,
+          "seconds": 0.0
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 0,
+          "round": 0,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.490492883
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 1,
+          "round": 0,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.06685881
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 2,
+          "round": 0,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.038485209
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 3,
+          "round": 0,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.049188481
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 4,
+          "round": 0,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.038920263
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 1,
+          "round": 1,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.067528583
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 2,
+          "round": 1,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.039549045
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 3,
+          "round": 1,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.041050992
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 4,
+          "round": 1,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.039141711
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 0,
+          "round": 1,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.479045918
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 2,
+          "round": 2,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.038404459
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 3,
+          "round": 2,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.041656149
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 4,
+          "round": 2,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.038278733
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 0,
+          "round": 2,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.485682934
+        },
+        {
+          "kind": "time",
+          "domain_log": 19,
+          "output_log": 18,
+          "queries": 256,
+          "mode": 1,
+          "round": 2,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.066404858
+        },
+        {
+          "kind": "count",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 0,
+          "round": 0,
+          "base_mul": 1168349,
+          "base_addsub": 1228800,
+          "seconds": 0.0
+        },
+        {
+          "kind": "count",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 1,
+          "round": 0,
+          "base_mul": 1966204,
+          "base_addsub": 4259845,
+          "seconds": 0.0
+        },
+        {
+          "kind": "count",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 2,
+          "round": 0,
+          "base_mul": 702809,
+          "base_addsub": 919255,
+          "seconds": 0.0
+        },
+        {
+          "kind": "count",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 3,
+          "round": 0,
+          "base_mul": 1096025,
+          "base_addsub": 1922775,
+          "seconds": 0.0
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 0,
+          "round": 0,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.001904562
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 1,
+          "round": 0,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.004691674
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 2,
+          "round": 0,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.001631779
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 3,
+          "round": 0,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.003797488
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 4,
+          "round": 0,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.001788291
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 1,
+          "round": 1,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.005322749
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 2,
+          "round": 1,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.001674192
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 3,
+          "round": 1,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.003747434
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 4,
+          "round": 1,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.001823763
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 0,
+          "round": 1,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.001655774
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 2,
+          "round": 2,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.001715102
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 3,
+          "round": 2,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.003771029
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 4,
+          "round": 2,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.00162605
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 0,
+          "round": 2,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.001708001
+        },
+        {
+          "kind": "time",
+          "domain_log": 16,
+          "output_log": 12,
+          "queries": 60,
+          "mode": 1,
+          "round": 2,
+          "base_mul": 0,
+          "base_addsub": 0,
+          "seconds": 0.004733635
+        }
+      ]
+    }
+  ],
+  "sanitizer_run": [
+    {
+      "kind": "count",
+      "domain_log": 19,
+      "output_log": 18,
+      "queries": 256,
+      "mode": 0,
+      "round": 0,
+      "base_mul": 331617635,
+      "base_addsub": 335544320,
+      "seconds": 0.0
+    },
+    {
+      "kind": "count",
+      "domain_log": 19,
+      "output_log": 18,
+      "queries": 256,
+      "mode": 1,
+      "round": 0,
+      "base_mul": 22806703,
+      "base_addsub": 49807365,
+      "seconds": 0.0
+    },
+    {
+      "kind": "count",
+      "domain_log": 19,
+      "output_log": 18,
+      "queries": 256,
+      "mode": 2,
+      "round": 0,
+      "base_mul": 11428143,
+      "base_addsub": 20568415,
+      "seconds": 0.0
+    },
+    {
+      "kind": "count",
+      "domain_log": 19,
+      "output_log": 18,
+      "queries": 256,
+      "mode": 3,
+      "round": 0,
+      "base_mul": 11428143,
+      "base_addsub": 21879135,
+      "seconds": 0.0
+    },
+    {
+      "kind": "time",
+      "domain_log": 19,
+      "output_log": 18,
+      "queries": 256,
+      "mode": 0,
+      "round": 0,
+      "base_mul": 0,
+      "base_addsub": 0,
+      "seconds": 3.799844216
+    },
+    {
+      "kind": "time",
+      "domain_log": 19,
+      "output_log": 18,
+      "queries": 256,
+      "mode": 1,
+      "round": 0,
+      "base_mul": 0,
+      "base_addsub": 0,
+      "seconds": 0.510267023
+    },
+    {
+      "kind": "time",
+      "domain_log": 19,
+      "output_log": 18,
+      "queries": 256,
+      "mode": 2,
+      "round": 0,
+      "base_mul": 0,
+      "base_addsub": 0,
+      "seconds": 0.246222859
+    },
+    {
+      "kind": "time",
+      "domain_log": 19,
+      "output_log": 18,
+      "queries": 256,
+      "mode": 3,
+      "round": 0,
+      "base_mul": 0,
+      "base_addsub": 0,
+      "seconds": 0.25204607
+    },
+    {
+      "kind": "time",
+      "domain_log": 19,
+      "output_log": 18,
+      "queries": 256,
+      "mode": 4,
+      "round": 0,
+      "base_mul": 0,
+      "base_addsub": 0,
+      "seconds": 0.226158369
+    },
+    {
+      "kind": "count",
+      "domain_log": 16,
+      "output_log": 12,
+      "queries": 60,
+      "mode": 0,
+      "round": 0,
+      "base_mul": 1168329,
+      "base_addsub": 1228800,
+      "seconds": 0.0
+    },
+    {
+      "kind": "count",
+      "domain_log": 16,
+      "output_log": 12,
+      "queries": 60,
+      "mode": 1,
+      "round": 0,
+      "base_mul": 1966204,
+      "base_addsub": 4259845,
+      "seconds": 0.0
+    },
+    {
+      "kind": "count",
+      "domain_log": 16,
+      "output_log": 12,
+      "queries": 60,
+      "mode": 2,
+      "round": 0,
+      "base_mul": 649414,
+      "base_addsub": 861265,
+      "seconds": 0.0
+    },
+    {
+      "kind": "count",
+      "domain_log": 16,
+      "output_log": 12,
+      "queries": 60,
+      "mode": 3,
+      "round": 0,
+      "base_mul": 1042630,
+      "base_addsub": 1844305,
+      "seconds": 0.0
+    },
+    {
+      "kind": "time",
+      "domain_log": 16,
+      "output_log": 12,
+      "queries": 60,
+      "mode": 0,
+      "round": 0,
+      "base_mul": 0,
+      "base_addsub": 0,
+      "seconds": 0.012630582
+    },
+    {
+      "kind": "time",
+      "domain_log": 16,
+      "output_log": 12,
+      "queries": 60,
+      "mode": 1,
+      "round": 0,
+      "base_mul": 0,
+      "base_addsub": 0,
+      "seconds": 0.040059227
+    },
+    {
+      "kind": "time",
+      "domain_log": 16,
+      "output_log": 12,
+      "queries": 60,
+      "mode": 2,
+      "round": 0,
+      "base_mul": 0,
+      "base_addsub": 0,
+      "seconds": 0.01050447
+    },
+    {
+      "kind": "time",
+      "domain_log": 16,
+      "output_log": 12,
+      "queries": 60,
+      "mode": 3,
+      "round": 0,
+      "base_mul": 0,
+      "base_addsub": 0,
+      "seconds": 0.019001756
+    },
+    {
+      "kind": "time",
+      "domain_log": 16,
+      "output_log": 12,
+      "queries": 60,
+      "mode": 4,
+      "round": 0,
+      "base_mul": 0,
+      "base_addsub": 0,
+      "seconds": 0.009958421
+    }
+  ],
+  "summary": [
+    {
+      "domain_log": 19,
+      "output_log": 18,
+      "queries": 256,
+      "runs": [
+        {
+          "seed": 20261205,
+          "counts": [
+            667161955,
+            72614068,
+            31996558,
+            33307278
+          ],
+          "medians_seconds": [
+            0.50431184,
+            0.06673393,
+            0.03817784,
+            0.041897402,
+            0.04024265
+          ],
+          "sparse_over_direct_ops": 0.04795920654678218,
+          "sparse_over_dense_prefix_ops": 0.4406385550524452,
+          "sparse_over_direct_time": 0.07570284290767396,
+          "sparse_over_dense_prefix_time": 0.5720903894016133,
+          "aa_time": 1.0540839921797567
+        },
+        {
+          "seed": 20261206,
+          "counts": [
+            664540428,
+            72614073,
+            31454168,
+            32764888
+          ],
+          "medians_seconds": [
+            0.48057257,
+            0.069191713,
+            0.037586788,
+            0.043255358,
+            0.037608509
+          ],
+          "sparse_over_direct_ops": 0.04733221136698097,
+          "sparse_over_dense_prefix_ops": 0.4331690359801192,
+          "sparse_over_direct_time": 0.07821251221225549,
+          "sparse_over_dense_prefix_time": 0.5432267300565315,
+          "aa_time": 1.0005778892306518
+        },
+        {
+          "seed": 20261207,
+          "counts": [
+            667161932,
+            72614068,
+            31902393,
+            33213113
+          ],
+          "medians_seconds": [
+            0.485682934,
+            0.06685881,
+            0.038485209,
+            0.041656149,
+            0.038920263
+          ],
+          "sparse_over_direct_ops": 0.04781806555473552,
+          "sparse_over_dense_prefix_ops": 0.43934176776874695,
+          "sparse_over_direct_time": 0.07923936853832299,
+          "sparse_over_dense_prefix_time": 0.5756191143695198,
+          "aa_time": 1.0113044468590517
+        }
+      ],
+      "sparse_over_direct_ops": {
+        "median": 0.04781806555473552,
+        "min": 0.04733221136698097,
+        "max": 0.04795920654678218
+      },
+      "sparse_over_dense_prefix_ops": {
+        "median": 0.43934176776874695,
+        "min": 0.4331690359801192,
+        "max": 0.4406385550524452
+      },
+      "sparse_over_direct_time": {
+        "median": 0.07821251221225549,
+        "min": 0.07570284290767396,
+        "max": 0.07923936853832299
+      },
+      "sparse_over_dense_prefix_time": {
+        "median": 0.5720903894016133,
+        "min": 0.5432267300565315,
+        "max": 0.5756191143695198
+      },
+      "aa_time": {
+        "median": 1.0113044468590517,
+        "min": 1.0005778892306518,
+        "max": 1.0540839921797567
+      }
+    },
+    {
+      "domain_log": 16,
+      "output_log": 12,
+      "queries": 60,
+      "runs": [
+        {
+          "seed": 20261205,
+          "counts": [
+            2397129,
+            6226049,
+            1510679,
+            2886935
+          ],
+          "medians_seconds": [
+            0.001955268,
+            0.006726418,
+            0.002056207,
+            0.004232773,
+            0.001762191
+          ],
+          "sparse_over_direct_ops": 0.6302034642274154,
+          "sparse_over_dense_prefix_ops": 0.24263846943703785,
+          "sparse_over_direct_time": 1.0516241251838623,
+          "sparse_over_dense_prefix_time": 0.3056912312021049,
+          "aa_time": 0.8570105052652772
+        },
+        {
+          "seed": 20261206,
+          "counts": [
+            2397198,
+            6226049,
+            1600514,
+            2997250
+          ],
+          "medians_seconds": [
+            0.001669885,
+            0.004987121,
+            0.00184197,
+            0.003936484,
+            0.001667972
+          ],
+          "sparse_over_direct_ops": 0.6676603267648312,
+          "sparse_over_dense_prefix_ops": 0.25706736326681656,
+          "sparse_over_direct_time": 1.1030520065753031,
+          "sparse_over_dense_prefix_time": 0.3693453597777155,
+          "aa_time": 0.9055370065744827
+        },
+        {
+          "seed": 20261207,
+          "counts": [
+            2397149,
+            6226049,
+            1622064,
+            3018800
+          ],
+          "medians_seconds": [
+            0.001708001,
+            0.004733635,
+            0.001674192,
+            0.003771029,
+            0.001788291
+          ],
+          "sparse_over_direct_ops": 0.6766638202297813,
+          "sparse_over_dense_prefix_ops": 0.2605286273847186,
+          "sparse_over_direct_time": 0.9802055151021574,
+          "sparse_over_dense_prefix_time": 0.353679994338389,
+          "aa_time": 1.068151681527567
+        }
+      ],
+      "sparse_over_direct_ops": {
+        "median": 0.6676603267648312,
+        "min": 0.6302034642274154,
+        "max": 0.6766638202297813
+      },
+      "sparse_over_dense_prefix_ops": {
+        "median": 0.25706736326681656,
+        "min": 0.24263846943703785,
+        "max": 0.2605286273847186
+      },
+      "sparse_over_direct_time": {
+        "median": 1.0516241251838623,
+        "min": 0.9802055151021574,
+        "max": 1.1030520065753031
+      },
+      "sparse_over_dense_prefix_time": {
+        "median": 0.353679994338389,
+        "min": 0.3056912312021049,
+        "max": 0.3693453597777155
+      },
+      "aa_time": {
+        "median": 0.9055370065744827,
+        "min": 0.8570105052652772,
+        "max": 1.068151681527567
+      }
+    }
+  ]
+}
