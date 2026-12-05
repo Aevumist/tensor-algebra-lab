@@ -1,0 +1,886 @@
+{
+  "schema": "closed-crossing-contraction-v1",
+  "field": 2013265921,
+  "basis_cases": 4096,
+  "dense_boundary_cases": 19,
+  "complete_shapes": 9,
+  "rows": [
+    {
+      "n": 2,
+      "m": 2,
+      "best_direct": {
+        "route": "adjacent",
+        "leaf": 2,
+        "mul": 80,
+        "add": 47,
+        "scale": 0,
+        "mm": 8,
+        "logical": 127
+      },
+      "best_crossing": {
+        "route": "crossing",
+        "leaf": 2,
+        "mul": 96,
+        "add": 97,
+        "scale": 0,
+        "mm": 10,
+        "logical": 193
+      },
+      "methods": [
+        {
+          "route": "adjacent",
+          "leaf": 2,
+          "mul": 80,
+          "add": 47,
+          "scale": 0,
+          "mm": 8,
+          "logical": 127
+        },
+        {
+          "route": "crossing",
+          "leaf": 2,
+          "mul": 96,
+          "add": 97,
+          "scale": 0,
+          "mm": 10,
+          "logical": 193
+        },
+        {
+          "route": "opposite",
+          "tile": 2,
+          "leaf": 2,
+          "mul": 80,
+          "add": 47,
+          "scale": 0,
+          "mm": 8,
+          "logical": 127
+        }
+      ],
+      "saved_ops": -66
+    },
+    {
+      "n": 3,
+      "m": 2,
+      "best_direct": {
+        "route": "opposite",
+        "tile": 1,
+        "leaf": 1,
+        "mul": 112,
+        "add": 79,
+        "scale": 0,
+        "mm": 96,
+        "logical": 191
+      },
+      "best_crossing": {
+        "route": "crossing",
+        "leaf": 2,
+        "mul": 172,
+        "add": 214,
+        "scale": 0,
+        "mm": 18,
+        "logical": 386
+      },
+      "methods": [
+        {
+          "route": "adjacent",
+          "leaf": 2,
+          "mul": 180,
+          "add": 107,
+          "scale": 0,
+          "mm": 18,
+          "logical": 287
+        },
+        {
+          "route": "crossing",
+          "leaf": 2,
+          "mul": 172,
+          "add": 214,
+          "scale": 0,
+          "mm": 18,
+          "logical": 386
+        },
+        {
+          "route": "opposite",
+          "tile": 1,
+          "leaf": 1,
+          "mul": 112,
+          "add": 79,
+          "scale": 0,
+          "mm": 96,
+          "logical": 191
+        }
+      ],
+      "saved_ops": -195
+    },
+    {
+      "n": 4,
+      "m": 4,
+      "best_direct": {
+        "route": "adjacent",
+        "leaf": 4,
+        "mul": 2304,
+        "add": 1791,
+        "scale": 0,
+        "mm": 32,
+        "logical": 4095
+      },
+      "best_crossing": {
+        "route": "crossing",
+        "leaf": 4,
+        "mul": 1968,
+        "add": 2387,
+        "scale": 0,
+        "mm": 28,
+        "logical": 4355
+      },
+      "methods": [
+        {
+          "route": "adjacent",
+          "leaf": 4,
+          "mul": 2304,
+          "add": 1791,
+          "scale": 0,
+          "mm": 32,
+          "logical": 4095
+        },
+        {
+          "route": "crossing",
+          "leaf": 4,
+          "mul": 1968,
+          "add": 2387,
+          "scale": 0,
+          "mm": 28,
+          "logical": 4355
+        },
+        {
+          "route": "adjacent",
+          "leaf": 2,
+          "mul": 2048,
+          "add": 3455,
+          "scale": 0,
+          "mm": 32,
+          "logical": 5503
+        },
+        {
+          "route": "crossing",
+          "leaf": 2,
+          "mul": 1744,
+          "add": 3843,
+          "scale": 0,
+          "mm": 28,
+          "logical": 5587
+        },
+        {
+          "route": "opposite",
+          "tile": 4,
+          "leaf": 4,
+          "mul": 2304,
+          "add": 1791,
+          "scale": 0,
+          "mm": 32,
+          "logical": 4095
+        },
+        {
+          "route": "opposite",
+          "tile": 4,
+          "leaf": 2,
+          "mul": 2048,
+          "add": 3455,
+          "scale": 0,
+          "mm": 32,
+          "logical": 5503
+        }
+      ],
+      "saved_ops": -260
+    },
+    {
+      "n": 6,
+      "m": 8,
+      "best_direct": {
+        "route": "adjacent",
+        "leaf": 8,
+        "mul": 39168,
+        "add": 34559,
+        "scale": 0,
+        "mm": 72,
+        "logical": 73727
+      },
+      "best_crossing": {
+        "route": "crossing",
+        "leaf": 8,
+        "mul": 29056,
+        "add": 33925,
+        "scale": 0,
+        "mm": 54,
+        "logical": 62981
+      },
+      "methods": [
+        {
+          "route": "adjacent",
+          "leaf": 8,
+          "mul": 39168,
+          "add": 34559,
+          "scale": 0,
+          "mm": 72,
+          "logical": 73727
+        },
+        {
+          "route": "crossing",
+          "leaf": 8,
+          "mul": 29056,
+          "add": 33925,
+          "scale": 0,
+          "mm": 54,
+          "logical": 62981
+        },
+        {
+          "route": "adjacent",
+          "leaf": 2,
+          "mul": 30528,
+          "add": 73439,
+          "scale": 0,
+          "mm": 72,
+          "logical": 103967
+        },
+        {
+          "route": "crossing",
+          "leaf": 2,
+          "mul": 22576,
+          "add": 63085,
+          "scale": 0,
+          "mm": 54,
+          "logical": 85661
+        },
+        {
+          "route": "adjacent",
+          "leaf": 4,
+          "mul": 34560,
+          "add": 47231,
+          "scale": 0,
+          "mm": 72,
+          "logical": 81791
+        },
+        {
+          "route": "crossing",
+          "leaf": 4,
+          "mul": 25600,
+          "add": 43429,
+          "scale": 0,
+          "mm": 54,
+          "logical": 69029
+        },
+        {
+          "route": "opposite",
+          "tile": 2,
+          "leaf": 2,
+          "mul": 53248,
+          "add": 45055,
+          "scale": 0,
+          "mm": 6144,
+          "logical": 98303
+        }
+      ],
+      "saved_ops": 10746
+    },
+    {
+      "n": 8,
+      "m": 8,
+      "best_direct": {
+        "route": "adjacent",
+        "leaf": 8,
+        "mul": 69632,
+        "add": 61439,
+        "scale": 0,
+        "mm": 128,
+        "logical": 131071
+      },
+      "best_crossing": {
+        "route": "crossing",
+        "leaf": 8,
+        "mul": 47424,
+        "add": 57031,
+        "scale": 0,
+        "mm": 88,
+        "logical": 104455
+      },
+      "methods": [
+        {
+          "route": "adjacent",
+          "leaf": 8,
+          "mul": 69632,
+          "add": 61439,
+          "scale": 0,
+          "mm": 128,
+          "logical": 131071
+        },
+        {
+          "route": "crossing",
+          "leaf": 8,
+          "mul": 47424,
+          "add": 57031,
+          "scale": 0,
+          "mm": 88,
+          "logical": 104455
+        },
+        {
+          "route": "adjacent",
+          "leaf": 2,
+          "mul": 54272,
+          "add": 130559,
+          "scale": 0,
+          "mm": 128,
+          "logical": 184831
+        },
+        {
+          "route": "crossing",
+          "leaf": 2,
+          "mul": 36864,
+          "add": 104551,
+          "scale": 0,
+          "mm": 88,
+          "logical": 141415
+        },
+        {
+          "route": "adjacent",
+          "leaf": 4,
+          "mul": 61440,
+          "add": 83967,
+          "scale": 0,
+          "mm": 128,
+          "logical": 145407
+        },
+        {
+          "route": "crossing",
+          "leaf": 4,
+          "mul": 41792,
+          "add": 72519,
+          "scale": 0,
+          "mm": 88,
+          "logical": 114311
+        },
+        {
+          "route": "opposite",
+          "tile": 8,
+          "leaf": 8,
+          "mul": 69632,
+          "add": 61439,
+          "scale": 0,
+          "mm": 128,
+          "logical": 131071
+        },
+        {
+          "route": "opposite",
+          "tile": 8,
+          "leaf": 2,
+          "mul": 54272,
+          "add": 130559,
+          "scale": 0,
+          "mm": 128,
+          "logical": 184831
+        },
+        {
+          "route": "opposite",
+          "tile": 8,
+          "leaf": 4,
+          "mul": 61440,
+          "add": 83967,
+          "scale": 0,
+          "mm": 128,
+          "logical": 145407
+        }
+      ],
+      "saved_ops": 26616
+    },
+    {
+      "n": 12,
+      "m": 8,
+      "best_direct": {
+        "route": "opposite",
+        "tile": 4,
+        "leaf": 4,
+        "mul": 102400,
+        "add": 94207,
+        "scale": 0,
+        "mm": 1536,
+        "logical": 196607
+      },
+      "best_crossing": {
+        "route": "crossing",
+        "leaf": 8,
+        "mul": 97216,
+        "add": 120907,
+        "scale": 0,
+        "mm": 180,
+        "logical": 218123
+      },
+      "methods": [
+        {
+          "route": "adjacent",
+          "leaf": 8,
+          "mul": 156672,
+          "add": 138239,
+          "scale": 0,
+          "mm": 288,
+          "logical": 294911
+        },
+        {
+          "route": "crossing",
+          "leaf": 8,
+          "mul": 97216,
+          "add": 120907,
+          "scale": 0,
+          "mm": 180,
+          "logical": 218123
+        },
+        {
+          "route": "adjacent",
+          "leaf": 2,
+          "mul": 122112,
+          "add": 293759,
+          "scale": 0,
+          "mm": 288,
+          "logical": 415871
+        },
+        {
+          "route": "crossing",
+          "leaf": 2,
+          "mul": 75616,
+          "add": 218107,
+          "scale": 0,
+          "mm": 180,
+          "logical": 293723
+        },
+        {
+          "route": "adjacent",
+          "leaf": 4,
+          "mul": 138240,
+          "add": 188927,
+          "scale": 0,
+          "mm": 288,
+          "logical": 327167
+        },
+        {
+          "route": "crossing",
+          "leaf": 4,
+          "mul": 85696,
+          "add": 152587,
+          "scale": 0,
+          "mm": 180,
+          "logical": 238283
+        },
+        {
+          "route": "opposite",
+          "tile": 4,
+          "leaf": 4,
+          "mul": 102400,
+          "add": 94207,
+          "scale": 0,
+          "mm": 1536,
+          "logical": 196607
+        },
+        {
+          "route": "opposite",
+          "tile": 4,
+          "leaf": 2,
+          "mul": 90112,
+          "add": 174079,
+          "scale": 0,
+          "mm": 1536,
+          "logical": 264191
+        }
+      ],
+      "saved_ops": -21516
+    },
+    {
+      "n": 16,
+      "m": 8,
+      "best_direct": {
+        "route": "opposite",
+        "tile": 16,
+        "leaf": 8,
+        "mul": 118784,
+        "add": 141311,
+        "scale": 0,
+        "mm": 32,
+        "logical": 260095
+      },
+      "best_crossing": {
+        "route": "crossing",
+        "leaf": 8,
+        "mul": 164416,
+        "add": 208335,
+        "scale": 0,
+        "mm": 304,
+        "logical": 372751
+      },
+      "methods": [
+        {
+          "route": "adjacent",
+          "leaf": 8,
+          "mul": 278528,
+          "add": 245759,
+          "scale": 0,
+          "mm": 512,
+          "logical": 524287
+        },
+        {
+          "route": "crossing",
+          "leaf": 8,
+          "mul": 164416,
+          "add": 208335,
+          "scale": 0,
+          "mm": 304,
+          "logical": 372751
+        },
+        {
+          "route": "adjacent",
+          "leaf": 2,
+          "mul": 217088,
+          "add": 522239,
+          "scale": 0,
+          "mm": 512,
+          "logical": 739327
+        },
+        {
+          "route": "crossing",
+          "leaf": 2,
+          "mul": 127936,
+          "add": 372495,
+          "scale": 0,
+          "mm": 304,
+          "logical": 500431
+        },
+        {
+          "route": "adjacent",
+          "leaf": 4,
+          "mul": 245760,
+          "add": 335871,
+          "scale": 0,
+          "mm": 512,
+          "logical": 581631
+        },
+        {
+          "route": "crossing",
+          "leaf": 4,
+          "mul": 144960,
+          "add": 261839,
+          "scale": 0,
+          "mm": 304,
+          "logical": 406799
+        },
+        {
+          "route": "opposite",
+          "tile": 16,
+          "leaf": 16,
+          "mul": 135168,
+          "add": 126975,
+          "scale": 0,
+          "mm": 32,
+          "logical": 262143
+        },
+        {
+          "route": "opposite",
+          "tile": 16,
+          "leaf": 2,
+          "mul": 91904,
+          "add": 262271,
+          "scale": 0,
+          "mm": 32,
+          "logical": 354175
+        },
+        {
+          "route": "opposite",
+          "tile": 16,
+          "leaf": 4,
+          "mul": 104448,
+          "add": 180735,
+          "scale": 0,
+          "mm": 32,
+          "logical": 285183
+        },
+        {
+          "route": "opposite",
+          "tile": 16,
+          "leaf": 8,
+          "mul": 118784,
+          "add": 141311,
+          "scale": 0,
+          "mm": 32,
+          "logical": 260095
+        }
+      ],
+      "saved_ops": -112656
+    },
+    {
+      "n": 8,
+      "m": 16,
+      "best_direct": {
+        "route": "adjacent",
+        "leaf": 8,
+        "mul": 475136,
+        "add": 565247,
+        "scale": 0,
+        "mm": 128,
+        "logical": 1040383
+      },
+      "best_crossing": {
+        "route": "crossing",
+        "leaf": 8,
+        "mul": 324864,
+        "add": 447751,
+        "scale": 0,
+        "mm": 88,
+        "logical": 772615
+      },
+      "methods": [
+        {
+          "route": "adjacent",
+          "leaf": 16,
+          "mul": 540672,
+          "add": 507903,
+          "scale": 0,
+          "mm": 128,
+          "logical": 1048575
+        },
+        {
+          "route": "crossing",
+          "leaf": 16,
+          "mul": 369920,
+          "add": 408327,
+          "scale": 0,
+          "mm": 88,
+          "logical": 778247
+        },
+        {
+          "route": "adjacent",
+          "leaf": 2,
+          "mul": 367616,
+          "add": 1049087,
+          "scale": 0,
+          "mm": 128,
+          "logical": 1416703
+        },
+        {
+          "route": "crossing",
+          "leaf": 2,
+          "mul": 250944,
+          "add": 780391,
+          "scale": 0,
+          "mm": 88,
+          "logical": 1031335
+        },
+        {
+          "route": "adjacent",
+          "leaf": 4,
+          "mul": 417792,
+          "add": 722943,
+          "scale": 0,
+          "mm": 128,
+          "logical": 1140735
+        },
+        {
+          "route": "crossing",
+          "leaf": 4,
+          "mul": 285440,
+          "add": 556167,
+          "scale": 0,
+          "mm": 88,
+          "logical": 841607
+        },
+        {
+          "route": "adjacent",
+          "leaf": 8,
+          "mul": 475136,
+          "add": 565247,
+          "scale": 0,
+          "mm": 128,
+          "logical": 1040383
+        },
+        {
+          "route": "crossing",
+          "leaf": 8,
+          "mul": 324864,
+          "add": 447751,
+          "scale": 0,
+          "mm": 88,
+          "logical": 772615
+        },
+        {
+          "route": "opposite",
+          "tile": 8,
+          "leaf": 8,
+          "mul": 1114112,
+          "add": 983039,
+          "scale": 0,
+          "mm": 2048,
+          "logical": 2097151,
+          "analytic": true
+        },
+        {
+          "route": "opposite",
+          "tile": 8,
+          "leaf": 2,
+          "mul": 868352,
+          "add": 2088959,
+          "scale": 0,
+          "mm": 2048,
+          "logical": 2957311,
+          "analytic": true
+        },
+        {
+          "route": "opposite",
+          "tile": 8,
+          "leaf": 4,
+          "mul": 983040,
+          "add": 1343487,
+          "scale": 0,
+          "mm": 2048,
+          "logical": 2326527,
+          "analytic": true
+        }
+      ],
+      "saved_ops": 267768
+    },
+    {
+      "n": 16,
+      "m": 16,
+      "best_direct": {
+        "route": "adjacent",
+        "leaf": 8,
+        "mul": 1900544,
+        "add": 2260991,
+        "scale": 0,
+        "mm": 512,
+        "logical": 4161535
+      },
+      "best_crossing": {
+        "route": "crossing",
+        "leaf": 8,
+        "mul": 1124608,
+        "add": 1592079,
+        "scale": 0,
+        "mm": 304,
+        "logical": 2716687
+      },
+      "methods": [
+        {
+          "route": "adjacent",
+          "leaf": 16,
+          "mul": 2162688,
+          "add": 2031615,
+          "scale": 0,
+          "mm": 512,
+          "logical": 4194303
+        },
+        {
+          "route": "crossing",
+          "leaf": 16,
+          "mul": 1280256,
+          "add": 1455887,
+          "scale": 0,
+          "mm": 304,
+          "logical": 2736143
+        },
+        {
+          "route": "adjacent",
+          "leaf": 2,
+          "mul": 1470464,
+          "add": 4196351,
+          "scale": 0,
+          "mm": 512,
+          "logical": 5666815
+        },
+        {
+          "route": "crossing",
+          "leaf": 2,
+          "mul": 869248,
+          "add": 2741199,
+          "scale": 0,
+          "mm": 304,
+          "logical": 3610447
+        },
+        {
+          "route": "adjacent",
+          "leaf": 4,
+          "mul": 1671168,
+          "add": 2891775,
+          "scale": 0,
+          "mm": 512,
+          "logical": 4562943
+        },
+        {
+          "route": "crossing",
+          "leaf": 4,
+          "mul": 988416,
+          "add": 1966607,
+          "scale": 0,
+          "mm": 304,
+          "logical": 2955023
+        },
+        {
+          "route": "adjacent",
+          "leaf": 8,
+          "mul": 1900544,
+          "add": 2260991,
+          "scale": 0,
+          "mm": 512,
+          "logical": 4161535
+        },
+        {
+          "route": "crossing",
+          "leaf": 8,
+          "mul": 1124608,
+          "add": 1592079,
+          "scale": 0,
+          "mm": 304,
+          "logical": 2716687
+        },
+        {
+          "route": "opposite",
+          "tile": 16,
+          "leaf": 16,
+          "mul": 2162688,
+          "add": 2031615,
+          "scale": 0,
+          "mm": 512,
+          "logical": 4194303,
+          "analytic": true
+        },
+        {
+          "route": "opposite",
+          "tile": 16,
+          "leaf": 2,
+          "mul": 1470464,
+          "add": 4196351,
+          "scale": 0,
+          "mm": 512,
+          "logical": 5666815,
+          "analytic": true
+        },
+        {
+          "route": "opposite",
+          "tile": 16,
+          "leaf": 4,
+          "mul": 1671168,
+          "add": 2891775,
+          "scale": 0,
+          "mm": 512,
+          "logical": 4562943,
+          "analytic": true
+        },
+        {
+          "route": "opposite",
+          "tile": 16,
+          "leaf": 8,
+          "mul": 1900544,
+          "add": 2260991,
+          "scale": 0,
+          "mm": 512,
+          "logical": 4161535,
+          "analytic": true
+        }
+      ],
+      "saved_ops": 1444848
+    }
+  ]
+}

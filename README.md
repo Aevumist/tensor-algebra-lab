@@ -34,3 +34,5 @@ See [the benchmark protocol](docs/native-benchmark.md) for exact correctness che
 [Native joint LDE benchmark](docs/native-joint-lde.md) adds matched Montgomery-domain radix and fusion controls for both retained-coefficient and coefficient-only contracts. Native validation and timing are pending.
 
 [Finite crossing and complementary subspaces](docs/finite-crossing.md) executes the integral two-cut identity, derives explicit finite rank factors, and certifies a restricted six-party width-profile obstruction. No native or proof acceleration follows yet.
+
+[Exact shells and closed crossing contractions](docs/closed-crossing.md) executes a shell-specific crossing, certifies a two-center routing obstruction, and obtains strict finite logical arithmetic savings on suitable complete synthetic trace contractions. Actual CPU and proving-time gains remain unmeasured.

@@ -1,0 +1,659 @@
+{
+  "schema": "exact-shell-crossing-v1",
+  "field": 2013265921,
+  "tests": 7,
+  "integerChecks": 18214,
+  "fieldChecks": 18214,
+  "modeChecks": 2344,
+  "cases": [
+    {
+      "H2": 8,
+      "E2": 8,
+      "shift": 0,
+      "n": 2,
+      "m": 2,
+      "full_cut_rank": 4,
+      "plus": {
+        "raw_modes_times_states": 264,
+        "state_bound": 33,
+        "assigned": 17,
+        "live": 17,
+        "rank": 4
+      },
+      "minus": {
+        "raw_modes_times_states": 264,
+        "state_bound": 33,
+        "assigned": 13,
+        "live": 13,
+        "rank": 4
+      }
+    },
+    {
+      "H2": 12,
+      "E2": 12,
+      "shift": 0,
+      "n": 3,
+      "m": 3,
+      "full_cut_rank": 9,
+      "plus": {
+        "raw_modes_times_states": 1104,
+        "state_bound": 92,
+        "assigned": 48,
+        "live": 39,
+        "rank": 9
+      },
+      "minus": {
+        "raw_modes_times_states": 1104,
+        "state_bound": 92,
+        "assigned": 38,
+        "live": 31,
+        "rank": 8
+      }
+    },
+    {
+      "H2": 16,
+      "E2": 16,
+      "shift": 0,
+      "n": 5,
+      "m": 5,
+      "full_cut_rank": 25,
+      "plus": {
+        "raw_modes_times_states": 3584,
+        "state_bound": 224,
+        "assigned": 117,
+        "live": 117,
+        "rank": 25
+      },
+      "minus": {
+        "raw_modes_times_states": 3584,
+        "state_bound": 224,
+        "assigned": 95,
+        "live": 95,
+        "rank": 25
+      }
+    },
+    {
+      "H2": 20,
+      "E2": 20,
+      "shift": 0,
+      "n": 7,
+      "m": 7,
+      "full_cut_rank": 49,
+      "plus": {
+        "raw_modes_times_states": 9920,
+        "state_bound": 496,
+        "assigned": 259,
+        "live": 259,
+        "rank": 49
+      },
+      "minus": {
+        "raw_modes_times_states": 9920,
+        "state_bound": 496,
+        "assigned": 214,
+        "live": 214,
+        "rank": 49
+      }
+    },
+    {
+      "H2": 24,
+      "E2": 24,
+      "shift": 0,
+      "n": 11,
+      "m": 11,
+      "full_cut_rank": 121,
+      "plus": {
+        "raw_modes_times_states": 24528,
+        "state_bound": 1022,
+        "assigned": 533,
+        "live": 533,
+        "rank": 121
+      },
+      "minus": {
+        "raw_modes_times_states": 24528,
+        "state_bound": 1022,
+        "assigned": 447,
+        "live": 447,
+        "rank": 121
+      }
+    },
+    {
+      "H2": 16,
+      "E2": 12,
+      "shift": -1,
+      "n": 5,
+      "m": 3,
+      "full_cut_rank": 15,
+      "plus": {
+        "raw_modes_times_states": 1856,
+        "state_bound": 116,
+        "assigned": 61,
+        "live": 60,
+        "rank": 15
+      },
+      "minus": {
+        "raw_modes_times_states": 2896,
+        "state_bound": 181,
+        "assigned": 77,
+        "live": 76,
+        "rank": 15
+      }
+    },
+    {
+      "H2": 12,
+      "E2": 16,
+      "shift": 1,
+      "n": 3,
+      "m": 5,
+      "full_cut_rank": 15,
+      "plus": {
+        "raw_modes_times_states": 2172,
+        "state_bound": 181,
+        "assigned": 92,
+        "live": 87,
+        "rank": 15
+      },
+      "minus": {
+        "raw_modes_times_states": 1392,
+        "state_bound": 116,
+        "assigned": 48,
+        "live": 47,
+        "rank": 15
+      }
+    }
+  ],
+  "screen": {
+    "first_equal_even_shell_raw_rank_win": 104,
+    "dimension": "3223",
+    "state_bound": "10284398",
+    "recurrence": [
+      {
+        "n": "2",
+        "levels": [
+          {
+            "level": 1,
+            "H2": 8,
+            "rank_bound": "33",
+            "direct_cut_rank": "4",
+            "cuts": "2",
+            "all_cut_rank_slots": "66"
+          },
+          {
+            "level": 2,
+            "H2": 36,
+            "rank_bound": "6736",
+            "direct_cut_rank": "16",
+            "cuts": "8",
+            "all_cut_rank_slots": "53888"
+          },
+          {
+            "level": 3,
+            "H2": 118,
+            "rank_bound": "33220056",
+            "direct_cut_rank": "256",
+            "cuts": "128",
+            "all_cut_rank_slots": "4252167168"
+          }
+        ]
+      },
+      {
+        "n": "4",
+        "levels": [
+          {
+            "level": 1,
+            "H2": 16,
+            "rank_bound": "224",
+            "direct_cut_rank": "16",
+            "cuts": "2",
+            "all_cut_rank_slots": "448"
+          },
+          {
+            "level": 2,
+            "H2": 62,
+            "rank_bound": "174181",
+            "direct_cut_rank": "256",
+            "cuts": "8",
+            "all_cut_rank_slots": "1393448"
+          },
+          {
+            "level": 3,
+            "H2": 188,
+            "rank_bound": "5157605271",
+            "direct_cut_rank": "65536",
+            "cuts": "128",
+            "all_cut_rank_slots": "660173474688"
+          }
+        ]
+      },
+      {
+        "n": "8",
+        "levels": [
+          {
+            "level": 1,
+            "H2": 22,
+            "rank_bound": "717",
+            "direct_cut_rank": "64",
+            "cuts": "2",
+            "all_cut_rank_slots": "1434"
+          },
+          {
+            "level": 2,
+            "H2": 80,
+            "rank_bound": "1134068",
+            "direct_cut_rank": "4096",
+            "cuts": "8",
+            "all_cut_rank_slots": "9072544"
+          },
+          {
+            "level": 3,
+            "H2": 234,
+            "rank_bound": "86482335913",
+            "direct_cut_rank": "16777216",
+            "cuts": "128",
+            "all_cut_rank_slots": "11069738996864"
+          }
+        ]
+      },
+      {
+        "n": "16",
+        "levels": [
+          {
+            "level": 1,
+            "H2": 28,
+            "rank_bound": "1996",
+            "direct_cut_rank": "256",
+            "cuts": "2",
+            "all_cut_rank_slots": "3992"
+          },
+          {
+            "level": 2,
+            "H2": 96,
+            "rank_bound": "5083730",
+            "direct_cut_rank": "65536",
+            "cuts": "8",
+            "all_cut_rank_slots": "40669840"
+          },
+          {
+            "level": 3,
+            "H2": 274,
+            "rank_bound": "810030306801",
+            "direct_cut_rank": "4294967296",
+            "cuts": "128",
+            "all_cut_rank_slots": "103683879270528"
+          }
+        ]
+      },
+      {
+        "n": "32",
+        "levels": [
+          {
+            "level": 1,
+            "H2": 36,
+            "rank_bound": "6736",
+            "direct_cut_rank": "1024",
+            "cuts": "2",
+            "all_cut_rank_slots": "13472"
+          },
+          {
+            "level": 2,
+            "H2": 118,
+            "rank_bound": "33220056",
+            "direct_cut_rank": "1048576",
+            "cuts": "8",
+            "all_cut_rank_slots": "265760448"
+          },
+          {
+            "level": 3,
+            "H2": 328,
+            "rank_bound": "13046460005652",
+            "direct_cut_rank": "1099511627776",
+            "cuts": "128",
+            "all_cut_rank_slots": "1669946880723456"
+          }
+        ]
+      },
+      {
+        "n": "64",
+        "levels": [
+          {
+            "level": 1,
+            "H2": 46,
+            "rank_bound": "26051",
+            "direct_cut_rank": "4096",
+            "cuts": "2",
+            "all_cut_rank_slots": "52102"
+          },
+          {
+            "level": 2,
+            "H2": 146,
+            "rank_bound": "287361899",
+            "direct_cut_rank": "16777216",
+            "cuts": "8",
+            "all_cut_rank_slots": "2298895192"
+          },
+          {
+            "level": 3,
+            "H2": 396,
+            "rank_bound": "318912070753614",
+            "direct_cut_rank": "281474976710656",
+            "cuts": "128",
+            "all_cut_rank_slots": "40820745056462592"
+          }
+        ]
+      },
+      {
+        "n": "256",
+        "levels": [
+          {
+            "level": 1,
+            "H2": 64,
+            "rank_bound": "217054",
+            "direct_cut_rank": "65536",
+            "cuts": "2",
+            "all_cut_rank_slots": "434108"
+          },
+          {
+            "level": 2,
+            "H2": 192,
+            "rank_bound": "6673738199",
+            "direct_cut_rank": "4294967296",
+            "cuts": "8",
+            "all_cut_rank_slots": "53389905592"
+          },
+          {
+            "level": 3,
+            "H2": 504,
+            "rank_bound": "30595663660716594",
+            "direct_cut_rank": "18446744073709551616",
+            "cuts": "128",
+            "all_cut_rank_slots": "3916244948571724032"
+          }
+        ]
+      },
+      {
+        "n": "1024",
+        "levels": [
+          {
+            "level": 1,
+            "H2": 86,
+            "rank_bound": "2021904",
+            "direct_cut_rank": "1048576",
+            "cuts": "2",
+            "all_cut_rank_slots": "4043808"
+          },
+          {
+            "level": 2,
+            "H2": 248,
+            "rank_bound": "193031303812",
+            "direct_cut_rank": "1099511627776",
+            "cuts": "8",
+            "all_cut_rank_slots": "1544250430496"
+          },
+          {
+            "level": 3,
+            "H2": 636,
+            "rank_bound": "4376274961254100410",
+            "direct_cut_rank": "1208925819614629174706176",
+            "cuts": "128",
+            "all_cut_rank_slots": "560163195040524852480"
+          }
+        ]
+      },
+      {
+        "n": "65536",
+        "levels": [
+          {
+            "level": 1,
+            "H2": 166,
+            "rank_bound": "1188218507",
+            "direct_cut_rank": "4294967296",
+            "cuts": "2",
+            "all_cut_rank_slots": "2376437014"
+          },
+          {
+            "level": 2,
+            "H2": 444,
+            "rank_bound": "2592881060364178",
+            "direct_cut_rank": "18446744073709551616",
+            "cuts": "8",
+            "all_cut_rank_slots": "20743048482913424"
+          }
+        ]
+      }
+    ]
+  },
+  "motif": {
+    "edges": [
+      "AC",
+      "AM",
+      "CM",
+      "DN",
+      "BC",
+      "BN",
+      "CN",
+      "DM"
+    ],
+    "mass_numerators": [
+      24,
+      12,
+      40,
+      48,
+      24,
+      12,
+      40,
+      48
+    ],
+    "mass_denominator": 93,
+    "edge_prices": [
+      60,
+      35,
+      25,
+      25,
+      55,
+      45,
+      24,
+      24
+    ],
+    "shortest_distances": [
+      [
+        0,
+        115,
+        60,
+        59,
+        35,
+        84
+      ],
+      [
+        115,
+        0,
+        55,
+        70,
+        80,
+        45
+      ],
+      [
+        60,
+        55,
+        0,
+        49,
+        25,
+        24
+      ],
+      [
+        59,
+        70,
+        49,
+        0,
+        24,
+        25
+      ],
+      [
+        35,
+        80,
+        25,
+        24,
+        0,
+        49
+      ],
+      [
+        84,
+        45,
+        24,
+        25,
+        49,
+        0
+      ]
+    ],
+    "rank_width_floor": "7/5",
+    "placements": [
+      {
+        "centers": "AA",
+        "weighted_width_numerator": 1170
+      },
+      {
+        "centers": "AB",
+        "weighted_width_numerator": 1455
+      },
+      {
+        "centers": "AC",
+        "weighted_width_numerator": 1240
+      },
+      {
+        "centers": "AD",
+        "weighted_width_numerator": 1063
+      },
+      {
+        "centers": "AM",
+        "weighted_width_numerator": 1065
+      },
+      {
+        "centers": "AN",
+        "weighted_width_numerator": 1238
+      },
+      {
+        "centers": "BA",
+        "weighted_width_numerator": 2525
+      },
+      {
+        "centers": "BB",
+        "weighted_width_numerator": 1200
+      },
+      {
+        "centers": "BC",
+        "weighted_width_numerator": 1755
+      },
+      {
+        "centers": "BD",
+        "weighted_width_numerator": 1690
+      },
+      {
+        "centers": "BM",
+        "weighted_width_numerator": 1930
+      },
+      {
+        "centers": "BN",
+        "weighted_width_numerator": 1515
+      },
+      {
+        "centers": "CA",
+        "weighted_width_numerator": 1590
+      },
+      {
+        "centers": "CB",
+        "weighted_width_numerator": 1035
+      },
+      {
+        "centers": "CC",
+        "weighted_width_numerator": 820
+      },
+      {
+        "centers": "CD",
+        "weighted_width_numerator": 993
+      },
+      {
+        "centers": "CM",
+        "weighted_width_numerator": 995
+      },
+      {
+        "centers": "CN",
+        "weighted_width_numerator": 818
+      },
+      {
+        "centers": "DA",
+        "weighted_width_numerator": 1823
+      },
+      {
+        "centers": "DB",
+        "weighted_width_numerator": 1380
+      },
+      {
+        "centers": "DC",
+        "weighted_width_numerator": 1403
+      },
+      {
+        "centers": "DD",
+        "weighted_width_numerator": 890
+      },
+      {
+        "centers": "DM",
+        "weighted_width_numerator": 1228
+      },
+      {
+        "centers": "DN",
+        "weighted_width_numerator": 1065
+      },
+      {
+        "centers": "MA",
+        "weighted_width_numerator": 1415
+      },
+      {
+        "centers": "MB",
+        "weighted_width_numerator": 1210
+      },
+      {
+        "centers": "MC",
+        "weighted_width_numerator": 995
+      },
+      {
+        "centers": "MD",
+        "weighted_width_numerator": 818
+      },
+      {
+        "centers": "MM",
+        "weighted_width_numerator": 820
+      },
+      {
+        "centers": "MN",
+        "weighted_width_numerator": 993
+      },
+      {
+        "centers": "NA",
+        "weighted_width_numerator": 1998
+      },
+      {
+        "centers": "NB",
+        "weighted_width_numerator": 1205
+      },
+      {
+        "centers": "NC",
+        "weighted_width_numerator": 1228
+      },
+      {
+        "centers": "ND",
+        "weighted_width_numerator": 1065
+      },
+      {
+        "centers": "NM",
+        "weighted_width_numerator": 1403
+      },
+      {
+        "centers": "NN",
+        "weighted_width_numerator": 890
+      }
+    ],
+    "minimum_weighted_width_numerator": 818,
+    "minimum_weighted_width_denominator": 5,
+    "lower_energy_ratio_numerator": 62228532,
+    "lower_energy_ratio_denominator": 30368800,
+    "lower_energy_ratio": 2.0490942019441007
+  }
+}
