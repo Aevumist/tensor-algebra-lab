@@ -1,0 +1,14 @@
+12feec615ff39b81e6c2adea7664f0fbb3f1c2cb Cargo.toml
+75696a43b4ba84f015f102fbbc69dfa9293ca7e3 Cargo.lock
+43349004e6f5228bf2ec2e73f0a0c7a331266ffa rust-toolchain.toml
+4bb4a496e8a30800c96167545512f64b1b88fd4b crates/prover/Cargo.toml
+6146d7c98e4655991ea831000366739256328027 crates/prover/src/shapes.rs
+e94d1f475fac564573f9da0e61c6a03384dca779 crates/prover/src/lib.rs
+b0bf6e7ff17e5dc21cf7e7a64047d64dabbf336f crates/prover/src/wrap.rs
+33831093bcf2f42979fff9ae1d578014bf9f9cb2 crates/recursion/circuit/src/machine/programs.rs
+f2aa7339af42e646b9973a6d80e5c8a0d4d05faf crates/recursion/core/src/shape.rs
+0f9601f795762b04cc5701c955f2a55470eb1831 crates/recursion/core/src/machine.rs
+c80af4f201959c0872f721a8a9cc2b218a1711de crates/recursion/core/src/chips/alu_base.rs
+3a9b6f01ad5a337b372cd7ea0ac09cf45ca22cd1 crates/recursion/core/src/chips/alu_ext.rs
+cbcdd160ff24f44700fe5c978a3220dfebd8244a crates/recursion/core/src/runtime/program.rs
+e232bbbb8de4c771616a3127e375203736999007 crates/core/machine/src/utils/mod.rs
