@@ -27,10 +27,16 @@ ANCHORS = {
     **prior.ANCHORS,
     SUMCHECK:"d7c05c4fe45c52a3126f32f1ad25ef604bc13369",
     "crates/pcs/src/whir/proof.rs":"f0ebee0f750bb8eb9162b74c0c26e838c91a73ce",
+    "crates/pcs/src/config.rs":"a4ed5b717444fa11e67ddb20018356a0790f89da",
+    "crates/pcs/src/whir/jagged.rs":"085c2e0553ad1b5b796ba977163709721f2256ca",
 }
 P3_REV, P3_ANCHORS = prior.P3_REV, prior.P3_ANCHORS
 MODES = ("reference","tree","reuse","marginal","reference-aa")
 STIR_MODES = ("reference","fft","rows","reference-aa")
+ENCODING_MODES = ("reference","padded","planes","planes-padded","reference-aa")
+ENCODING_P3_ANCHORS = {
+    "dft/src/radix_2_dit_parallel.rs":"edc4e65a1643b9b73411c5551b483fcdaf2f2612",
+}
 STIR_P3_ANCHORS = {
     "commit/src/mmcs.rs":"f0061efab8a928fa03570e0e9427a6ba41e62e70",
     "matrix/src/lib.rs":"399adfefa0ea40c86338a9af634a6f57d3a4d89d",
@@ -153,10 +159,13 @@ def overlay(rel, data):
 
 
 def run(args):
-    stir=args.study=="stir"
-    modes=STIR_MODES if stir else MODES
+    encoding=args.study=="encoding"
+    stir=args.study in ("stir","encoding")
+    modes=ENCODING_MODES if encoding else STIR_MODES if stir else MODES
     if stir:
         import stir_overlay
+    if encoding:
+        import encoding_overlay
     work=ROOT/".local-env/ziren-program-profile"
     checkout=work/"ziren"
     target=work/"target"
@@ -179,7 +188,7 @@ def run(args):
         require(trial.read_bytes()==entry,"existing trial differs; retained")
     else:
         with trial.open("xb") as f: f.write(entry)
-    dest=ROOT/"results/local"/("ziren-stir-study" if stir else "ziren-whir-study")
+    dest=ROOT/"results/local"/("ziren-encoding-study" if encoding else "ziren-stir-study" if stir else "ziren-whir-study")
     dest.mkdir(parents=True,exist_ok=True)
     out=Path(tempfile.mkdtemp(prefix="run.",dir=dest))
     print("Local run:",out,flush=True)
@@ -197,6 +206,9 @@ def run(args):
     edits=[(checkout/p,(checkout/p).read_bytes(),overlay(p,(checkout/p).read_bytes())) for p in (GRIND,GKR,PCS,SUMCHECK,STACKED)]
     if stir:
         edits=[(p,old,stir_overlay.extend(new,require) if str(p.relative_to(checkout))==STACKED else new)
+               for p,old,new in edits]
+    if encoding:
+        edits=[(p,old,encoding_overlay.extend(new,require) if str(p.relative_to(checkout))==STACKED else new)
                for p,old,new in edits]
     changes=[]
     def restore():
@@ -226,7 +238,8 @@ def run(args):
             if git("rev-parse","HEAD",cwd=candidate)==P3_REV:
                 p3.append(candidate)
         require(len(p3)==1,"expected one pinned Plonky3 checkout")
-        for p,sha in ({**P3_ANCHORS,**STIR_P3_ANCHORS} if stir else P3_ANCHORS).items():
+        p3_anchors={**P3_ANCHORS,**(STIR_P3_ANCHORS if stir else {}),**(ENCODING_P3_ANCHORS if encoding else {})}
+        for p,sha in p3_anchors.items():
             require(blob((p3[0]/p).read_bytes())==sha and git("rev-parse",f"HEAD:{p}",cwd=p3[0])==sha,"Plonky3 source drift: "+p)
         require(git("status","--porcelain","--untracked-files=no",cwd=p3[0])=="","tracked dependency edits")
         cmd=cargo+["build","--locked","--release","--no-default-features","-p","zkm-recursion-core","--bin","tensor_native_proof","-j",str(args.jobs)]
@@ -244,7 +257,7 @@ def run(args):
     finally:
         restore()
     clean()
-    summary={"schema":"native-stir-study-v1" if stir else "native-whir-study-v1","upstream":REV,"plonky3":P3_REV,"geometry":"dynamic",
+    summary={"schema":"native-encoding-study-v1" if encoding else "native-stir-study-v1" if stir else "native-whir-study-v1","upstream":REV,"plonky3":P3_REV,"geometry":"dynamic",
              "threads":args.threads,"repeats":args.repeats,
              "overlay_blobs":{str(p.relative_to(checkout)):blob(n) for p,_,n in edits},"workloads":[]}
     def records(log,prefix):
@@ -259,7 +272,9 @@ def run(args):
             child["ZIREN_LAB_GRIND"]="ordered-packed"
             if stir:
                 child["ZIREN_LAB_WHIR"]="marginal"
-                child["ZIREN_LAB_STIR"]="reference" if mode=="reference-aa" else mode
+                child["ZIREN_LAB_STIR"]="rows" if encoding else "reference" if mode=="reference-aa" else mode
+                if encoding:
+                    child["ZIREN_LAB_ENCODE"]="reference" if mode=="reference-aa" else mode
             else:
                 child["ZIREN_LAB_WHIR"]="reference" if mode=="reference-aa" else mode
         timecmd=["/usr/bin/time","-l" if platform.system()=="Darwin" else "-v"] if Path("/usr/bin/time").exists() else []
@@ -287,6 +302,9 @@ def run(args):
         stir_folds=records(log,"NATIVE_STIR_FOLD")
         stir_tests=records(log,"NATIVE_STIR_SHADOW")
         fft_tests=records(log,"NATIVE_STIR_FFT_SHADOW")
+        enc=records(log,"NATIVE_ENCODING")
+        enc_tests=records(log,"NATIVE_ENCODE_SHADOW")
+        initial=records(log,"NATIVE_INITIAL_COMMIT")
         if mode:
             g=[x for x in grinds if x["kind"]=="logup"]
             require(len(g)==1 and g[0]["mode"]=="ordered-packed" and g[0]["bits"]==22 and g[0]["pool_threads"]==args.threads,"missing/mismatched LogUp grind")
@@ -295,14 +313,30 @@ def run(args):
             if stir:
                 require(len(paths)==1 and paths[0]["mode"]=="marginal" and paths[0]["marginal"]
                         and paths[0]["lsh"]==21 and not tests,"matched marginal baseline not exercised")
-                want="rows" if mode=="shadow" else "reference" if mode=="reference-aa" else mode
+                want="rows" if encoding or mode=="shadow" else "reference" if mode=="reference-aa" else mode
                 require(len(stir_paths)==1 and stir_paths[0]["path"]==want
-                        and stir_paths[0]["mode"]==("reference" if mode=="reference-aa" else mode)
+                        and stir_paths[0]["mode"]==("rows" if encoding else "reference" if mode=="reference-aa" else mode)
                         and len(stir_folds)==1,"STIR target path not exercised")
                 sp=stir_paths[0]
                 require(sp["cells"]==1<<(paths[0]["lsh"]-paths[0]["ff"])
                         and sp["terms"]>0 and sp["ff"]>0,"STIR geometry mismatch")
-                if mode=="shadow":
+                if encoding:
+                    want_enc="planes-padded" if mode=="shadow" else "reference" if mode=="reference-aa" else mode
+                    want_mode="reference" if mode=="reference-aa" else mode
+                    require(not stir_tests and not fft_tests,"unexpected STIR shadow")
+                    require(len(enc)==2 and [x["round"] for x in enc]==[0,1]
+                            and all(x["path"]==want_enc and x["mode"]==want_mode for x in enc),
+                            "folded encoding path not exercised")
+                    require(all(x["rows"]*x["columns"]==x["live_cells"]*5*(1<<x["rate"]) for x in enc),
+                            "encoding geometry mismatch")
+                    require(len(initial)>=2 and all(x["stripes"]>0 for x in initial),"missing initial commit diagnostics")
+                    if mode=="shadow":
+                        require(len(enc_tests)==len(enc) and all(t["checks"]==3 and t["rows"]==e["rows"]
+                            and t["columns"]==e["columns"] for t,e in zip(enc_tests,enc)),
+                            "encoding matrix shadow mismatch")
+                    else:
+                        require(not enc_tests,"unexpected encoding shadow")
+                elif mode=="shadow":
                     require(len(stir_tests)==1 and len(fft_tests)==1
                             and stir_tests[0]["terms"]==sp["terms"]==fft_tests[0]["terms"]
                             and fft_tests[0]["cells"]==sp["cells"]
@@ -322,7 +356,7 @@ def run(args):
                         "unexpected STIR instrumentation")
         else:
             require(not grinds and not detail and not tests and not paths and not stir_paths
-                    and not stir_folds and not stir_tests and not fft_tests,"plain binary instrumented")
+                    and not stir_folds and not stir_tests and not fft_tests and not enc and not enc_tests and not initial,"plain binary instrumented")
         rss=re.search(r"(?m)^\s*(\d+)\s+maximum resident set size\s*$",log)
         rss_kb=re.search(r"Maximum resident set size \(kbytes\):\s*(\d+)",log)
         peak=int(rss[1]) if rss else int(rss_kb[1])*1024 if rss_kb else None
@@ -330,6 +364,10 @@ def run(args):
              "upstream_phase_log":[l for l in log.splitlines() if "shard phase done" in l or "whir opening" in l or ("shard phase" in l and "time.busy" in l)]}
         if stir:
             row.update(stir_path=stir_paths,stir_fold=stir_folds,stir_shadow=stir_tests,fft_shadow=fft_tests)
+        if encoding:
+            row.update(encoding=enc,encode_shadow=enc_tests,initial_commit=initial)
+        else:
+            require(not enc and not enc_tests and not initial,"unexpected encoding instrumentation")
         return row,vk
     for workload in args.workloads:
         plain_row,vk=sample(workload,None,"plain")
@@ -345,7 +383,7 @@ def run(args):
                 result["repeat"]=rep
                 row["samples"].append(result)
         refs={x["repeat"]:x for x in row["samples"] if x["mode"]=="reference"}
-        compare="fft" if stir else "reuse"
+        compare="padded" if encoding else "fft" if stir else "reuse"
         reuse={x["repeat"]:x for x in row["samples"] if x["mode"]==compare}
         row["medians"]={}
         for mode in modes:
@@ -355,9 +393,17 @@ def run(args):
                                   "whir_us":statistics.median(g(x) for x in vals),
                                   "paired_prove_ratio":statistics.median(x["prove"]["prove_us"]/refs[x["repeat"]]["prove"]["prove_us"] for x in vals),
                                   "paired_whir_ratio":statistics.median(g(x)/max(1,g(refs[x["repeat"]])) for x in vals),
-                                  ("paired_whir_vs_fft" if stir else "paired_whir_vs_reuse"):statistics.median(g(x)/max(1,g(reuse[x["repeat"]])) for x in vals),
+                                  ("paired_whir_vs_padded" if encoding else "paired_whir_vs_fft" if stir else "paired_whir_vs_reuse"):statistics.median(g(x)/max(1,g(reuse[x["repeat"]])) for x in vals),
                                   "peak_rss_bytes":statistics.median(x["peak_rss_bytes"] for x in vals) if all(x["peak_rss_bytes"] is not None for x in vals) else None}
-            if stir:
+            if encoding:
+                def enc_us(x): return sum(e["encode_us"] for e in x["encoding"])
+                def hash_us(x): return sum(e["merkle_us"] for e in x["encoding"])
+                row["medians"][mode].update(
+                    encoding_us=statistics.median(enc_us(x) for x in vals),
+                    merkle_us=statistics.median(hash_us(x) for x in vals),
+                    paired_encoding_ratio=statistics.median(enc_us(x)/max(1,enc_us(refs[x["repeat"]])) for x in vals),
+                    paired_encoding_vs_padded=statistics.median(enc_us(x)/max(1,enc_us(reuse[x["repeat"]])) for x in vals))
+            elif stir:
                 def kernel(x): return x["stir_path"][0]["us"]+x["stir_fold"][0]["us"]
                 row["medians"][mode].update(
                     first_absorb_us=statistics.median(x["stir_path"][0]["us"] for x in vals),
@@ -367,7 +413,14 @@ def run(args):
         summary["workloads"].append(row)
         (out/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
     clean()
-    if stir:
+    if encoding:
+        compact={"schema":summary["schema"],"threads":args.threads,"workloads":[{
+            "workload":w["workload"],"medians":w["medians"],
+            "encoding":{m:next(s["encoding"] for s in w["samples"] if s["mode"]==m) for m in modes},
+            "initial_commit":next(s["initial_commit"] for s in w["samples"] if s["mode"]=="reference"),
+            "shadow":w["shadow"]["encode_shadow"],
+            "all_proof_bytes_match":True} for w in summary["workloads"]]}
+    elif stir:
         compact={"schema":summary["schema"],"threads":args.threads,"workloads":[{
             "workload":w["workload"],"medians":w["medians"],
             "paths":{m:next(s["stir_path"] for s in w["samples"] if s["mode"]==m) for m in modes},
@@ -383,7 +436,7 @@ def run(args):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--study",choices=["whir","stir"],default="whir")
+    p.add_argument("--study",choices=["whir","stir","encoding"],default="whir")
     p.add_argument("--threads",type=int,choices=[1,2,4,8],default=4)
     p.add_argument("--jobs",type=int,choices=[1,2,3,4],default=2)
     p.add_argument("--repeats",type=int,choices=[1,2,3,4,5],default=3)
