@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Standalone public-only trial. Does not modify tracked upstream files or any
-# other checkout; retains all outputs locally under ignored lab directories.
+# Standalone public-only trial. Temporarily repairs one reviewed upstream
+# lockfile omission in its isolated checkout; never changes dependency versions.
 set -euo pipefail
 umask 077
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
@@ -8,6 +8,9 @@ root=$(cd "$here/../.." && pwd -P)
 revision=d991994cb289fa335270f2b8f214132ddc1bc5f8
 origin=https://github.com/ProjectZKM/Ziren.git
 nightly=nightly-2026-09-17
+lock_before=75696a43b4ba84f015f102fbbc69dfa9293ca7e3
+lock_after=89d9e310f241f7c3bb93ba96ba93e797e146da60
+lock_patch="$here/cargo-lock-zkm-cuda.patch"
 fail() { printf '%s\n' "$*" >&2; exit 1; }
 export RUSTUP_HOME="${RUSTUP_HOME:-$HOME/.rustup}"
 export PATH="$HOME/.cargo/bin:$PATH"
@@ -65,12 +68,48 @@ jobs=${PROFILE_JOBS:-2}
 case "$jobs" in 1|2|3|4) ;; *) fail 'PROFILE_JOBS must be 1..4.' ;; esac
 run=$(mktemp -d "$root/results/local/ziren-program-profile/run.XXXXXX")
 printf 'Local run directory: %s\n' "$run"
-trap 'status=$?; if [ "$status" -ne 0 ]; then printf "Stopped; retained local run directory: %s\n" "$run" >&2; fi' EXIT
+lock_patched=0
+restore_lock() {
+    [ "$lock_patched" -eq 1 ] || return 0
+    if [ "$(git -C "$checkout" rev-parse HEAD)" != "$revision" ] ||
+       [ "$(git -C "$checkout" hash-object Cargo.lock)" != "$lock_after" ] ||
+       ! git -C "$checkout" diff --cached --quiet -- Cargo.lock; then
+        printf 'Unexpected lockfile/checkout change; refusing to overwrite it.\n' >&2
+        return 1
+    fi
+    git -C "$checkout" apply --reverse --check "$lock_patch" || return 1
+    git -C "$checkout" apply --reverse "$lock_patch" || return 1
+    [ "$(git -C "$checkout" hash-object Cargo.lock)" = "$lock_before" ] || return 1
+    lock_patched=0
+    printf 'Restored the pinned upstream lockfile.\n'
+}
+finish() {
+    status=$?
+    trap - EXIT
+    restore_lock || status=1
+    if [ "$status" -ne 0 ]; then printf 'Stopped; retained local run directory: %s\n' "$run" >&2; fi
+    exit "$status"
+}
+trap finish EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
 cc -O3 -std=c11 -Wall -Wextra -Werror "$here/profile.c" -o "$run/profile"
 python3 "$here/selftest.py" "$run/profile" > "$run/analyzer-selftest.json"
-# No tests, dev artifacts, guest build, CUDA, native Gnark, key setup, proof
-# generation, or changes to Cargo.toml/Cargo.lock are requested by this command.
+# The pinned workspace lock omits three already-declared zkm-cuda dev
+# dependency edges. Apply exactly the reviewed offline resolver diff, not
+# cargo update. No dependency package, version, source or checksum changes.
+[ -z "$(git -C "$checkout" status --porcelain --untracked-files=no)" ] || fail 'Tracked upstream files are modified before build.'
+[ "$(git -C "$checkout" hash-object Cargo.lock)" = "$lock_before" ] || fail 'Unexpected original lockfile hash.'
+git -C "$checkout" apply --check "$lock_patch"
+git -C "$checkout" apply "$lock_patch"
+lock_patched=1
+[ "$(git -C "$checkout" hash-object Cargo.lock)" = "$lock_after" ] || fail 'Unexpected repaired lockfile hash.'
+[ "$(git -C "$checkout" status --porcelain --untracked-files=no)" = ' M Cargo.lock' ] || fail 'Unexpected tracked changes before build.'
+printf 'Lockfile: %s -> %s (three dependency edges only)\n' "$lock_before" "$lock_after" | tee "$run/lock-repair.log"
+# No tests, guest build, CUDA, native Gnark, key setup or proof generation
+# are requested. Keep --locked even with the exact local correction.
 (cd "$checkout" && rustup run "$nightly" cargo build --locked --release --no-default-features -p zkm-prover --bin tensor_program_profile -j "$jobs") 2>&1 | tee "$run/build.log"
+restore_lock || fail 'Could not restore the original lockfile safely.'
 [ -z "$(git -C "$checkout" status --porcelain --untracked-files=no)" ] || fail 'Build modified tracked upstream files.'
 exe="$CARGO_TARGET_DIR/release/tensor_program_profile"
 [ -x "$exe" ] || fail 'Expected host binary not found.'

@@ -1,0 +1,19 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 75696a43b4ba84f015f102fbbc69dfa9293ca7e3..89d9e310f241f7c3bb93ba96ba93e797e146da60 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -6092,11 +6092,14 @@ dependencies = [
+  "prost 0.13.5",
+  "prost-build 0.13.5",
+  "serde",
++ "test-artifacts",
+  "tokio",
+  "tracing",
+  "twirp-build-rs",
+  "twirp-rs",
+  "zkm-core-machine",
++ "zkm-pcs",
++ "zkm-primitives",
+  "zkm-prover",
+ ]
+ 

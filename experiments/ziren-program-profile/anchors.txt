@@ -12,3 +12,4 @@ c80af4f201959c0872f721a8a9cc2b218a1711de crates/recursion/core/src/chips/alu_bas
 3a9b6f01ad5a337b372cd7ea0ac09cf45ca22cd1 crates/recursion/core/src/chips/alu_ext.rs
 cbcdd160ff24f44700fe5c978a3220dfebd8244a crates/recursion/core/src/runtime/program.rs
 e232bbbb8de4c771616a3127e375203736999007 crates/core/machine/src/utils/mod.rs
+42c85995720b1f80dfe6cae2b53d9c51b5a40135 crates/cuda/Cargo.toml
