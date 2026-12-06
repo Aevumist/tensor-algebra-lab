@@ -3,6 +3,7 @@
 use std::{
     borrow::Borrow,
     collections::BTreeMap,
+    fmt::Write as FmtWrite,
     fs::OpenOptions,
     io::{BufWriter, Write},
     path::Path,
@@ -13,13 +14,11 @@ use p3_air::BaseAir;
 use p3_field::PrimeField32;
 use p3_koala_bear::KoalaBear as F;
 use p3_matrix::Matrix;
-use serde_json::{json, Value};
 use zkm_core_machine::{mips::MipsAir, utils::next_power_of_two};
 use zkm_pcs::{air::MachineAir, jagged::RecursionPins, StarkGenericConfig, StarkMachine};
 use zkm_primitives::types::RecursionProgramType;
-use zkm_prover::{
-    shapes::ZKMProofShape, CompressAir, CompressedSC, CoreSC, InnerSC, OuterSC, ShrinkAir, ShrinkSC,
-    WrapAir, REDUCE_BATCH_SIZE,
+use zkm_pcs::koala_bear_poseidon2::{
+    KoalaBearPoseidon2, KoalaBearPoseidon2Compress, KoalaBearPoseidon2Shrink,
 };
 use zkm_recursion_circuit::{
     machine::{
@@ -39,12 +38,57 @@ use zkm_recursion_core::{
     },
     machine::RecursionAir,
     setup_digest,
+    stark::KoalaBearPoseidon2Outer,
     shape::{RecursionShape, RecursionShapeConfig},
     RecursionProgram, VK_MERKLE_TREE_HEIGHT,
 };
 
+// Extracted from the pinned upstream shape enumerator by extract_normalize.py.
+mod normalize_shapes;
+
+// Same aliases and arity as the pinned prover's lib.rs, which is anchored by
+// run.sh. Do not link the prover (and its unconditional Gnark dependency)
+// merely to obtain these types and constants.
+type CoreSC = KoalaBearPoseidon2;
+type InnerSC = KoalaBearPoseidon2;
+type CompressedSC = KoalaBearPoseidon2Compress;
+type ShrinkSC = KoalaBearPoseidon2Shrink;
+type OuterSC = KoalaBearPoseidon2Outer;
+type CompressAir<F> = RecursionAir<F, 3>;
+type ShrinkAir<F> = RecursionAir<F, 3>;
+type WrapAir<F> = RecursionAir<F, 9>;
+const REDUCE_BATCH_SIZE: usize = 3;
 const REV: &str = "d991994cb289fa335270f2b8f214132ddc1bc5f8";
 type ShapeConfig = RecursionShapeConfig<F, CompressAir<F>>;
+
+// The circuit crate has no normal serde_json or hex dependency. This small
+// fixed-schema writer emits only the public metadata below, with JSON string
+// escaping; no dependency or lockfile edge is added for formatting.
+fn quote(value: &str) -> String {
+    let mut out = String::from("\"");
+    for c in value.chars() {
+        match c {
+            '"' => out.push_str("\\\""),
+            '\\' => out.push_str("\\\\"),
+            c if c <= '\u{1f}' => write!(&mut out, "\\u{:04x}", c as u32).unwrap(),
+            c => out.push(c),
+        }
+    }
+    out.push('"');
+    out
+}
+fn object(fields: &[(&str, String)]) -> String {
+    format!("{{{}}}", fields.iter().map(|(k, v)| format!("{}:{}", quote(k), v)).collect::<Vec<_>>().join(","))
+}
+fn array(items: &[String]) -> String { format!("[{}]", items.join(",")) }
+fn rows_json(rows: &[(String, usize)]) -> String {
+    array(&rows.iter().map(|(name, rows)| format!("[{},{}]", quote(name), rows)).collect::<Vec<_>>())
+}
+fn check_metadata_writer() {
+    assert_eq!(quote("a\"\\\n\u{0000}"), r#""a\"\\\u000a\u0000""#);
+    assert_eq!(object(&[("n", "1".into()), ("rows", rows_json(&[("Chip".into(), 16)]))]),
+        "{\"n\":1,\"rows\":[[\"Chip\",16]]}");
+}
 
 fn new_file(path: &Path) -> BufWriter<std::fs::File> {
     BufWriter::with_capacity(1 << 20, OpenOptions::new().write(true).create_new(true).open(path).expect("create output"))
@@ -90,7 +134,7 @@ export_alu!(dump_base, BaseAluChip, BaseAluPreprocessedCols, 1, "BaseAlu", base_
 export_alu!(dump_ext, ExtAluChip, ExtAluPreprocessedCols, 5, "ExtAlu", ext_alu_events);
 
 fn profile<SC: StarkGenericConfig<Val = F>, const DEGREE: usize>(
-    stage: &str, input: Value, program: RecursionProgram<F>,
+    stage: &str, input: String, program: RecursionProgram<F>,
     machine: &StarkMachine<SC, RecursionAir<F, DEGREE>>, build_ms: u128, out: &Path,
 ) {
     let heights: BTreeMap<_, _> = RecursionAir::<F, DEGREE>::heights(&program).into_iter().collect();
@@ -100,21 +144,23 @@ fn profile<SC: StarkGenericConfig<Val = F>, const DEGREE: usize>(
         let h = heights[&name];
         let fixed = program.fixed_rows(&c.air).expect("stage must pin emitted chip heights");
         assert!(h <= fixed);
-        chips.push(json!({"chip": name, "organic_rows": h, "committed_rows": fixed,
-            "main_width": <_ as BaseAir<F>>::width(&c.air),
-            "prep_width": <_ as BaseAir<F>>::preprocessed_width(&c.air)}));
+        chips.push(object(&[("chip", quote(&name)), ("organic_rows", h.to_string()),
+            ("committed_rows", fixed.to_string()),
+            ("main_width", <_ as BaseAir<F>>::width(&c.air).to_string()),
+            ("prep_width", <_ as BaseAir<F>>::preprocessed_width(&c.air).to_string())]));
     }
     // The public program digest is a provenance label, not a verification of a proof.
-    let digest = hex::encode(setup_digest(&program));
+    let mut digest = String::with_capacity(64);
+    for byte in setup_digest(&program) { write!(&mut digest, "{byte:02x}").unwrap(); }
     dump_base(&program, out);
     dump_ext(&program, out);
-    let result = json!({"schema": "ziren-public-program-v1", "upstream": REV, "stage": stage,
-        "input": input, "program_setup_digest": digest,
-        "instruction_count": program.instruction_count(), "build_ms": build_ms as u64,
-        "chips": chips});
+    let result = object(&[("schema", quote("ziren-public-program-v1")),
+        ("upstream", quote(REV)), ("stage", quote(stage)), ("input", input),
+        ("program_setup_digest", quote(&digest)),
+        ("instruction_count", program.instruction_count().to_string()),
+        ("build_ms", build_ms.to_string()), ("chips", array(&chips))]);
     let mut f = new_file(&out.join("program.json"));
-    serde_json::to_writer(&mut f, &result).unwrap();
-    writeln!(f).unwrap(); f.flush().unwrap();
+    writeln!(f, "{result}").unwrap(); f.flush().unwrap();
 }
 
 // Same frozen SHRINK table sizes as ZKMProver::shrink_shape in the pinned
@@ -127,6 +173,7 @@ fn shrink_shape() -> RecursionShape {
 }
 
 fn main() {
+    check_metadata_writer();
     let args: Vec<_> = std::env::args().collect();
     assert_eq!(args.len(), 3, "usage: tensor_program_profile STAGE OUTPUT_DIRECTORY");
     let stage = args[1].as_str();
@@ -140,8 +187,7 @@ fn main() {
             let widths: BTreeMap<_, _> = machine.chips().iter().map(|c| {
                 (<_ as MachineAir<F>>::name(&c.air), <_ as BaseAir<F>>::width(&c.air) + <_ as BaseAir<F>>::preprocessed_width(&c.air))
             }).collect();
-            let mut candidates: Vec<_> = ZKMProofShape::generate_normalize(&machine).into_iter().map(|s| {
-                let ZKMProofShape::Normalize(shape) = s else { panic!("unexpected normalize shape") };
+            let mut candidates: Vec<_> = normalize_shapes::generate_normalize(&machine).into_iter().map(|shape| {
                 let area: u128 = shape.inner.iter().map(|(n, h)| widths[n] as u128 * *h as u128).sum();
                 (area, shape)
             }).collect();
@@ -150,8 +196,9 @@ fn main() {
             candidates.sort_by(|a,b| a.0.cmp(&b.0).then_with(|| a.1.cmp(&b.1)));
             let index = match stage {"normalize-min" => 0, "normalize-median" => candidates.len()/2, _ => candidates.len()-1};
             let (area, shape) = &candidates[index];
-            let input = json!({"selection": "enumerated_shape_sorted_by_input_trace_cells", "index": index,
-                "candidate_count": candidates.len(), "input_trace_cells": *area as u64, "rows": shape.inner});
+            let input = object(&[("selection", quote("enumerated_shape_sorted_by_input_trace_cells")),
+                ("index", index.to_string()), ("candidate_count", candidates.len().to_string()),
+                ("input_trace_cells", area.to_string()), ("rows", rows_json(&shape.inner))]);
             let witness = ZKMCoreWitnessValues::dummy_rows(&machine, &shape.inner, false);
             let mut program = build_normalize_program(&machine, &witness, machine.max_log_row_count());
             cfg.fix_shape_kind(&mut program, "normalize");
@@ -165,7 +212,8 @@ fn main() {
             assert_eq!(REDUCE_BATCH_SIZE, 3);
             let mut child = ShapeConfig::as_ordered_shape(&cfg.all_shapes()[0]);
             child.inner.sort();
-            let input = json!({"arity": arity, "pin_class": 0, "child_rows": child.inner, "vk_membership_assertions": true});
+            let input = object(&[("arity", arity.to_string()), ("pin_class", "0".into()),
+                ("child_rows", rows_json(&child.inner)), ("vk_membership_assertions", "true".into())]);
             let shape = ZKMCompressWithVkeyShape {compress_shape: vec![child; arity].into(), merkle_tree_height: VK_MERKLE_TREE_HEIGHT};
             let machine = CompressAir::<F>::compress_machine(InnerSC::default());
             let witness = ZKMCompressWitnessValues::<InnerSC>::dummy(&machine, &shape);
@@ -177,7 +225,8 @@ fn main() {
         "shrink" => {
             let class = RecursionPins::ROOT_CLASS;
             let mut child = ShapeConfig::as_ordered_shape(&cfg.all_shapes()[class]); child.inner.sort();
-            let input = json!({"arity": 1, "pin_class": class, "child_rows": child.inner, "vk_membership_assertions": true});
+            let input = object(&[("arity", "1".into()), ("pin_class", class.to_string()),
+                ("child_rows", rows_json(&child.inner)), ("vk_membership_assertions", "true".into())]);
             let shape = ZKMCompressWithVkeyShape {compress_shape: vec![child].into(), merkle_tree_height: VK_MERKLE_TREE_HEIGHT};
             let machine = CompressAir::<F>::compress_machine(CompressedSC::default());
             let witness = ZKMWrapWitnessValues::<CompressedSC>::dummy(&machine, &shape);
@@ -193,7 +242,8 @@ fn main() {
             // Match the pinned actual wrap_program path, not build_wrap_program
             // (which produces a SHRINK program with InnerConfig).
             let mut child = ShapeConfig::as_ordered_shape(&shrink_shape().clone_into_hash_map()); child.inner.sort();
-            let input = json!({"arity": 1, "child_rows": child.inner, "vk_membership_assertions": true});
+            let input = object(&[("arity", "1".into()), ("child_rows", rows_json(&child.inner)),
+                ("vk_membership_assertions", "true".into())]);
             let shape = ZKMCompressWithVkeyShape {compress_shape: vec![child].into(), merkle_tree_height: VK_MERKLE_TREE_HEIGHT};
             let machine = ShrinkAir::<F>::shrink_machine(ShrinkSC::compressed());
             let witness = ZKMWrapWitnessValues::<ShrinkSC>::dummy(&machine, &shape);

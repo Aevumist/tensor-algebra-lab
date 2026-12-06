@@ -49,16 +49,19 @@ fi
 while read -r sha path; do
     [ "$(git -C "$checkout" rev-parse "HEAD:$path")" = "$sha" ] || fail "Source anchor mismatch: $path"
 done < "$here/anchors.txt"
-trial="$checkout/crates/prover/src/bin/tensor_program_profile.rs"
-# All new source is untracked in the isolated checkout. Never overwrite a
-# different existing file, even a stale prior trial.
-mkdir -p "$(dirname "$trial")"
+# Put the new trial in the circuit crate. The older, untracked prover trial
+# (if present) is retained but is never built. No FFI stubs or source patches.
+trial_dir="$checkout/crates/recursion/circuit/src/bin/tensor_program_profile"
+trial="$trial_dir/main.rs"
+[ -z "$(git -C "$checkout" ls-files -- crates/recursion/circuit/src/bin/tensor_program_profile/)" ] || fail 'Trial path is tracked.'
+mkdir -p "$trial_dir"
+[ ! -L "$trial_dir" ] && [ ! -L "$trial" ] || fail 'Unexpected symlink at trial path.'
 if [ -e "$trial" ]; then
     cmp -s "$here/tensor_program_profile.rs" "$trial" || fail 'Existing trial differs; retain it and investigate.'
 else
     cp "$here/tensor_program_profile.rs" "$trial"
 fi
-[ -z "$(git -C "$checkout" ls-files -- crates/prover/src/bin/tensor_program_profile.rs)" ] || fail 'Trial path is tracked.'
+python3 "$here/extract_normalize.py" "$checkout/crates/prover/src/shapes.rs" "$trial_dir/normalize_shapes.rs"
 export CARGO_HOME="$work/cargo"
 export CARGO_TARGET_DIR="$work/target"
 export CARGO_NET_GIT_FETCH_WITH_CLI=true
@@ -106,9 +109,16 @@ lock_patched=1
 [ "$(git -C "$checkout" hash-object Cargo.lock)" = "$lock_after" ] || fail 'Unexpected repaired lockfile hash.'
 [ "$(git -C "$checkout" status --porcelain --untracked-files=no)" = ' M Cargo.lock' ] || fail 'Unexpected tracked changes before build.'
 printf 'Lockfile: %s -> %s (three dependency edges only)\n' "$lock_before" "$lock_after" | tee "$run/lock-repair.log"
+# Check the selected host dependency graph before compiling. The original
+# prover imports Gnark even with native disabled; the circuit crate does not
+# need the prover or its FFI for this analysis-only binary.
+(cd "$checkout" && rustup run "$nightly" cargo tree --locked --no-default-features -p zkm-recursion-circuit --edges normal,build --prefix none --format '{p}') > "$run/dependency-tree.txt"
+if grep -Eq '(^|[[:space:]])(zkm-prover|zkm-recursion-gnark-ffi|zkm-cuda|test-artifacts)([[:space:]]|$)' "$run/dependency-tree.txt"; then
+    fail 'Unexpected prover, Gnark, CUDA or guest-test dependency in the circuit-only graph.'
+fi
 # No tests, guest build, CUDA, native Gnark, key setup or proof generation
 # are requested. Keep --locked even with the exact local correction.
-(cd "$checkout" && rustup run "$nightly" cargo build --locked --release --no-default-features -p zkm-prover --bin tensor_program_profile -j "$jobs") 2>&1 | tee "$run/build.log"
+(cd "$checkout" && rustup run "$nightly" cargo build --locked --release --no-default-features -p zkm-recursion-circuit --bin tensor_program_profile -j "$jobs") 2>&1 | tee "$run/build.log"
 restore_lock || fail 'Could not restore the original lockfile safely.'
 [ -z "$(git -C "$checkout" status --porcelain --untracked-files=no)" ] || fail 'Build modified tracked upstream files.'
 exe="$CARGO_TARGET_DIR/release/tensor_program_profile"
