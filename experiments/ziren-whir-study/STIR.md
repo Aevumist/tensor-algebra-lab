@@ -1,0 +1,25 @@
+# Native first-post-commit STIR qualification (pending execution)
+
+This trial carries the already published [STIR consumer identities](https://github.com/Aevumist/finite-fourier-lab/blob/24c4b7ac45ec8293fbd87714aac391055c5a0f552016c96099aa3a0e3464975d/experiments/stir-transpose/codeword.md) into the actual Ziren host path. It reuses the existing proof fixture and the LogUp ordered-packed and WHIR marginal overlays. It does not repeat the standalone C experiments or implement the finite-Fourier paper's strict saving recursion.
+
+## Exact computation and boundaries
+
+Upstream pins remain Ziren `d991994cb289fa335270f2b8f214132ddc1bc5f8` and Plonky3 `5ccd557f5f1a21f5a4c4b0bad83da8729ba2f091`. Only the first STIR monomial absorption and the following fold batch differ among timed modes. All OOD weights, claims, challenge sampling, grinding, commitments, opening proofs and subsequent folds are retained.
+
+Given N current coefficients, old query domain size D, generator g and actual query occurrences (index j, batching coefficient c), the monomial contribution to weight i is sum_j c*g^(ji). The `fft` control accumulates the coefficients at their actual domain indices in the five base-field coordinates, then uses the original base-field batched DFT to obtain the entire needed output prefix in natural row order. Duplicate occurrences are merged internally only after the original transcript and claim updates. The original independent table accumulation is retained as reference. This is a full-domain DFT control, not an implementation of the earlier sparse prefix or short Newton kernels.
+
+The `rows` candidate exploits the next round's already committed matrix. For B=2^ff columns of extension values, one query root x=g^j needs the interleaved row at y=x^B. If the old domain log is k and the next row domain log is d>=k-ff, its row index is (j mod 2^(k-ff))*2^(d-(k-ff)). The candidate requires nested generators and exact agreement between the extension and base-field generators, a single host committed matrix with the expected dimensions, the original monomial point, canonical query indices, and a power-of-two polynomial length divisible by B. It reads the original committed row via `Mmcs::get_matrices`; no fresh codeword or opening is created. Each term's coefficient and root are updated under the actual sampled Lagrange fold r as c*(1-r+r*x) and x^2; its cached row lanes pair with the same r. The exact two quadratic sumcheck coefficients follow from the linked contraction identity. Dense initial/OOD weights still fold normally. After this one batch, the symbolic terms are materialized into the smaller ordinary weight via a base-field DFT (or exact direct recurrence fallback); every later batch uses the original folder.
+
+If the first-row geometry is unsupported, the original arithmetic is available as fallback. The runner requires the named candidate actually to run; no fallback can be reported as a successful row or FFT qualification. The initial FFT is bounded to log-domain <=20 for this core-focused experiment. This is not a high-expansion compress qualification. No new dependency or unsafe block is introduced.
+
+## Run and acceptance
+
+```sh
+python3 experiments/ziren-whir-study/run.py --study stir
+```
+
+The original default `--study whir` remains available. No need to rerun it. The new mode compares reference, fft, rows and identical reference-aa under the same optimized marginal WHIR and ordered-packed LogUp settings, same four global Rayon workers, same dynamic geometry, three rotated independent process samples per mode and workload. Reuse the existing isolated checkout, lock correction, cache and nightly. Do not run concurrent experiments in this checkout.
+
+The separately built unmodified prover generates the proof oracle, and its separate verifier must accept every proof using the original VK and reject both existing tamper cases. All complete proof fingerprints must match. The shadow path checks the actual FFT weight against the original accumulation, then the row path against the original dense fold on a clone of the exact proof challenger: all messages, PoW witnesses, challenges, claim, full folded polynomial and full rematerialized weight. The shadow is not timed for performance comparisons. The runner includes both absorption and its following fold (including deferred rematerialization) in the kernel ratio, plus whole WHIR and whole proof timings and peak RSS. A/A estimates ordinary run variation. No previous speedup is multiplied into this new experiment.
+
+The exact upstream source anchors and five additional stacked overlay insertion markers have been checked. Further Rust compile, real challenger/row/weight equivalence, independent proof verification and native performance are still **pending**. The trial is not a production integration; larger valid child-proof recursion programs and production geometry remain separate work. Reports and proof artifacts stay in ignored local results and are not publication inputs.
