@@ -2,13 +2,13 @@
 //! No dummy proof or production VK allowlist. The output is an incomplete
 //! normalization segment; global proof composition is deliberately separate.
 use std::{env, fs, path::Path, sync::Arc, time::Instant};
-use p3_field::PrimeCharacteristicRing;
+use p3_field::{PrimeCharacteristicRing, PrimeField32};
 use p3_koala_bear::Poseidon2InternalLayerKoalaBear;
 use zkm_core_executor::{Instruction, Opcode, Program, ZKMContext};
 use zkm_core_machine::{io::ZKMStdin, mips::MipsAir, utils::prove_with_context};
 use zkm_pcs::{
     koala_bear_poseidon2::KoalaBearPoseidon2, CpuProver, MachineProof, MachineProver,
-    StarkGenericConfig, StarkMachine, StarkVerifyingKey, ZKMCoreOpts,
+    air::PublicValues, StarkGenericConfig, StarkMachine, StarkVerifyingKey, Word, ZKMCoreOpts,
 };
 use zkm_recursion_circuit::{
     machine::{core_jagged::ZKMCoreWitnessValues, programs::build_normalize_program},
@@ -24,6 +24,7 @@ type SC=KoalaBearPoseidon2;
 type F=<SC as StarkGenericConfig>::Val;
 type EF=<SC as StarkGenericConfig>::Challenge;
 type A=RecursionAir<F,3>;
+const ENTRY_PC:u32=0x0040_0000;
 const PROFILE:&str="43b859fc7a41af3177b0fac817f4c04c71d89ea03baf69293f3839cf5367718d";
 
 fn hex(v:&[u8])->String {v.iter().map(|b|format!("{b:02x}")).collect()}
@@ -52,13 +53,15 @@ fn rec_machine(geometry:&str)->StarkMachine<SC,A> {
     A::compress_machine(SC::default()).with_recursion_pins(pins)
 }
 fn prepare(out:&Path) {
-    // Exact instruction sequence of the upstream public simple_program()
-    // test. No guest artifacts, external SDK or generated witness values.
+    // The upstream public simple_program() instruction sequence, relocated
+    // to an aligned nonzero entry/base. The recursive core verifier requires
+    // every execution shard's start_pc to be nonzero. No guest artifacts,
+    // external SDK or manufactured witness values.
     let guest=Program::new(vec![
         Instruction::new(Opcode::ADD,29,0,5,false,true),
         Instruction::new(Opcode::ADD,30,0,37,false,true),
         Instruction::new(Opcode::ADD,31,30,29,false,false),
-    ],0,0);
+    ],ENTRY_PC,ENTRY_PC);
     let prover=CpuProver::new(MipsAir::machine(SC::new()));
     let (pk,vk)=prover.setup(&guest);
     let start=Instant::now();
@@ -70,6 +73,17 @@ fn prepare(out:&Path) {
     machine.verify(&vk,&proof,&mut ch).expect("full core proof including global proofs");
     let shard=proof.shard_proofs.first().expect("nonempty core proof");
     assert!(shard.contains_execution(),"first shard must execute guest");
+    // Check the actual proof's public values, not just the fixture constants.
+    // Normalize reads the inner jagged proof's PVs.
+    use std::borrow::Borrow;
+    let pv:&PublicValues<Word<F>,F>=shard.jagged_shard_proof.public_values.as_slice().borrow();
+    assert_eq!(vk.pc_start,F::from_u32(ENTRY_PC),"nonzero VK entry PC");
+    assert_eq!(pv.start_pc,vk.pc_start,"first execution shard starts at VK entry");
+    assert_ne!(pv.start_pc,F::ZERO,"Normalize forbids zero execution start PC");
+    assert_eq!(pv.shard,F::ONE,"first shard index");
+    assert_eq!(pv.exit_code,F::ZERO,"successful guest execution");
+    let start_pc=pv.start_pc.as_canonical_u32();
+    let next_pc=pv.next_pc.as_canonical_u32();
     let mut ch=machine.config().challenger();
     vk.observe_into(&mut ch);
     let bindings:Vec<_>=proof.shard_proofs.iter().map(|s|machine.global_round_binding(s)).collect();
@@ -98,9 +112,9 @@ fn prepare(out:&Path) {
     let digest=hex(&setup_digest(&program));
     println!(concat!("NATIVE_PREPARE\t{{\"core_shards\":{},\"global_proofs\":{},",
         "\"core_prove_us\":{},\"compile_us\":{},\"program_sha256\":\"{}\",",
-        "\"instructions\":{},\"witness_blocks\":{},\"is_complete\":false}}"),
+        "\"instructions\":{},\"witness_blocks\":{},\"start_pc\":{},\"next_pc\":{},\"is_complete\":false}}"),
         proof.shard_proofs.len(),proof.global_proofs.len(),core_prove_us,compile_us,
-        digest,program.instruction_count(),witness.len());
+        digest,program.instruction_count(),witness.len(),start_pc,next_pc);
 }
 fn prove(geometry:&str,fixture:&Path,out:&Path) {
     let program:RecursionProgram<F>=get(&fixture.join("program.bin"));

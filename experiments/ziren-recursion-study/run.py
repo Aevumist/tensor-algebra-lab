@@ -40,6 +40,8 @@ ANCHORS={
     "crates/recursion/circuit/src/witness/stark.rs":"7eeb516e0b40067dd8ddc9ee2d5ef402cba07b68",
     "crates/recursion/circuit/src/witness/mod.rs":"efa83ab435370d8766c8812a5d40742a9e232544",
     "crates/core/executor/src/programs.rs":"218205563341580aa6e0137372f75fc1df2fc68b",
+    "crates/core/executor/src/program.rs":"76416b3d3ba67add099bbaebdfd6f0ed1835f808",
+    "crates/pcs/src/air/public_values.rs":"fc019a1a28b054f807ad992d1ea69fa94f3789e6",
     "crates/core/machine/src/utils/prove.rs":"8bdf1565aae916db930682c67be01ca32617c6ac",
     "crates/core/machine/src/mips/mod.rs":"15a0ed8929cbd54e974feb041ba4fa4df18d6a96",
     "crates/pcs/src/profile.rs":"d81547623bce2cb5955710491b93811a296b52b8",
@@ -70,7 +72,14 @@ def run(args):
     trial.parent.mkdir(parents=True,exist_ok=True)
     entry=(HERE/"main.rs").read_bytes()
     if trial.exists():
-        require(trial.read_bytes()==entry,"existing trial differs; retained")
+        current=trial.read_bytes()
+        if current!=entry:
+            # Only migrate the exact previous generated trial. Never overwrite
+            # unknown local edits, tracked sources or an unrelated entry.
+            previous=subprocess.check_output(["git","-C",str(ROOT),"show",
+                "a2b1f71afd8159516e30f3c1baabf949d1851f78a7bb5b2729251dd8e6b70df2:experiments/ziren-recursion-study/main.rs"])
+            require(current==previous,"existing trial differs from known generated entry; retained")
+            trial.write_bytes(entry)
     else:
         with trial.open("xb") as f: f.write(entry)
     dest=ROOT/"results/local/ziren-recursion-study"
@@ -180,7 +189,8 @@ def run(args):
     fixture.mkdir()
     prep=one(execute(plain,["prepare",fixture],fixture/"prepare.log"),"NATIVE_PREPARE")
     require(prep["core_shards"]>0 and prep["is_complete"] is False and prep["witness_blocks"]>0
-            and prep["instructions"]>100000,"missing actual normalization fixture")
+            and prep["instructions"]>100000 and prep["start_pc"]==0x00400000,
+            "missing actual normalization fixture or invalid entry PC")
     frozen={name:digest(fixture/name) for name in
             ("core-proof.bin","core-vk.bin","normalize-input.bin","program.bin","witness.bin")}
     summary={"schema":"native-valid-child-normalize-v1","upstream":REV,"plonky3":P3_REV,
